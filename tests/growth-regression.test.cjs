@@ -38,7 +38,8 @@ test('app does not expose approximate digitised Fenton LMS calculations', () => 
   assert.equal(html.includes('function zFromRow('), false);
   assert.ok(html.includes('function pctNumeric(){ return null; }'));
   assert.ok(html.includes('function zNumeric(){ return null; }'));
-  assert.ok(html.includes('Birth-size classification requires official calculation'));
+  assert.ok(html.includes('function fentonBirthSize('), 'birth size uses the official Fenton 2025 assignment table');
+  assert.ok(html.includes('CC BY-NC-ND 4.0'), 'table licence and attribution are shown');
   assert.ok(html.includes('https://fentongrowth.ca/'));
 });
 

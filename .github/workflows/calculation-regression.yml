@@ -20,7 +20,7 @@ jobs:
         with:
           node-version: 22
       - name: Run calculation regression tests
-        run: node --test tests/calculation-regression.test.cjs tests/synthetic-neonatal-cases.test.cjs tests/fluid-accounting.test.cjs tests/growth-regression.test.cjs tests/backup-restore.test.cjs tests/clinical-calculation-safety.test.cjs tests/growth-entry-checks.test.cjs tests/lms-engine.test.cjs
+        run: node --test tests/calculation-regression.test.cjs tests/synthetic-neonatal-cases.test.cjs tests/fluid-accounting.test.cjs tests/growth-regression.test.cjs tests/backup-restore.test.cjs tests/clinical-calculation-safety.test.cjs tests/growth-entry-checks.test.cjs tests/lms-engine.test.cjs tests/fenton-birth-size.test.cjs
       - name: Check inline JavaScript syntax
         run: |
           node - <<'NODE'

@@ -68,6 +68,7 @@ vm.runInContext([
   extractFunction('ironTargetRange'),
   extractFunction('growthTarget'),
   extractFunction('suggestedMode'),
+  extractFunction('fentonBirthSize'),
   extractFunction('renderSgaBanner'),
 ].join('\n'), context);
 
@@ -148,13 +149,15 @@ test('term vitamin D status uses the fixed 400 IU/day MOH reference', () => {
   assert.equal(context.vitaminDIntakeStatus(1100, 3200, false).status, 'red');
 });
 
-test('term-born infants are not classified using the embedded preterm growth dataset', () => {
+test('term-born birth size is classified with the Fenton 2025 assignment table (covers 22-42 weeks)', () => {
+  context.GSEX = 'boy';
   context.GA_WK = 38;
   context.GA_DY = 0;
   context.renderSgaBanner();
-  assert.match(elements.sgaBanner.innerHTML, /Birth-size classification requires official calculation/);
-  assert.match(elements.sgaBanner.innerHTML, /BirthSize/);
-  assert.match(elements.sgaBanner.innerHTML, /Do not use the preterm Growth dataset/);
+  assert.match(elements.sgaBanner.innerHTML, /Appropriate for gestational age \(AGA\)/);
+  assert.match(elements.sgaBanner.innerHTML, /38 completed weeks/);
+  assert.match(elements.sgaBanner.innerHTML, /3rd 2494 · 10th 2714 · 90th 3791 · 97th 4075/);
+  assert.match(elements.sgaBanner.innerHTML, /CC BY-NC-ND 4\.0/);
 });
 
 test('preterm enteral mineral targets match ESPGHAN 2022 ranges', () => {
@@ -183,12 +186,12 @@ test('term infants are not assigned the preterm iron supplementation schedule', 
   assert.equal(context.ironPlan(2200).dose, 'Individualise');
 });
 
-test('birth-size percentile is suppressed below the Fenton reference age', () => {
-  context.GA_WK = 22;
-  context.GA_DY = 3;
+test('birth size is not classified below 22 completed weeks', () => {
+  context.GSEX = 'boy';
+  context.GA_WK = 21;
+  context.GA_DY = 6;
   context.renderSgaBanner();
-  assert.ok(elements.sgaBanner.innerHTML.includes('Suggested official data type:</b> Growth'));
-  assert.ok(elements.sgaBanner.innerHTML.includes('This app no longer estimates SGA, AGA or LGA from digitised curves.'));
+  assert.match(elements.sgaBanner.innerHTML, /Birth size not classified/);
 });
 
 test('preterm weight-gain reference uses the MOH 15–25 g/kg/day range', () => {

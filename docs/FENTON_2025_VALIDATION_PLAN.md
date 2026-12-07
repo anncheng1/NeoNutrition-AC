@@ -10,6 +10,8 @@ Status: validation framework only. This document does not certify the calculator
 - Clinical background: Fenton TR, Elmrayed S, Alshaikh BN. Fenton Third-Generation Growth Charts of Preterm Infants Without Abnormal Fetal Growth: A Systematic Review and Meta-Analysis. Paediatr Perinat Epidemiol. 2025;39(6):543-555. doi:10.1111/ppe.70035.
 - LMS provenance: obtain the authors' 2025 Fenton Growth Chart Clinical Calculator workbook or other explicitly authorised LMS data directly from the rights holder. Do not scrape, copy, infer, or redistribute third-party LMS tables without checking the licence and obtaining permission where required.
 - Current app implementation (Dec 2026): no Fenton reference data are embedded. The in-app chart auto-plots the patient's own measurements, a forward projection band at the app's target weight velocity (15–25 g/kg/day from the latest weight; exponential growth, not a centile), and plausibility flags for likely entry errors. Centiles and Z-scores come only from the official Plotter via CSV export. Reinstating in-app centiles requires completing section 6 first.
+- Birth size (Dec 2026): SGA/AGA/LGA at birth uses the authors' published "Fenton 2025 meta-analysis for size for gestational age (small, large and appropriate) assignment at birth. V2" table (3rd/10th/90th/97th birth-weight cut-offs, 22–42 completed weeks, both sexes; CC BY-NC-ND 4.0, reproduced unchanged with attribution). Every cell is checked against the PDF in tests/fenton-birth-size.test.cjs.
+- LMS engine (Dec 2026): lmsZ / lmsValueAtZ / normCdf implement step 3 and the WHO restriction in step 4; tested in tests/lms-engine.test.cjs. Awaiting the authorised Fenton 2025 LMS data file before it is connected to the UI.
 
 ## 2. Supported measurement ranges
 

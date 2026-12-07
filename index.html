@@ -1009,6 +1009,7 @@
   .entry-flag{display:inline-block;padding:2px 7px;border-radius:8px;background:#C2410C;color:#fff;font-size:11px;font-weight:700;white-space:nowrap;cursor:help;}
   #growthChecks ul li{margin:3px 0;line-height:1.4;}
   #growthChecks .opt-note.coral{color:#6A2A1D;background:#FCECE7;} #growthChecks .opt-note.coral b{color:#6A2A1D;}
+  .calc-panel .sga-banner a{color:#8FD9CB; text-decoration:underline;}
 </style>
 </head>
 <body>
@@ -2233,7 +2234,7 @@
 <div id="printArea"></div>
 
 <script>
-  const APP_VERSION = '2026.12.08-a';
+  const APP_VERSION = '2026.12.08-b';
 
   // ---- Shared patient / growth state (declared first so every module can use it) ----
   let GSEX = 'boy', GMETRIC = 'w';
@@ -2459,8 +2460,9 @@
     });
     if (birth) {
       const bw = Number(birth.wt);
-      if (gaB < 30 && bw > 2500) add(birth, `Birth weight ${bw} g at ${GA_WK}+${GA_DY} weeks is outside the physiological range — check weight and gestation.`);
-      if (gaB >= 34 && bw < 400) add(birth, `Birth weight ${bw} g at ${GA_WK}+${GA_DY} weeks is outside the physiological range — check weight and gestation.`);
+      const fb = (typeof fentonBirthSize === 'function') ? fentonBirthSize(typeof GSEX !== 'undefined' ? GSEX : 'boy', GA_WK, bw) : null;
+      if (fb && fb.implausible) add(birth, `Birth weight ${bw} g is far outside the Fenton 2025 range for ${fb.week} weeks (3rd ${fb.cutoffs.p3} g – 97th ${fb.cutoffs.p97} g) — check weight, gestation and sex.`);
+      else if (!fb && ((gaB < 30 && bw > 2500) || (gaB >= 34 && bw < 400))) add(birth, `Birth weight ${bw} g at ${GA_WK}+${GA_DY} weeks is outside the physiological range — check weight and gestation.`);
       rows.forEach(e => {
         if (e === birth || !Number.isFinite(Number(e.wt))) return;
         if (Number(e.wt) < bw * (1 - GROWTH_CHECK.maxEarlyLossFrac))
@@ -2774,17 +2776,48 @@
     `;
   }
 
+  // ---- Birth size for gestational age: Fenton 2025 assignment table (V2) ----
+  // Fenton TR, Elmrayed S, Alshaikh BN. Paediatr Perinat Epidemiol 2025;39(6):543-555.
+  // doi:10.1111/ppe.70035. Table "Fenton 2025 meta-analysis for size for gestational age
+  // (small, large and appropriate) assignment at birth. V2" — licensed CC BY-NC-ND 4.0,
+  // reproduced unchanged. Birth weight (g) cut-offs [3rd, 10th, 90th, 97th] by completed week.
+  function fentonBirthSize(sex, gaWeeks, bw){
+    const T = { girl: {22:[359,392,558,603], 23:[423,464,662,713], 24:[492,542,774,832], 25:[570,631,902,968], 26:[658,729,1044,1120], 27:[753,834,1197,1285], 28:[854,944,1359,1463], 29:[964,1062,1536,1660], 30:[1086,1194,1735,1882], 31:[1220,1340,1958,2130], 32:[1366,1501,2199,2394], 33:[1524,1673,2447,2663], 34:[1691,1856,2699,2932], 35:[1863,2042,2954,3203], 36:[2034,2229,3204,3468], 37:[2213,2419,3436,3707], 38:[2410,2620,3645,3916], 39:[2590,2801,3828,4098], 40:[2736,2953,4002,4276], 41:[2828,3051,4128,4410], 42:[2859,3087,4184,4470]},
+      boy: {22:[367,411,599,643], 23:[436,488,704,754], 24:[511,571,820,876], 25:[594,665,953,1018], 26:[684,767,1102,1177], 27:[785,877,1263,1352], 28:[899,996,1436,1544], 29:[1025,1125,1623,1757], 30:[1159,1263,1826,1990], 31:[1300,1413,2046,2237], 32:[1450,1577,2282,2496], 33:[1616,1757,2535,2766], 34:[1792,1949,2796,3044], 35:[1970,2143,3056,3317], 36:[2141,2330,3306,3579], 37:[2317,2523,3558,3838], 38:[2494,2714,3791,4075], 39:[2655,2888,4000,4288], 40:[2801,3040,4178,4471], 41:[2927,3171,4324,4620], 42:[2973,3215,4352,4643]} };
+    const tbl = T[sex];
+    const w = Math.floor(Number(gaWeeks));
+    bw = Number(bw);
+    if (!tbl || !Number.isFinite(bw) || bw <= 0) return null;
+    if (!Number.isFinite(w) || w < 22 || w > 42) return { unavailable: true, week: w };
+    const [p3, p10, p90, p97] = tbl[w];
+    let cls, band;
+    if (bw < p3) { cls = 'SGA'; band = 'below 3rd centile'; }
+    else if (bw < p10) { cls = 'SGA'; band = '3rd–10th centile'; }
+    else if (bw > p97) { cls = 'LGA'; band = 'above 97th centile'; }
+    else if (bw > p90) { cls = 'LGA'; band = '90th–97th centile'; }
+    else { cls = 'AGA'; band = '10th–90th centile'; }
+    // Far outside the 3rd–97th band: more likely a typing error than a real size
+    const implausible = bw < 0.6 * p3 || bw > 1.4 * p97;
+    return { week: w, cutoffs: { p3, p10, p90, p97 }, cls, band, implausible };
+  }
+
   function renderSgaBanner(){
     const el = document.getElementById('sgaBanner');
     const wt = parseFloat(document.getElementById('bWt').value);
     if (!Number.isFinite(wt)) { el.innerHTML = ''; return; }
-    const gaBirth = GA_WK + GA_DY / 7;
-    const isTerm = gaBirth >= 37;
-    const mode = isTerm ? 'BirthSize' : 'Growth';
-    const guidance = isTerm
-      ? 'For infants born at 37–42 weeks, select Birth size evaluation (BirthSize) in the official Plotter. Do not use the preterm Growth dataset to classify term birth size.'
-      : 'For preterm infants, select Growth monitoring in the official Plotter to obtain birth measurements and subsequent centiles.';
-    el.innerHTML = `<div class="sga-banner warn"><h4>Birth-size classification requires official calculation</h4><p>This app no longer estimates SGA, AGA or LGA from digitised curves. ${guidance}</p><p><b>Suggested official data type:</b> ${mode}</p><p><a href="https://fentongrowth.ca/" target="_blank" rel="noopener">Open official Fenton 2025 Plotter</a> and import the CSV exported below.</p></div>`;
+    const sexTxt = GSEX === 'girl' ? 'Girl' : 'Boy';
+    const r = fentonBirthSize(GSEX, GA_WK, wt);
+    const src = '<p style="font-size:11.5px;margin-top:8px;">Fenton 2025 size-for-gestational-age assignment table V2 (Fenton, Elmrayed &amp; Alshaikh, <i>Paediatr Perinat Epidemiol</i> 2025), CC BY-NC-ND 4.0. Serial centiles and Z-scores: <a href="https://fentongrowth.ca/" target="_blank" rel="noopener">official Fenton 2025 Plotter</a>.</p>';
+    if (!r || r.unavailable) {
+      el.innerHTML = `<div class="sga-banner warn"><h4>Birth size not classified</h4><p>The Fenton 2025 birth table covers 22–42 completed weeks. Check the gestation.</p>${src}</div>`;
+      return;
+    }
+    const c = r.cutoffs;
+    const cls = r.cls === 'AGA' ? '' : (r.band.startsWith('below 3rd') || r.band.startsWith('above 97th') ? 'coral' : 'warn');
+    const name = { SGA: 'Small for gestational age (SGA)', AGA: 'Appropriate for gestational age (AGA)', LGA: 'Large for gestational age (LGA)' }[r.cls];
+    const check = r.implausible ? `<p><b>Check entry:</b> ${wt} g is far outside the expected range for ${r.week} weeks — confirm birth weight, gestation and sex.</p>` : '';
+    el.innerHTML = `<div class="sga-banner ${cls}"><h4>${name} · ${r.band}</h4>
+      <p>${sexTxt}, ${r.week} completed weeks, birth weight ${wt} g. Cut-offs: 3rd ${c.p3} · 10th ${c.p10} · 90th ${c.p90} · 97th ${c.p97} g.</p>${check}${src}</div>`;
   }
 
   function upsertBirthEntry(){
