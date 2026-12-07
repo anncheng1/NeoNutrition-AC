@@ -92,7 +92,7 @@ test('preterm PN targets respect day-one and day-five bands', () => {
   assert.equal(d1.lipid.lo, 1);
   assert.equal(d1.gir.lo, 4);
   const d5 = context.pnTargetsForDay(5, 1200);
-  assert.equal(d5.aa.lo, 3.5);
+  assert.equal(d5.aa.lo, 3.0);
   assert.equal(d5.aa.hi, 3.5);
   assert.equal(d5.aa.max, 4);
 });
@@ -105,19 +105,37 @@ test('term PN targets use term bands', () => {
   assert.equal(d1.lipid.max, 3);
 });
 
-test('preterm fluid targets follow Malaysian Paediatric Protocols across weight bands', () => {
+test('preterm fluid targets span unit start value to ESPGHAN 2018 upper limit by weight band', () => {
   setGestation(28);
-  [900, 1000, 1800].forEach(weight => {
-    [60, 80, 100, 120, 140].forEach((value, i) => {
-      assert.deepEqual(JSON.parse(JSON.stringify(context.totalFluidTarget(weight, i + 1))), { lo: value, hi: value });
+  const unit = [60, 80, 100, 120, 140];
+  const upper = { 900: [100, 120, 140, 160, 180], 1000: [90, 110, 130, 150, 180], 1800: [80, 100, 120, 140, 160] };
+  Object.keys(upper).forEach(weight => {
+    unit.forEach((u, i) => {
+      const t = context.totalFluidTarget(Number(weight), i + 1);
+      assert.equal(t.unit, u, 'unit start value is kept for the auto IV rate');
+      assert.equal(t.lo, u);
+      assert.equal(t.hi, upper[weight][i]);
     });
   });
 });
 
-test('term fluid targets use term schedule', () => {
+test('term fluid targets envelope unit schedule and ESPGHAN 2018 term range', () => {
   setGestation(38);
-  assert.deepEqual(JSON.parse(JSON.stringify(context.totalFluidTarget(3200, 1))), { lo: 60, hi: 60 });
-  assert.deepEqual(JSON.parse(JSON.stringify(context.totalFluidTarget(3200, 5))), { lo: 150, hi: 150 });
+  const d1 = context.totalFluidTarget(3200, 1), d5 = context.totalFluidTarget(3200, 5);
+  assert.deepEqual([d1.lo, d1.hi, d1.unit], [40, 60, 60]);
+  assert.deepEqual([d5.lo, d5.hi, d5.unit], [100, 150, 150]);
+});
+
+test('fluid target after day 5 depends on phase (IV/PN vs full enteral)', () => {
+  setGestation(28);
+  const saved = context.tpnMode;
+  context.tpnMode = () => true;
+  const pn = context.totalFluidTarget(1100, 10);
+  assert.deepEqual([pn.lo, pn.hi, pn.unit], [140, 160, 140]);
+  context.tpnMode = () => false;
+  const en = context.totalFluidTarget(1100, 10);
+  assert.deepEqual([en.lo, en.hi, en.min, en.max], [150, 180, 135, 200]);
+  context.tpnMode = saved;
 });
 
 test('weight velocity uses the two latest distinct DOL measurements', () => {

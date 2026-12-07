@@ -2225,7 +2225,7 @@
 <div id="printArea"></div>
 
 <script>
-  const APP_VERSION = '2026.11.15-e';
+  const APP_VERSION = '2026.12.07-a';
 
   // ---- Shared patient / growth state (declared first so every module can use it) ----
   let GSEX = 'boy', GMETRIC = 'w';
@@ -2774,7 +2774,7 @@
   function pnTargetsForDay(d, wtG){
     const pre = isPreterm();
     const aaMax = pnAaMax(wtG);
-    const aaRaw = pre ? [[1.5,2.0],[2.5,3.0],[3.0,3.5],[3.5,3.5],[3.5,3.5]][d-1] : [[1.5,2.0],[2.0,2.5],[2.5,3.0],[2.5,3.0],[2.5,3.0]][d-1];
+    const aaRaw = pre ? [[1.5,2.0],[2.5,3.0],[3.0,3.5],[3.0,3.5],[3.0,3.5]][d-1] : [[1.5,2.0],[2.0,2.5],[2.5,3.0],[2.5,3.0],[2.5,3.0]][d-1];
     const aaHi = Math.min(aaRaw[1], aaMax), aaLo = Math.min(aaRaw[0], aaHi);
     const lipid = pre ? [[1,2],[2,3],[3,4],[3,4],[3,4]][d-1] : [[1,2],[2,3],[2,3],[2,3],[2,3]][d-1];
     const gir = pre ? [[4,8],[6,9],[7,10],[8,10],[8,10]][d-1] : [[2.5,5],[4,7],[5,10],[5,10],[5,10]][d-1];
@@ -2931,17 +2931,43 @@
   };
 
   // ===========================================================================
-  // TOTAL FLUID TARGET BY WEIGHT BAND & DAY OF LIFE
-  // Preterm schedule follows Malaysian Paediatric Protocols, 5th Edition (2025).
+  // TOTAL FLUID TARGET — returned as a RANGE { lo, hi, unit, min?, max?, src }
+  //  * Days 1–5: envelope of the unit start value (Malaysian Paediatric Protocols,
+  //    5th Ed., 2025) and the ESPGHAN/ESPEN/ESPR/CSPEN 2018 parenteral fluid table
+  //    (Jochum et al., Clin Nutr 2018), banded by birth weight. `unit` stays the
+  //    unit start value and is what the auto IV/TPN rate uses.
+  //  * Day 6+ on IV/PN: 140–160 mL/kg/d (ESPGHAN 2018 intermediate / stable growth).
+  //  * Day 6+ feeds only (preterm): 150–180 mL/kg/d, acceptable 135–200
+  //    (ESPGHAN 2022 enteral position paper). Term: 140–160.
   // Individualise for environment, losses, renal/cardiac status, serum sodium
-  // and weight trend. These starting values are not an individual prescription.
+  // and weight trend. These are reference ranges, not an individual prescription.
   // ===========================================================================
   function totalFluidTarget(weightG, dayNum){
-    const d = dayNum <= 1 ? 1 : Math.min(dayNum, 5);
-    if (typeof isPreterm === 'function' && !isPreterm()) {
-      return { 1: { lo: 60, hi: 60 }, 2: { lo: 90, hi: 90 }, 3: { lo: 120, hi: 120 }, 4: { lo: 150, hi: 150 }, 5: { lo: 150, hi: 150 } }[d];
+    const FLUID_UNIT = { preterm: [60, 80, 100, 120, 140], term: [60, 90, 120, 150, 150] };
+    const FLUID_ESPGHAN_2018 = {
+      term:      [[40,60],[50,70],[60,80],[60,100],[100,140]],
+      pt_gt1500: [[60,80],[80,100],[100,120],[120,140],[140,160]],
+      pt_1000:   [[70,90],[90,110],[110,130],[130,150],[160,180]],
+      pt_lt1000: [[80,100],[100,120],[120,140],[140,160],[160,180]]
+    };
+    const pre = (typeof isPreterm === 'function') ? isPreterm() : true;
+    const bw = weightG || parseFloat((document.getElementById('bWt') || {}).value) || 0;  // in days 1–5 the reference weight is ~birth weight
+    const onIv = (typeof tpnMode === 'function') ? tpnMode() : true;
+    if (dayNum > 5) {
+      if (onIv) return { lo: 140, hi: 160, unit: 140, src: 'ESPGHAN 2018 (on IV/PN)' };
+      if (pre) return { lo: 150, hi: 180, min: 135, max: 200, unit: 150, src: 'ESPGHAN 2022 enteral' };
+      return { lo: 140, hi: 160, unit: 150, src: 'Term reference' };
     }
-    return { 1: { lo: 60, hi: 60 }, 2: { lo: 80, hi: 80 }, 3: { lo: 100, hi: 100 }, 4: { lo: 120, hi: 120 }, 5: { lo: 140, hi: 140 } }[d];
+    const d = dayNum <= 1 ? 1 : dayNum;
+    const band = !pre ? 'term' : (bw < 1000 ? 'pt_lt1000' : (bw <= 1500 ? 'pt_1000' : 'pt_gt1500'));
+    const unit = (pre ? FLUID_UNIT.preterm : FLUID_UNIT.term)[d - 1];
+    const e = FLUID_ESPGHAN_2018[band][d - 1];
+    return { lo: Math.min(unit, e[0]), hi: Math.max(unit, e[1]), unit, src: 'Unit start ' + unit + ' · ESPGHAN 2018 ' + e[0] + '–' + e[1] };
+  }
+  function fluidRangeTxt(t){
+    if (!t) return '—';
+    const r = t.lo === t.hi ? String(t.lo) : `${t.lo}–${t.hi}`;
+    return t.min != null ? `${r} (accept ${t.min}–${t.max})` : r;
   }
 
   // Lipid staged target (mL/kg/d, 20% emulsion): D1 5, D2 10, D3+ 15
@@ -3022,7 +3048,7 @@
     const refKg = refWeight / 1000;
     const dayNum = parseInt(document.getElementById('day').value) || 0;
     const target = totalFluidTarget(refWeight, dayNum);
-    const targetMid = (target.lo + target.hi) / 2;
+    const targetMid = target.unit != null ? target.unit : (target.lo + target.hi) / 2;
 
     const enteralMlKgDay = parseFloat(document.getElementById('vol').value) || 0;
     // Keep the staged lipid plan current (day/weight changes) while a TPN bag is running
@@ -3060,9 +3086,9 @@
       document.getElementById('ivAutoTag').textContent = '(manual)';
     }
 
-    const tgtTxt = target.lo === target.hi ? fmt(target.lo,0) : `${target.lo}–${target.hi}`;
+    const tgtTxt = fluidRangeTxt(target);
     el.innerHTML = `<div class="fluid-line">Fluid target <b>${tgtTxt} mL/kg/d</b> (day ${dayNum <= 1 ? 1 : dayNum}) → suggested IV/TPN <b>${fmtRate(suggestedIvMlHour)} mL/h</b>
-      <small>${fmt(suggestedIvMlKgDay,0)} mL/kg/d = ${fmt(targetMid,0)} − feeds ${fmtRate(effectiveEnteral)} − lipid ${fmtRate(effectiveLipid)} − KVO ${fmtRate(kvoMlKgDay)}${!enteralToggle.checked && enteralMlKgDay > 0 ? ` · trophic feeds (${fmtRate(enteralMlKgDay)}) not counted` : ''}${!lipidToggle.checked && lipidMlKgDay > 0 ? ` · lipid (${fmtRate(lipidMlKgDay)}) not counted` : ''}${kvoMlKgDay > 0 ? ' · KVO included' : ''}${ivRateUserOverridden ? ' · IV rate set manually' : ''}</small></div>`;
+      <small>${target.src}. Suggested rate uses ${fmt(targetMid,0)} mL/kg/d: ${fmt(suggestedIvMlKgDay,0)} mL/kg/d = ${fmt(targetMid,0)} − feeds ${fmtRate(effectiveEnteral)} − lipid ${fmtRate(effectiveLipid)} − KVO ${fmtRate(kvoMlKgDay)}${!enteralToggle.checked && enteralMlKgDay > 0 ? ` · trophic feeds (${fmtRate(enteralMlKgDay)}) not counted` : ''}${!lipidToggle.checked && lipidMlKgDay > 0 ? ` · lipid (${fmtRate(lipidMlKgDay)}) not counted` : ''}${kvoMlKgDay > 0 ? ' · KVO included' : ''}${ivRateUserOverridden ? ' · IV rate set manually' : ''}</small></div>`;
 
     renderTpnAdvisory(refWeight, dayNum, enteralMlKgDay);
   }
@@ -3155,7 +3181,7 @@
 
     const ftT = totalFluidTarget(refWeight, parseInt(document.getElementById('day').value) || 0);
     const entMlKg = enteralMlDay / refKg, kvoMlKg = kvoMlDay / refKg;
-    const totSt = totalMlKg < ftT.lo - 10 ? ['warn', 'LOW'] : (totalMlKg > ftT.hi + 10 ? ['warn', 'HIGH'] : ['ok', 'ON TARGET']);
+    const totSt = totalMlKg < (ftT.min != null ? ftT.min : ftT.lo - 10) ? ['warn', 'LOW'] : (totalMlKg > (ftT.max != null ? ftT.max : ftT.hi + 10) ? ['warn', 'HIGH'] : ['ok', 'ON TARGET']);
     if (kvoMlDay > 0) document.getElementById('kvoBox').open = true;
     el.innerHTML = `<div class="table-scroll"><table class="today-tbl"><thead><tr><th>Fluid</th><th>mL/h</th><th>mL/kg/d</th><th></th></tr></thead><tbody>
       <tr><td>Feeds</td><td class="mono">—</td><td class="mono num">${fmtRate(entMlKg)}</td><td></td></tr>
@@ -3482,7 +3508,7 @@
       const ftg = totalFluidTarget(refWeight, dayNum);
       const naMmol = totalNaKg / MG_PER_MMOL.na, caMmol = totalCaKg / MG_PER_MMOL.ca, pMmol = totalPKg / MG_PER_MMOL.p;
       const rows = [
-        ['Fluid', fmt(tfiDel,0), 'mL/kg/d', { lo: ftg.lo, hi: ftg.hi, max: ftg.hi + 20 }, 0],
+        ['Fluid', fmt(tfiDel,0), 'mL/kg/d', { lo: ftg.min != null ? ftg.min : ftg.lo, hi: ftg.hi, max: ftg.max != null ? ftg.max : ftg.hi + 20, disp: fluidRangeTxt(ftg) }, 0],
         ['Energy', fmt(totalKcalKg,0), 'kcal/kg/d', { lo: tgt.eMin, hi: tgt.eMax }, 0],
         ['Protein', fmt(totalProtKg,2), 'g/kg/d', { lo: tgt.pMin, hi: tgt.pMax }, 1]
       ];
@@ -3503,7 +3529,7 @@
       }
       const body = rows.map(r => {
         const st = statusOf(parseFloat(r[1]), r[3]);
-        const targetText = r[0] === 'Ca : P (molar)' && !tpn ? '≤1.4' : rangeTxt(r[3], r[4]);
+        const targetText = r[0] === 'Ca : P (molar)' && !tpn ? '≤1.4' : (r[3] && r[3].disp ? r[3].disp : rangeTxt(r[3], r[4]) + (r[3] && r[3].max != null && r[3].max > r[3].hi && r[0] !== 'Fluid' ? ` <small>max ${r[3].max}</small>` : ''));
         return `<tr><td>${r[0]}</td><td class="mono num">${r[1]} <small>${r[2]}</small></td><td class="mono">${targetText}</td><td><span class="flag ${st.cls}">${st.txt}</span></td></tr>`;
       }).join('');
       document.getElementById('nutDashboard').innerHTML = `
@@ -3631,7 +3657,7 @@
     const flags = [];
     if (!tpnMode()) {
       const ftg = totalFluidTarget(refWeight, dayNum);
-      if (volMlKgDay < ftg.lo - 10) flags.push(`Feeds (${fmt(volMlKgDay,0)} mL/kg/d) are below today's fluid target (${ftg.lo === ftg.hi ? ftg.lo : ftg.lo + '–' + ftg.hi} mL/kg/d). Advance feeds, or switch to "Feeds + IV / TPN" for a top-up.`);
+      if (volMlKgDay < (ftg.min != null ? ftg.min : ftg.lo - 10)) flags.push(`Feeds (${fmt(volMlKgDay,0)} mL/kg/d) are below today's fluid target (${fluidRangeTxt(ftg)} mL/kg/d). Advance feeds, or switch to "Feeds + IV / TPN" for a top-up.`);
       if (totalKcalKg < tgt.eMin && volMlKgDay >= 140) flags.push(`Energy is below target despite near-full volume — increase energy density (fortification / concentration) rather than volume.`);
     }
     if (refWeight < 1800 && feedTypeVal === 'ebm' && volMlKgDay >= 100) flags.push(`On unfortified EBM at ${fmt(volMlKgDay,0)} mL/kg/d in a <1800 g infant — start full-strength fortifier (indicated from 50–100 mL/kg/d).`);
@@ -5111,7 +5137,7 @@
     if (preterm && gaBirth < 31) return { mode: 'tpn', why: 'Born before 31+0 weeks — consider PN from birth (Malaysian Paediatric Protocols 5th Edition).' };
     if (preterm && day >= 3 && vol < 50) return { mode: 'tpn', why: 'Born at or after 31+0 weeks with insufficient enteral progress by 72 hours — consider supplemental PN.' };
     const ft = totalFluidTarget(ref, day);
-    if (vol < ft.lo - 10) return { mode: 'tpn', why: `Feeds ${fmt(vol,0)} mL/kg/d are below today's fluid target (${ft.lo} mL/kg/d) — IV fluid top-up may be required.` };
+    if (vol < (ft.min != null ? ft.min : ft.lo - 10)) return { mode: 'tpn', why: `Feeds ${fmt(vol,0)} mL/kg/d are below today's fluid target (${fluidRangeTxt(ft)} mL/kg/d) — IV fluid top-up may be required.` };
     return { mode: 'enteral', why: 'Feeds meet today\'s fluid target; reassess the route if clinical condition or feeding tolerance changes.' };
   }
 

@@ -95,22 +95,24 @@ test('date-and-time DOB (datetime-local input) is parsed, not ignored', () => {
   elements.bDobDt.value = saved;
 });
 
-test('preterm fluid schedule matches Malaysian Paediatric Protocols 5th Edition', () => {
+test('preterm fluid keeps Malaysian Paediatric Protocols start values as the unit value, within an ESPGHAN 2018 range', () => {
   preterm = true;
   const expected = [60, 80, 100, 120, 140];
+  const upperLt1000 = [100, 120, 140, 160, 180], upperGt1500 = [80, 100, 120, 140, 160];
   expected.forEach((value, index) => {
     const target = context.totalFluidTarget(800, index + 1);
-    assert.deepEqual({ lo: target.lo, hi: target.hi }, { lo: value, hi: value });
+    assert.deepEqual({ lo: target.lo, hi: target.hi, unit: target.unit }, { lo: value, hi: upperLt1000[index], unit: value });
     const largerPreterm = context.totalFluidTarget(1800, index + 1);
-    assert.deepEqual({ lo: largerPreterm.lo, hi: largerPreterm.hi }, { lo: value, hi: value });
+    assert.deepEqual({ lo: largerPreterm.lo, hi: largerPreterm.hi, unit: largerPreterm.unit }, { lo: value, hi: upperGt1500[index], unit: value });
   });
 });
 
-test('term fluid schedule remains 60, 90, 120, 150, 150 mL/kg/day', () => {
+test('term fluid unit values remain 60, 90, 120, 150, 150 mL/kg/day', () => {
   preterm = false;
   [60, 90, 120, 150, 150].forEach((value, index) => {
     const target = context.totalFluidTarget(3200, index + 1);
-    assert.deepEqual({ lo: target.lo, hi: target.hi }, { lo: value, hi: value });
+    assert.equal(target.unit, value);
+    assert.ok(target.lo <= value && value <= target.hi);
   });
 });
 
