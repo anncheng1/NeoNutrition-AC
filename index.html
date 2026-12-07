@@ -1008,8 +1008,20 @@
   .row-flag td{background:#FDECE7 !important;}
   .entry-flag{display:inline-block;padding:2px 7px;border-radius:8px;background:#C2410C;color:#fff;font-size:11px;font-weight:700;white-space:nowrap;cursor:help;}
   #growthChecks ul li{margin:3px 0;line-height:1.4;}
-  #growthChecks .opt-note.coral{color:#6A2A1D;background:#FCECE7;} #growthChecks .opt-note.coral b{color:#6A2A1D;}
+  :is(#growthChecks, #entryPending) .opt-note.coral{color:#6A2A1D;background:#FCECE7;} :is(#growthChecks, #entryPending) .opt-note.coral b{color:#6A2A1D;}
   .calc-panel .sga-banner a{color:#8FD9CB; text-decoration:underline;}
+  .field-flag{border-color:#F97316 !important; box-shadow:0 0 0 3px rgba(249,115,22,.35) !important; background-color:rgba(249,115,22,.10) !important;}
+  .field-confirmed{border-color:#D4A24C !important;}
+  .entry-issue{margin-top:6px; padding:8px 10px; border-radius:10px; background:#FFF1E6; border:1px solid #F9B98A; color:#7A2E0E; font-size:12.5px; line-height:1.4;}
+  .entry-issue p{margin:0 0 4px; color:#7A2E0E !important;}
+  .entry-issue.ok{background:#FBF4E4; border-color:#E8D3A2;} .entry-issue.ok p{color:#6B5113 !important; margin:0;}
+  .confirm-btn{min-height:40px; padding:6px 14px; border-radius:10px; border:0; background:#C2410C; color:#fff; font:inherit; font-weight:700; font-size:13px; cursor:pointer;}
+  .entry-ok{display:inline-block;padding:2px 7px;border-radius:8px;background:#FBF4E4;color:#6B5113;font-size:11px;font-weight:700;white-space:nowrap;}
+  button.entry-flag{border:0; min-height:30px; cursor:pointer;}
+  .pending-actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;}
+  .pending-actions .btn-add{flex:1 1 140px; min-height:44px;}
+  .btn-secondary{background:#fff !important; color:#1F6E65 !important; border:1px solid #CFE0DC !important;}
+  .checks-done{font-size:12.5px; color:#6B5113; margin:8px 0;}
 </style>
 </head>
 <body>
@@ -1496,6 +1508,7 @@
         </div>
         <button class="btn-add" id="addEntryBtn" type="button">+ Add point</button>
       </div>
+      <div id="entryPending" aria-live="assertive"></div>
 
       <table class="entries-table" id="entriesTable" style="display:none;">
         <thead><tr><th>DOL</th><th>PMA</th><th>Wt</th><th>Velocity</th><th>Len</th><th>HC</th><th>Check</th><th></th></tr></thead>
@@ -2234,7 +2247,7 @@
 <div id="printArea"></div>
 
 <script>
-  const APP_VERSION = '2026.12.08-b';
+  const APP_VERSION = '2026.12.08-c';
 
   // ---- Shared patient / growth state (declared first so every module can use it) ----
   let GSEX = 'boy', GMETRIC = 'w';
@@ -2242,6 +2255,7 @@
   let entries = [];
   let latestNutritionSnapshot = null;
   let energyLog = [];
+  let confirmedChecks = new Set();   // "id|message" keys the clinician has confirmed as correct
 
   { const v = document.getElementById('appVersion'); if (v) v.textContent = 'v' + APP_VERSION; }
 
@@ -2495,9 +2509,11 @@
   function renderGrowthChecks(checks){
     const el = document.getElementById('growthChecks');
     if (!el) return;
-    if (!checks.items.length) { el.innerHTML = ''; return; }
-    const lines = checks.items.slice().sort((a, b) => a.dol - b.dol).map(c => `<li><b>Day ${c.dol}:</b> ${c.msg}</li>`).join('');
-    el.innerHTML = `<div class="opt-note coral"><b>Check ${checks.items.length === 1 ? 'this entry' : 'these entries'}</b><ul style="margin:6px 0 0 18px;padding:0;">${lines}</ul></div>`;
+    const open = checks.items.filter(c => !(typeof isIssueConfirmed === 'function' && isIssueConfirmed(c.id, c.msg)));
+    const done = checks.items.length - open.length;
+    if (!open.length) { el.innerHTML = done ? `<p class="checks-done">✓ ${done} unusual value${done === 1 ? '' : 's'} confirmed as correct.</p>` : ''; return; }
+    const lines = open.slice().sort((a, b) => a.dol - b.dol).map(c => `<li><b>Day ${c.dol}:</b> ${c.msg}${c.id === 'birth' || c.id === 'latest' ? ' <i>(confirm in the Calculator, Baby step)</i>' : ''}</li>`).join('');
+    el.innerHTML = `<div class="opt-note coral"><b>Correct or confirm ${open.length === 1 ? 'this value' : 'these values'} before exporting or printing</b><ul style="margin:6px 0 0 18px;padding:0;">${lines}</ul><p style="margin-top:6px;">Use <b>edit</b> or <b>remove</b> in the table, or <b>Confirm</b> if the value is right.</p></div>`;
   }
 
   function metricValue(e, metric){
@@ -2559,8 +2575,13 @@
       }
       if (Number(e.wt) > 0) prev = e;
       const msgs = checks.byId[String(e._id)] || [];
-      const flag = msgs.length ? `<span class="entry-flag" title="${msgs.join(' ').replace(/"/g, '&quot;')}">⚠ check</span>` : '';
-      return `<tr${msgs.length ? ' class="row-flag"' : (e.isBirth || e.isLatest ? ' style="background:#F7F3E9;"' : '')}>
+      const openMsgs = msgs.filter(m => !isIssueConfirmed(e._id, m));
+      let flag = '';
+      if (openMsgs.length) flag = (e.isBirth || e.isLatest)
+        ? `<span class="entry-flag" title="${openMsgs.join(' ').replace(/"/g, '&quot;')}">⚠ check in Calculator</span>`
+        : `<button type="button" class="entry-flag" data-confirm-entry="${e._id}" title="${openMsgs.join(' ').replace(/"/g, '&quot;')}">⚠ Confirm</button>`;
+      else if (msgs.length) flag = '<span class="entry-ok">✓ confirmed</span>';
+      return `<tr${openMsgs.length ? ' class="row-flag"' : (e.isBirth || e.isLatest ? ' style="background:#F7F3E9;"' : '')}>
         <td class="mono">${e.dol}${e.isBirth ? ' (birth)' : (e.isLatest ? ' (latest)' : '')}</td>
         <td class="mono">${pmaWk}w${pmaDy}d</td>
         <td class="mono">${e.wt} g</td>
@@ -2568,10 +2589,27 @@
         <td class="mono">${e.len != null ? e.len + ' cm' : '—'}</td>
         <td class="mono">${e.hc != null ? e.hc + ' cm' : '—'}</td>
         <td>${flag}</td>
-        <td>${e.isBirth || e.isLatest ? '' : `<span class="btn-ghost" onclick="removeEntry('${e._id}')">remove</span>`}</td>
+        <td>${e.isBirth || e.isLatest ? '' : `<span class="btn-ghost" onclick="editEntry('${e._id}')">edit</span> <span class="btn-ghost" onclick="removeEntry('${e._id}')">remove</span>`}</td>
       </tr>`;
     }).join('');
+    body.querySelectorAll('[data-confirm-entry]').forEach(btn => btn.addEventListener('click', () => {
+      const id = btn.dataset.confirmEntry;
+      confirmIssueKeys((checks.byId[id] || []).map(m => issueKey(id, m)));
+    }));
   }
+
+  window.editEntry = function(id){
+    const e = entries.find(x => String(x._id) === String(id));
+    if (!e) return;
+    document.getElementById('eDol').value = e.dol;
+    document.getElementById('eWt').value = e.wt != null ? e.wt : '';
+    document.getElementById('eLen').value = e.len != null ? e.len : '';
+    document.getElementById('eHc').value = e.hc != null ? e.hc : '';
+    entries = entries.filter(x => String(x._id) !== String(id));
+    renderEntriesTable(); buildChart(); computeNutrition();
+    const w = document.getElementById('eWt'); w.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => { try { w.focus({ preventScroll: true }); } catch (err) {} }, 300);
+    showToast('Entry moved to the form — correct it and tap Add point.');
+  };
 
   window.removeEntry = function(id){
     entries = entries.filter(e => String(e._id) !== String(id));
@@ -2588,7 +2626,7 @@
     if (gaB >= 37) return '<div class="chart-empty">Fenton preterm growth plotting is not intended for infants born at term. Use the appropriate term reference.</div>';
     const checks = growthDataChecks();
     const pts = entries
-      .map(e => ({ dol: e.dol, val: metricValue(e, metric), flagged: !!checks.byId[String(e._id)] }))
+      .map(e => ({ dol: e.dol, val: metricValue(e, metric), flagged: (checks.byId[String(e._id)] || []).some(m => !isIssueConfirmed(e._id, m)) }))
       .filter(p => p.val != null && Number.isFinite(Number(p.val)))
       .map(p => ({ pma: gaB + p.dol / 7, val: Number(p.val), dol: p.dol, flagged: p.flagged }))
       .filter(p => p.pma >= FENTON_MIN_PMA[metric] && p.pma <= FENTON_MAX_PMA)
@@ -2685,7 +2723,7 @@
     document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
   }
   const exportFentonBtn=document.getElementById('exportFentonCsvBtn');
-  if(exportFentonBtn) exportFentonBtn.addEventListener('click',exportFentonCsv);
+  if(exportFentonBtn) exportFentonBtn.addEventListener('click',()=>{ if (requireConfirmedEntries('all')) exportFentonCsv(); });
 
   const gSexSeg = document.getElementById('gSexSeg');
   gSexSeg.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
@@ -2719,18 +2757,56 @@
     if (len !== null && (!Number.isFinite(len) || len < 20 || len > 60)) { alert(len > 200 && len < 600 ? `Length looks like millimetres (${len}). Enter centimetres, e.g. ${(len / 10).toFixed(1)} cm.` : 'Length must be between 20 and 60 cm, or left blank.'); return; }
     if (hc !== null && (!Number.isFinite(hc) || hc < 15 || hc > 45)) { alert(hc > 150 && hc < 450 ? `Head circumference looks like millimetres (${hc}). Enter centimetres, e.g. ${(hc / 10).toFixed(1)} cm.` : 'Head circumference must be between 15 and 45 cm, or left blank.'); return; }
     if (entries.some(e => Number(e.dol) === dol)) { alert('A measurement is already recorded for this postnatal day. Review or remove the existing entry before adding another, to avoid duplicate-day velocity calculations.'); return; }
-    entries.push({ _id: Date.now() + Math.random(), dol, wt, len, hc });
+    const candidate = { _id: Date.now() + Math.random(), dol, wt, len, hc };
+    // Hold back values that look like typing errors until they are corrected or confirmed
+    const beforeKeys = new Set(growthDataChecks().items.map(i => issueKey(i.id, i.msg)));
+    const after = growthDataChecks(entries.concat([candidate]));
+    const fresh = after.items.filter(i => !beforeKeys.has(issueKey(i.id, i.msg)) && !isIssueConfirmed(i.id, i.msg));
+    if (fresh.length) { showPendingEntry(candidate, fresh); return; }
+    commitEntry(candidate);
+  });
+
+  let pendingEntry = null;
+  function clearPendingEntry(){
+    pendingEntry = null;
+    const box = document.getElementById('entryPending');
+    if (box) box.innerHTML = '';
+    ['eDol', 'eWt', 'eLen', 'eHc'].forEach(id => document.getElementById(id).classList.remove('field-flag'));
+  }
+  function showPendingEntry(candidate, issues){
+    pendingEntry = { candidate, issues };
+    const fieldFor = m => /^head circumference|OFC/i.test(m) ? 'eHc' : (/^length/i.test(m) ? 'eLen' : (/after today/.test(m) ? 'eDol' : 'eWt'));
+    ['eDol', 'eWt', 'eLen', 'eHc'].forEach(id => document.getElementById(id).classList.remove('field-flag'));
+    issues.forEach(i => { if (String(i.id) === String(candidate._id)) document.getElementById(fieldFor(i.msg)).classList.add('field-flag'); });
+    const box = document.getElementById('entryPending');
+    box.innerHTML = `<div class="opt-note coral"><b>This point has not been added yet — the values look unusual</b><ul style="margin:6px 0 0 18px;padding:0;">${issues.map(i => `<li>${String(i.id) === String(candidate._id) ? '' : `<b>Day ${i.dol}:</b> `}${i.msg}</li>`).join('')}</ul>
+      <div class="pending-actions"><button type="button" class="btn-add btn-secondary" id="pendingEditBtn">Edit values</button><button type="button" class="btn-add" id="pendingConfirmBtn">Values are correct — add</button></div></div>`;
+    document.getElementById('pendingEditBtn').addEventListener('click', () => {
+      const first = document.querySelector('.entry-form .field-flag') || document.getElementById('eWt');
+      clearPendingEntry(); first.focus();
+    });
+    document.getElementById('pendingConfirmBtn').addEventListener('click', () => {
+      const p = pendingEntry; if (!p) return;
+      p.issues.forEach(i => confirmedChecks.add(issueKey(i.id, i.msg)));
+      clearPendingEntry();
+      commitEntry(p.candidate);
+    });
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  function commitEntry(candidate){
+    entries.push(candidate);
     document.getElementById('eWt').value = '';
     document.getElementById('eLen').value = '';
     document.getElementById('eHc').value = '';
-    document.getElementById('eDol').value = dol + 1;
+    document.getElementById('eDol').value = candidate.dol + 1;
     renderEntriesTable();
     buildChart();
-    document.getElementById('nWt').value = wt;
+    document.getElementById('nWt').value = candidate.wt;
     computeNutrition();
     renderFeedCalc();
     renderSchedule();
-  });
+  }
+  ['eDol', 'eWt', 'eLen', 'eHc'].forEach(id => document.getElementById(id).addEventListener('input', () => { if (pendingEntry) clearPendingEntry(); }));
 
   // ===========================================================================
   // BIRTH DETAILS, DAY OF LIFE & SGA CLASSIFICATION
@@ -2774,6 +2850,93 @@
       <div class="chip"><span class="chip-val">${info.dolInt}d ${hoursRem}h</span><span class="chip-lbl">Day of life (live)</span></div>
       <div class="chip"><span class="chip-val">${pmaWk}w ${pmaDy}d</span><span class="chip-lbl">Current PMA</span></div>
     `;
+  }
+
+  // ---- Entry issues: values that look like typing errors must be corrected or confirmed ----
+  const STEP_ORDER = ['baby', 'feeds', 'iv', 'results'];
+  function issueKey(id, msg){ return String(id) + '|' + msg; }
+  function isIssueConfirmed(id, msg){ return confirmedChecks.has(issueKey(id, msg)); }
+  function calcEntryIssues(){
+    const out = [];
+    const push = (id, field, step, msg) => out.push({ id, field, step, msg });
+    const val = id => (document.getElementById(id) || {}).value;
+    const gaIn = parseFloat(val('gGaWk'));
+    if (Number.isFinite(gaIn) && (gaIn < 22 || gaIn > 44)) push('gGaWk', 'gGaWk', 'baby', `Gestation ${gaIn} weeks is outside 22–44 weeks.`);
+    const dobVal = val('bDobDt');
+    if (dobVal) { const dt = new Date(dobVal); if (!isNaN(dt) && dt.getTime() > Date.now() + 60 * 60 * 1000) push('bDobDt', 'bDobDt', 'baby', 'Date/time of birth is in the future.'); }
+    const gc = growthDataChecks();
+    gc.items.forEach(c => {
+      if (c.id === 'birth') push('birth', /head circumference|length/i.test(c.msg) ? 'bOfc' : 'bWt', 'baby', c.msg);
+      else if (c.id === 'latest') push('latest', /^head circumference/i.test(c.msg) ? 'latestOfc' : (/^length/i.test(c.msg) ? 'latestLen' : 'latestWt'), 'baby', c.msg);
+    });
+    const refEl = document.getElementById('fRefSrc');
+    if (refEl && refEl.value !== 'birth') {
+      const best = bestWeight();
+      const src = entries.find(e => !e.isBirth && !e.isLatest && Number(e.wt) === best && (gc.byId[String(e._id)] || []).some(m => !isIssueConfirmed(e._id, m)));
+      if (src) push('dosing:' + src._id, null, 'feeds', `The dosing weight (${best} g) comes from an unconfirmed flagged measurement on day ${src.dol}. Every per-kg value uses it.`);
+    }
+    const vol = parseFloat(val('vol'));
+    if (Number.isFinite(vol) && vol > 220) push('fMlPerFeed', 'fMlPerFeed', 'feeds', `Feeds work out at ${fmt(vol, 0)} mL/kg/d — check mL per feed and the interval.`);
+    return out;
+  }
+  function unconfirmedCalcIssues(){ return calcEntryIssues().filter(i => !isIssueConfirmed(i.id, i.msg)); }
+  function unconfirmedGrowthIssues(){
+    return growthDataChecks().items.filter(i => i.id !== 'birth' && i.id !== 'latest' && !isIssueConfirmed(i.id, i.msg));
+  }
+  function confirmIssueKeys(keys){
+    keys.forEach(k => confirmedChecks.add(k));
+    renderEntriesTable(); buildChart(); computeNutrition(); renderEntryIssues();
+    if (typeof renderSgaBanner === 'function') renderSgaBanner();
+  }
+  function renderEntryIssues(){
+    document.querySelectorAll('.entry-issue').forEach(n => n.remove());
+    document.querySelectorAll('.field-flag, .field-confirmed').forEach(n => n.classList.remove('field-flag', 'field-confirmed'));
+    const byField = {};
+    calcEntryIssues().forEach(i => { if (i.field) (byField[i.field] = byField[i.field] || []).push(i); });
+    Object.entries(byField).forEach(([field, list]) => {
+      const input = document.getElementById(field);
+      if (!input) return;
+      const open = list.filter(i => !isIssueConfirmed(i.id, i.msg));
+      input.classList.add(open.length ? 'field-flag' : 'field-confirmed');
+      const host = input.closest('.field') || input.parentElement;
+      const note = document.createElement('div');
+      note.className = 'entry-issue' + (open.length ? '' : ' ok');
+      if (open.length) {
+        note.innerHTML = open.map(i => `<p>⚠ ${i.msg}</p>`).join('') + '<button type="button" class="confirm-btn">Value is correct</button>';
+        note.querySelector('.confirm-btn').addEventListener('click', () => confirmIssueKeys(open.map(i => issueKey(i.id, i.msg))));
+      } else {
+        note.innerHTML = '<p>✓ Confirmed as correct</p>';
+      }
+      host.appendChild(note);
+    });
+  }
+  // Re-check highlighted values after every edit, even when the nutrition calculation is incomplete
+  let __issueT = null;
+  ['input', 'change'].forEach(ev => document.addEventListener(ev, e => {
+    if (!e.target || !e.target.closest || !e.target.closest('.calc-panel')) return;
+    clearTimeout(__issueT); __issueT = setTimeout(renderEntryIssues, 60);
+  }));
+  // Returns true when nothing is left to confirm; otherwise takes the user to it.
+  function requireConfirmedEntries(scope){
+    const calc = scope !== 'growth' ? unconfirmedCalcIssues() : [];
+    const growth = scope !== 'calc' ? unconfirmedGrowthIssues() : [];
+    if (!calc.length && !growth.length) return true;
+    if (calc.length) {
+      const first = calc.slice().sort((a, b) => STEP_ORDER.indexOf(a.step) - STEP_ORDER.indexOf(b.step))[0];
+      if (window.__view !== 'calc') showView('calc');
+      goStep(first.step, { scroll: false, force: true });
+      const el = first.field ? document.getElementById(first.field) : null;
+      if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => { try { el.focus({ preventScroll: true }); } catch (e) {} }, 300); }
+      else if (!first.field) { showView('growth'); const box = document.getElementById('growthChecks'); if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      const nFields = new Set(calc.map(i => i.field || i.id)).size;
+      showToast(`Confirm or correct ${nFields === 1 ? 'the highlighted value' : nFields + ' highlighted values'} before continuing.`);
+    } else {
+      showView('growth');
+      const box = document.getElementById('growthChecks');
+      if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast(`Confirm or correct ${growth.length === 1 ? 'the flagged growth entry' : 'the flagged growth entries'} first.`);
+    }
+    return false;
   }
 
   // ---- Birth size for gestational age: Fenton 2025 assignment table (V2) ----
@@ -3851,25 +4014,8 @@
     // ---- Actionable clinical flags ----
     const flagsEl = document.getElementById('clinicalFlags');
     const flags = [];
-    // ---- Entry checks: numbers that look like typing errors ----
-    {
-      const entryFlags = [];
-      const gaIn = parseFloat(document.getElementById('gGaWk').value);
-      if (Number.isFinite(gaIn) && (gaIn < 22 || gaIn > 44)) entryFlags.push(`Gestation ${gaIn} weeks is outside 22–44 weeks.`);
-      const dobVal = document.getElementById('bDobDt').value;
-      if (dobVal) { const dt = new Date(dobVal); if (!isNaN(dt) && dt.getTime() > Date.now() + 60 * 60 * 1000) entryFlags.push('Date/time of birth is in the future.'); }
-      if (volMlKgDay > 220) entryFlags.push(`Feeds work out at ${fmt(volMlKgDay,0)} mL/kg/d — check mL per feed and the interval.`);
-      const gc = growthDataChecks(entries.filter(e => e.isBirth || e.isLatest));
-      gc.items.forEach(c => entryFlags.push(c.msg));
-      // The dosing weight is the highest recorded weight: warn if it comes from a flagged entry
-      if (document.getElementById('fRefSrc').value !== 'birth') {
-        const all = growthDataChecks();
-        const best = bestWeight();
-        const src = entries.find(e => !e.isBirth && Number(e.wt) === best && all.byId[String(e._id)]);
-        if (src) entryFlags.push(`The dosing weight (${best} g) comes from a flagged measurement on day ${src.dol}. Every per-kg value on this page uses it — check or remove that entry on the Growth screen.`);
-      }
-      entryFlags.forEach(m => flags.push(`<b>Check entry:</b> ${m}`));
-    }
+    // ---- Entry checks: unconfirmed numbers that look like typing errors ----
+    unconfirmedCalcIssues().forEach(i => flags.push(`<b>Check entry:</b> ${i.msg} <i>(${i.field ? 'confirm or correct the highlighted value' : 'confirm or correct it on the Growth screen'})</i>`));
     if (!tpnMode()) {
       const ftg = totalFluidTarget(refWeight, dayNum);
       if (volMlKgDay < (ftg.min != null ? ftg.min : ftg.lo - 10)) flags.push(`Feeds (${fmt(volMlKgDay,0)} mL/kg/d) are below today's fluid target (${fluidRangeTxt(ftg)} mL/kg/d). Advance feeds, or switch to "Feeds + IV / TPN" for a top-up.`);
@@ -3899,6 +4045,7 @@
       flagsEl.innerHTML = `<div class="opt-note warn"><strong>Clinical flags</strong><ul>${flags.map(f => `<li>${f}</li>`).join('')}</ul></div>`;
     }
     window.__flagCount = flags.length;
+    renderEntryIssues();
     if (typeof updateStepBadges === 'function' && document.querySelector('#jumpRow .badge')) updateStepBadges();
     if (false) {
     }
@@ -3941,6 +4088,7 @@
 
   const copyHandoverBtn = document.getElementById('copyHandoverBtn');
   if (copyHandoverBtn) copyHandoverBtn.addEventListener('click', async () => {
+    if (!requireConfirmedEntries('all')) return;
     const box = document.getElementById('handoverText');
     const status = document.getElementById('handoverStatus');
     if (!box || !box.value.trim()) { if (status) status.textContent = 'No summary is available yet.'; return; }
@@ -4105,6 +4253,7 @@
   }
 
   document.getElementById('logDeficitBtn').addEventListener('click', () => {
+    if (!requireConfirmedEntries('all')) return;
     if (!latestNutritionSnapshot) { alert('Enter birth weight, feed volume, and feed type first so today\'s intake can be computed.'); return; }
     const info = computeDOL();
     const dol = info ? info.dolInt : (parseInt(document.getElementById('day').value) || 0);
@@ -4269,6 +4418,7 @@
   }
 
   document.getElementById('printReportBtn').addEventListener('click', () => {
+    if (!requireConfirmedEntries('all')) return;
     buildPrintArea();
     window.print();
   });
@@ -4673,7 +4823,7 @@
   }
 
   function collectPatientState(){
-    const state = { sex: GSEX, fields: {}, toggles: {}, entries: entries, energyLog: energyLog };
+    const state = { sex: GSEX, fields: {}, toggles: {}, entries: entries, energyLog: energyLog, confirmedChecks: Array.from(confirmedChecks) };
     PATIENT_FIELD_IDS.forEach(id => {
       const el = document.getElementById(id);
       if (el) state.fields[id] = el.value;
@@ -4716,6 +4866,7 @@
 
     entries = Array.isArray(state.entries) ? state.entries : [];
     energyLog = Array.isArray(state.energyLog) ? state.energyLog : [];
+    confirmedChecks = new Set(Array.isArray(state.confirmedChecks) ? state.confirmedChecks : []);
     modeUserSet = !!state.modeUserSet;
     if (state.mode) window.__nutMode = state.mode;
 
@@ -4798,6 +4949,7 @@
 
   function resetPatientForm(msg){
     currentPatientKey = null;
+    confirmedChecks = new Set();
     document.getElementById('bPid').value = '';
     document.getElementById('bDobDt').value = '';
     document.getElementById('gGaWk').value = ''; GA_WK = 22;
@@ -4983,6 +5135,7 @@
   }
 
   document.getElementById('downloadPatientDocBtn').addEventListener('click', () => {
+    if (!requireConfirmedEntries('all')) return;
     const pid = (document.getElementById('bPid').value || '').trim() || 'Patient';
     const html = buildPatientWordHtml();
     const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
@@ -4997,6 +5150,7 @@
   });
 
   document.getElementById('printPatientBtn').addEventListener('click', () => {
+    if (!requireConfirmedEntries('all')) return;
     const key = document.getElementById('savedPatientSelect').value;
     if (key) {
       const patients = getSavedPatients();
@@ -5021,6 +5175,16 @@
   function goStep(id, opts){
     opts = opts || {};
     if (id === 'iv' && !tpnMode()) id = 'feeds';
+    if (!opts.force && typeof unconfirmedCalcIssues === 'function') {
+      const open = unconfirmedCalcIssues();
+      if (open.length) {
+        const stop = Math.min(...open.map(i => STEP_ORDER.indexOf(i.step)));
+        if (STEP_ORDER.indexOf(id) > stop) {
+          if (opts.scroll !== false) { setTimeout(() => requireConfirmedEntries('calc'), 0); return; }
+          id = STEP_ORDER[stop];
+        }
+      }
+    }
     window.__step = id;
     let first = true;
     document.querySelectorAll('.calc-panel > [data-step]').forEach(el => {
