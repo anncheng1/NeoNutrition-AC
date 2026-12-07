@@ -9,7 +9,7 @@ Status: validation framework only. This document does not certify the calculator
 - Plotter user guide: https://fentongrowth.ca/docs/Fenton2025PlotterUsersManual.pdf
 - Clinical background: Fenton TR, Elmrayed S, Alshaikh BN. Fenton Third-Generation Growth Charts of Preterm Infants Without Abnormal Fetal Growth: A Systematic Review and Meta-Analysis. Paediatr Perinat Epidemiol. 2025;39(6):543-555. doi:10.1111/ppe.70035.
 - LMS provenance: obtain the authors' 2025 Fenton Growth Chart Clinical Calculator workbook or other explicitly authorised LMS data directly from the rights holder. Do not scrape, copy, infer, or redistribute third-party LMS tables without checking the licence and obtaining permission where required.
-- Current app implementation: digitised percentile knots and interpolation are approximations, not official LMS calculations. Keep this distinction visible until the replacement engine is implemented and validated.
+- Current app implementation (Dec 2026): no Fenton reference data are embedded. The in-app chart auto-plots the patient's own measurements, a forward projection band at the app's target weight velocity (15–25 g/kg/day from the latest weight; exponential growth, not a centile), and plausibility flags for likely entry errors. Centiles and Z-scores come only from the official Plotter via CSV export. Reinstating in-app centiles requires completing section 6 first.
 
 ## 2. Supported measurement ranges
 

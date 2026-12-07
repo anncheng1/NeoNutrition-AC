@@ -1005,6 +1005,10 @@
   .nut-calc .opt-note :is(ul,ol,li,p){color:inherit;}
   .lib-go,.wf-go{color:#7E9893 !important;}
   .app-ver{margin-left:6px;padding:1px 6px;border-radius:6px;background:#EAF3F1;color:#2F7F75;font-size:9px;letter-spacing:.04em;text-transform:none;font-weight:700;}
+  .row-flag td{background:#FDECE7 !important;}
+  .entry-flag{display:inline-block;padding:2px 7px;border-radius:8px;background:#C2410C;color:#fff;font-size:11px;font-weight:700;white-space:nowrap;cursor:help;}
+  #growthChecks ul li{margin:3px 0;line-height:1.4;}
+  #growthChecks .opt-note.coral{color:#6A2A1D;background:#FCECE7;} #growthChecks .opt-note.coral b{color:#6A2A1D;}
 </style>
 </head>
 <body>
@@ -1462,6 +1466,16 @@
         </div>
       </div>
 
+      <div class="chart-wrap">
+        <div class="chart-legend" id="growthLegend">
+          <span><i class="swatch" style="background:#1C2B39;"></i>Measurement</span>
+          <span><i class="swatch" style="background:#C2410C;"></i>Check entry</span>
+          <span id="legendBand"><i class="swatch" style="background:#BFE3DC;"></i>Projected 15–25 g/kg/d from latest weight</span>
+        </div>
+        <div id="growthChartSvg"><div class="chart-empty">Enter birth details above to plot the chart.</div></div>
+      </div>
+      <div id="growthChecks" aria-live="polite"></div>
+
       <div class="entry-form">
         <div>
           <label for="eDol">Postnatal day</label>
@@ -1483,16 +1497,10 @@
       </div>
 
       <table class="entries-table" id="entriesTable" style="display:none;">
-        <thead><tr><th>DOL</th><th>PMA</th><th>Wt</th><th>Official %ile</th><th>Len</th><th>Official %ile</th><th>HC</th><th>Official %ile</th><th></th></tr></thead>
+        <thead><tr><th>DOL</th><th>PMA</th><th>Wt</th><th>Velocity</th><th>Len</th><th>HC</th><th>Check</th><th></th></tr></thead>
         <tbody id="entriesBody"></tbody>
       </table>
 
-      <div class="chart-wrap">
-        <div class="chart-legend">
-          <span><i class="swatch" style="background:#1C2B39;"></i>Patient measurements only — official centiles are calculated on fentongrowth.ca</span>
-        </div>
-        <div id="growthChartSvg"><div class="chart-empty">Enter birth details above to plot the chart.</div></div>
-      </div>
     </div>
     <div class="card" id="longitudinalCard">
       <h3><span class="num">02</span>Longitudinal growth &amp; nutrition review</h3>
@@ -2225,7 +2233,7 @@
 <div id="printArea"></div>
 
 <script>
-  const APP_VERSION = '2026.12.07-a';
+  const APP_VERSION = '2026.12.08-a';
 
   // ---- Shared patient / growth state (declared first so every module can use it) ----
   let GSEX = 'boy', GMETRIC = 'w';
@@ -2370,6 +2378,77 @@
   function pctNumeric(){ return null; }
   function zNumeric(){ return null; }
 
+  // ---- Plausibility checks: flag numbers that look like entry errors ----
+  // Physiological sanity limits only (not Fenton centiles). Flags never block saving;
+  // they ask the clinician to re-check the number.
+  function growthDataChecks(list){
+    const GROWTH_CHECK = {
+      maxGainGKgD: 40,      // faster weight gain than this between two records is implausible
+      maxLossGKgD: 40,      // faster loss than this between two records suggests an entry error
+      maxEarlyLossFrac: 0.20, // >20% below birth weight in the first 14 days
+      lenDropCm: 1.0, lenMaxCmWk: 2.0,
+      hcDropCm: 0.5, hcMaxCmWk: 1.5,
+      hcLenRatio: [0.55, 1.0]
+    };
+    const out = { byId: {}, items: [] };
+    const add = (e, msg, level) => {
+      const id = String(e._id);
+      (out.byId[id] = out.byId[id] || []).push(msg);
+      out.items.push({ id, dol: e.dol, msg, level: level || 'check' });
+    };
+    const rows = (list || entries).filter(e => e && Number.isFinite(Number(e.dol))).slice().sort((a, b) => a.dol - b.dol);
+    const gaB = GA_WK + GA_DY / 7;
+    const info = (typeof computeDOL === 'function') ? computeDOL() : null;
+    const birth = rows.find(e => e.isBirth);
+    rows.forEach(e => {
+      if (info && e.dol > info.dolInt) add(e, `Day ${e.dol} is after today (day ${info.dolInt}) — check the postnatal day.`);
+      if (e.len != null && e.hc != null && Number(e.len) > 0) {
+        const r = Number(e.hc) / Number(e.len);
+        if (r > GROWTH_CHECK.hcLenRatio[1]) add(e, `Head circumference (${e.hc} cm) is larger than length (${e.len} cm) — the values may be swapped.`);
+        else if (r < GROWTH_CHECK.hcLenRatio[0]) add(e, `Head circumference (${e.hc} cm) is less than 55% of length (${e.len} cm) — check both values.`);
+      }
+    });
+    if (birth) {
+      const bw = Number(birth.wt);
+      if (gaB < 30 && bw > 2500) add(birth, `Birth weight ${bw} g at ${GA_WK}+${GA_DY} weeks is outside the physiological range — check weight and gestation.`);
+      if (gaB >= 34 && bw < 400) add(birth, `Birth weight ${bw} g at ${GA_WK}+${GA_DY} weeks is outside the physiological range — check weight and gestation.`);
+      rows.forEach(e => {
+        if (e === birth || !Number.isFinite(Number(e.wt))) return;
+        if (Number(e.wt) < bw * (1 - GROWTH_CHECK.maxEarlyLossFrac))
+          add(e, `Weight ${e.wt} g is ${fmt((1 - Number(e.wt) / bw) * 100, 0)}% below birth weight on day ${e.dol} — check entry; if correct, needs clinical review (fluids, hydration, growth).`, 'clinical');
+      });
+    }
+    const pairs = (key) => rows.filter(e => e[key] != null && Number.isFinite(Number(e[key])) && Number(e[key]) > 0);
+    const w = pairs('wt');
+    for (let i = 1; i < w.length; i++) {
+      const a = w[i - 1], b = w[i], d = b.dol - a.dol;
+      if (d <= 0) continue;
+      const v = ((Number(b.wt) - Number(a.wt)) / d) / ((Number(a.wt) + Number(b.wt)) / 2000);
+      if (v > GROWTH_CHECK.maxGainGKgD) add(b, `Weight gain of ${fmt(v, 0)} g/kg/day since day ${a.dol} is implausibly fast — check this weight and the previous one (${a.wt} g).`);
+      if (v < -GROWTH_CHECK.maxLossGKgD) add(b, `Weight loss of ${fmt(-v, 0)} g/kg/day since day ${a.dol} — check this weight and the previous one (${a.wt} g).`);
+    }
+    const l = pairs('len');
+    for (let i = 1; i < l.length; i++) {
+      const a = l[i - 1], b = l[i], wk = (b.dol - a.dol) / 7, dl = Number(b.len) - Number(a.len);
+      if (dl < -GROWTH_CHECK.lenDropCm) add(b, `Length fell ${fmt(-dl, 1)} cm since day ${a.dol} — likely a measurement or entry error.`);
+      else if (dl > Math.max(1.5, GROWTH_CHECK.lenMaxCmWk * wk)) add(b, `Length rose ${fmt(dl, 1)} cm in ${fmt(wk * 7, 0)} days — faster than physiological; check entry.`);
+    }
+    const h = pairs('hc');
+    for (let i = 1; i < h.length; i++) {
+      const a = h[i - 1], b = h[i], wk = (b.dol - a.dol) / 7, dh = Number(b.hc) - Number(a.hc);
+      if (dh < -GROWTH_CHECK.hcDropCm) add(b, `Head circumference fell ${fmt(-dh, 1)} cm since day ${a.dol} — likely a measurement or entry error.`);
+      else if (dh > Math.max(1.0, GROWTH_CHECK.hcMaxCmWk * wk)) add(b, `Head circumference rose ${fmt(dh, 1)} cm in ${fmt(wk * 7, 0)} days — check entry; if correct, needs clinical review (e.g. ventricular dilatation).`, 'clinical');
+    }
+    return out;
+  }
+  function renderGrowthChecks(checks){
+    const el = document.getElementById('growthChecks');
+    if (!el) return;
+    if (!checks.items.length) { el.innerHTML = ''; return; }
+    const lines = checks.items.slice().sort((a, b) => a.dol - b.dol).map(c => `<li><b>Day ${c.dol}:</b> ${c.msg}</li>`).join('');
+    el.innerHTML = `<div class="opt-note coral"><b>Check ${checks.items.length === 1 ? 'this entry' : 'these entries'}</b><ul style="margin:6px 0 0 18px;padding:0;">${lines}</ul></div>`;
+  }
+
   function metricValue(e, metric){
     if (metric === 'w') return e.wt != null ? e.wt / 1000 : null;
     if (metric === 'l') return e.len != null ? e.len : null;
@@ -2415,21 +2494,29 @@
     if (entries.length === 0) { tbl.style.display = 'none'; return; }
     tbl.style.display = '';
     const gaBirth = GA_WK + GA_DY / 7;
+    const checks = growthDataChecks();
+    renderGrowthChecks(checks);
+    let prev = null;
     body.innerHTML = entries.slice().sort((a, b) => a.dol - b.dol).map(e => {
       const pma = gaBirth + e.dol / 7;
-      const pmaWk = Math.floor(pma), pmaDy = Math.round((pma - pmaWk) * 7);
-      const wtPct = pctForMetric('w', GSEX, pma, e.wt / 1000);
-      const lenPct = e.len != null ? pctForMetric('l', GSEX, pma, e.len) : null;
-      const hcPct = e.hc != null ? pctForMetric('h', GSEX, pma, e.hc) : null;
-      return `<tr${e.isBirth || e.isLatest ? ' style="background:#F7F3E9;"' : ''}>
+      let pmaWk = Math.floor(pma), pmaDy = Math.round((pma - pmaWk) * 7);
+      if (pmaDy === 7) { pmaWk += 1; pmaDy = 0; }
+      let vel = '—';
+      if (prev && e.dol > prev.dol && Number(e.wt) > 0 && Number(prev.wt) > 0) {
+        const v = ((Number(e.wt) - Number(prev.wt)) / (e.dol - prev.dol)) / ((Number(e.wt) + Number(prev.wt)) / 2000);
+        vel = (v > 0 ? '+' : '') + fmt(v, 1);
+      }
+      if (Number(e.wt) > 0) prev = e;
+      const msgs = checks.byId[String(e._id)] || [];
+      const flag = msgs.length ? `<span class="entry-flag" title="${msgs.join(' ').replace(/"/g, '&quot;')}">⚠ check</span>` : '';
+      return `<tr${msgs.length ? ' class="row-flag"' : (e.isBirth || e.isLatest ? ' style="background:#F7F3E9;"' : '')}>
         <td class="mono">${e.dol}${e.isBirth ? ' (birth)' : (e.isLatest ? ' (latest)' : '')}</td>
         <td class="mono">${pmaWk}w${pmaDy}d</td>
         <td class="mono">${e.wt} g</td>
-        <td class="mono">${wtPct}</td>
+        <td class="mono">${vel}</td>
         <td class="mono">${e.len != null ? e.len + ' cm' : '—'}</td>
-        <td class="mono">${lenPct != null ? lenPct : '—'}</td>
         <td class="mono">${e.hc != null ? e.hc + ' cm' : '—'}</td>
-        <td class="mono">${hcPct != null ? hcPct : '—'}</td>
+        <td>${flag}</td>
         <td>${e.isBirth || e.isLatest ? '' : `<span class="btn-ghost" onclick="removeEntry('${e._id}')">remove</span>`}</td>
       </tr>`;
     }).join('');
@@ -2448,31 +2535,58 @@
   function chartSvgMarkup(metric){
     const gaB = GA_WK + GA_DY / 7;
     if (gaB >= 37) return '<div class="chart-empty">Fenton preterm growth plotting is not intended for infants born at term. Use the appropriate term reference.</div>';
+    const checks = growthDataChecks();
     const pts = entries
-      .map(e => ({ dol: e.dol, val: metricValue(e, metric) }))
+      .map(e => ({ dol: e.dol, val: metricValue(e, metric), flagged: !!checks.byId[String(e._id)] }))
       .filter(p => p.val != null && Number.isFinite(Number(p.val)))
-      .map(p => ({ pma: gaB + p.dol / 7, val: Number(p.val) }))
+      .map(p => ({ pma: gaB + p.dol / 7, val: Number(p.val), dol: p.dol, flagged: p.flagged }))
       .filter(p => p.pma >= FENTON_MIN_PMA[metric] && p.pma <= FENTON_MAX_PMA)
       .sort((a,b) => a.pma-b.pma);
     if (!pts.length) return '<div class="chart-empty">No measurements within the Fenton 2025 age range. Add measurements or export the data for the official Plotter.</div>';
-    let xMin = Math.max(FENTON_MIN_PMA[metric], Math.floor(Math.min(...pts.map(p=>p.pma))-1));
-    let xMax = Math.min(FENTON_MAX_PMA, Math.ceil(Math.max(...pts.map(p=>p.pma))+1));
+    // Weight only: projected band at the app's target velocity, from the latest weight, 14 days ahead.
+    // Exponential growth W(t) = W0 * exp(v * t / 1000), v in g/kg/day. Not a Fenton centile.
+    let band = null;
+    if (metric === 'w') {
+      const last = pts[pts.length - 1];
+      const tgt = growthTarget(gaB);
+      const m = String(tgt.range).match(/(\d+)\D+(\d+)/);
+      if (last && m) {
+        const vLo = Number(m[1]), vHi = Number(m[2]);
+        const steps = [0, 2, 4, 6, 8, 10, 12, 14];
+        band = { vLo, vHi, lo: steps.map(t => ({ pma: last.pma + t / 7, val: last.val * Math.exp(vLo * t / 1000) })),
+                 hi: steps.map(t => ({ pma: last.pma + t / 7, val: last.val * Math.exp(vHi * t / 1000) })) };
+        band.lo = band.lo.filter(p => p.pma <= FENTON_MAX_PMA); band.hi = band.hi.filter(p => p.pma <= FENTON_MAX_PMA);
+        if (band.lo.length < 2) band = null;
+      }
+    }
+    const allX = pts.map(p => p.pma).concat(band ? band.hi.map(p => p.pma) : []);
+    const allY = pts.map(p => p.val).concat(band ? band.hi.map(p => p.val).concat(band.lo.map(p => p.val)) : []);
+    let xMin = Math.max(FENTON_MIN_PMA[metric], Math.floor(Math.min(...allX)-1));
+    let xMax = Math.min(FENTON_MAX_PMA, Math.ceil(Math.max(...allX)+1));
     if (xMax <= xMin) xMax = Math.min(FENTON_MAX_PMA, xMin+1);
-    let yMin = Math.min(...pts.map(p=>p.val)), yMax = Math.max(...pts.map(p=>p.val));
+    let yMin = Math.min(...allY), yMax = Math.max(...allY);
     const pad = (yMax-yMin)*0.12 || (metric==='w'?0.1:1);
     yMin -= pad; yMax += pad;
-    const W=640,H=320,ML=58,MR=18,MT=16,MB=38,plotW=W-ML-MR,plotH=H-MT-MB;
+    // Size the drawing to the container so text stays readable on phones
+    const cw = (document.getElementById('growthChartSvg') || {}).clientWidth || 640;
+    const W = Math.max(320, Math.min(640, Math.round(cw))), H = W < 480 ? 280 : 320;
+    const ML=52,MR=14,MT=18,MB=38,plotW=W-ML-MR,plotH=H-MT-MB;
     const x=w=>ML+(w-xMin)/(xMax-xMin)*plotW, y=v=>MT+(1-(v-yMin)/(yMax-yMin))*plotH;
     let grid='',xLabels='',yLabels='';
-    for(let w=Math.ceil(xMin);w<=xMax;w++){const xx=x(w);grid+=`<line x1="${xx}" y1="${MT}" x2="${xx}" y2="${MT+plotH}" stroke="#E4DDD0"/>`;xLabels+=`<text x="${xx}" y="${H-17}" font-size="10" fill="#8B95A1" text-anchor="middle">${w}</text>`;}
+    for(let w=Math.ceil(xMin);w<=xMax;w++){const xx=x(w);grid+=`<line x1="${xx}" y1="${MT}" x2="${xx}" y2="${MT+plotH}" stroke="#E4DDD0"/>`;if (W >= 480 || w % 2 === 0) xLabels+=`<text x="${xx}" y="${H-17}" font-size="11" fill="#5E6B78" text-anchor="middle">${w}</text>`;}
     const step=(yMax-yMin)/5;
-    for(let k=0;k<=5;k++){const v=yMin+step*k,yy=y(v);grid+=`<line x1="${ML}" y1="${yy}" x2="${ML+plotW}" y2="${yy}" stroke="#E4DDD0"/>`;yLabels+=`<text x="${ML-7}" y="${yy+3}" font-size="10" fill="#8B95A1" text-anchor="end">${v.toFixed(metric==='w'?2:1)}</text>`;}
+    for(let k=0;k<=5;k++){const v=yMin+step*k,yy=y(v);grid+=`<line x1="${ML}" y1="${yy}" x2="${ML+plotW}" y2="${yy}" stroke="#E4DDD0"/>`;yLabels+=`<text x="${ML-6}" y="${yy+4}" font-size="11" fill="#5E6B78" text-anchor="end">${v.toFixed(metric==='w'?2:1)}</text>`;}
     const path=pts.map((p,i)=>(i?'L':'M')+x(p.pma).toFixed(1)+','+y(p.val).toFixed(1)).join(' ');
-    const dots=pts.map(p=>`<circle cx="${x(p.pma).toFixed(1)}" cy="${y(p.val).toFixed(1)}" r="4" fill="#1C2B39" stroke="#fff" stroke-width="1.5"><title>${p.pma.toFixed(2)} weeks · ${p.val}</title></circle>`).join('');
-    const axis=metric==='w'?'Weight (g)':(metric==='l'?'Length (cm)':'Head circumference (cm)');
-    return `<div class="opt-note warn"><b>Patient measurements only.</b> Reference centiles and Z-scores are calculated by the official Fenton 2025 Plotter, not by this local chart.</div><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="width:100%;max-width:100%;height:auto;display:block">${grid}<line x1="${ML}" y1="${MT}" x2="${ML}" y2="${MT+plotH}" stroke="#1C2B39"/><line x1="${ML}" y1="${MT+plotH}" x2="${ML+plotW}" y2="${MT+plotH}" stroke="#1C2B39"/><path d="${path}" fill="none" stroke="#1C2B39" stroke-width="2.2"/>${dots}${xLabels}${yLabels}<text x="${ML+plotW/2}" y="${H-3}" font-size="10.5" fill="#4A5A68" text-anchor="middle">Postmenstrual age (weeks)</text><text x="13" y="${MT+plotH/2}" font-size="10.5" fill="#4A5A68" text-anchor="middle" transform="rotate(-90 13 ${MT+plotH/2})">${axis}</text></svg>`;
+    const unitTxt = metric === 'w' ? ' kg' : ' cm';
+    const dots=pts.map(p=>`<circle cx="${x(p.pma).toFixed(1)}" cy="${y(p.val).toFixed(1)}" r="${p.flagged ? 6 : 4}" fill="${p.flagged ? '#C2410C' : '#1C2B39'}" stroke="#fff" stroke-width="1.5"><title>Day ${p.dol} · ${p.pma.toFixed(1)} wk PMA · ${p.val}${unitTxt}${p.flagged ? ' · CHECK ENTRY' : ''}</title></circle>`).join('');
+    const bandSvg = band ? `<path d="${band.hi.map((p,i)=>(i?'L':'M')+x(p.pma).toFixed(1)+','+y(p.val).toFixed(1)).join(' ')} ${band.lo.slice().reverse().map(p=>'L'+x(p.pma).toFixed(1)+','+y(p.val).toFixed(1)).join(' ')} Z" fill="#BFE3DC" fill-opacity="0.55" stroke="none"/><text x="${x(band.hi[band.hi.length-1].pma).toFixed(1)}" y="${(y(band.hi[band.hi.length-1].val)-6).toFixed(1)}" font-size="11" font-weight="700" fill="#1F6E65" text-anchor="end">${band.vLo}–${band.vHi} g/kg/d</text>` : '';
+    const axis=metric==='w'?'Weight (kg)':(metric==='l'?'Length (cm)':'Head circumference (cm)');
+    const lb = document.getElementById('legendBand'); if (lb) lb.style.display = band ? '' : 'none';
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="width:100%;max-width:100%;height:auto;display:block">${grid}<line x1="${ML}" y1="${MT}" x2="${ML}" y2="${MT+plotH}" stroke="#1C2B39"/><line x1="${ML}" y1="${MT+plotH}" x2="${ML+plotW}" y2="${MT+plotH}" stroke="#1C2B39"/>${bandSvg}<path d="${path}" fill="none" stroke="#1C2B39" stroke-width="2.2"/>${dots}${xLabels}${yLabels}<text x="${ML+plotW/2}" y="${H-3}" font-size="11.5" fill="#4A5A68" text-anchor="middle">Postmenstrual age (weeks)</text><text x="13" y="${MT+plotH/2}" font-size="11.5" fill="#4A5A68" text-anchor="middle" transform="rotate(-90 13 ${MT+plotH/2})">${axis}</text></svg>`;
   }
 
+  let __chartResizeT = null;
+  window.addEventListener('resize', () => { clearTimeout(__chartResizeT); __chartResizeT = setTimeout(() => { if (window.__view === 'growth') buildChart(); }, 150); });
   function buildChart(){
     const gaBirth = GA_WK + GA_DY / 7;
     const hasOutOfRangePma = entries.some(e => {
@@ -2550,9 +2664,9 @@
     const len = lenRaw !== '' ? Number(lenRaw) : null;
     const hc = hcRaw !== '' ? Number(hcRaw) : null;
     if (dolRaw === '' || !Number.isInteger(dol) || dol < 0 || dol > 250) { alert('Postnatal day must be a whole number from 0 to 250.'); return; }
-    if (wtRaw === '' || !Number.isFinite(wt) || wt < 300 || wt > 6000) { alert('Enter a valid weight from 300 to 6000 g.'); return; }
-    if (len !== null && (!Number.isFinite(len) || len < 20 || len > 60)) { alert('Length must be between 20 and 60 cm, or left blank.'); return; }
-    if (hc !== null && (!Number.isFinite(hc) || hc < 15 || hc > 45)) { alert('Head circumference must be between 15 and 45 cm, or left blank.'); return; }
+    if (wtRaw === '' || !Number.isFinite(wt) || wt < 300 || wt > 6000) { alert(wt > 0 && wt < 10 ? `Weight looks like kilograms (${wt}). Enter grams, e.g. ${Math.round(wt * 1000)} g.` : 'Enter a valid weight from 300 to 6000 g.'); return; }
+    if (len !== null && (!Number.isFinite(len) || len < 20 || len > 60)) { alert(len > 200 && len < 600 ? `Length looks like millimetres (${len}). Enter centimetres, e.g. ${(len / 10).toFixed(1)} cm.` : 'Length must be between 20 and 60 cm, or left blank.'); return; }
+    if (hc !== null && (!Number.isFinite(hc) || hc < 15 || hc > 45)) { alert(hc > 150 && hc < 450 ? `Head circumference looks like millimetres (${hc}). Enter centimetres, e.g. ${(hc / 10).toFixed(1)} cm.` : 'Head circumference must be between 15 and 45 cm, or left blank.'); return; }
     if (entries.some(e => Number(e.dol) === dol)) { alert('A measurement is already recorded for this postnatal day. Review or remove the existing entry before adding another, to avoid duplicate-day velocity calculations.'); return; }
     entries.push({ _id: Date.now() + Math.random(), dol, wt, len, hc });
     document.getElementById('eWt').value = '';
@@ -3655,6 +3769,25 @@
     // ---- Actionable clinical flags ----
     const flagsEl = document.getElementById('clinicalFlags');
     const flags = [];
+    // ---- Entry checks: numbers that look like typing errors ----
+    {
+      const entryFlags = [];
+      const gaIn = parseFloat(document.getElementById('gGaWk').value);
+      if (Number.isFinite(gaIn) && (gaIn < 22 || gaIn > 44)) entryFlags.push(`Gestation ${gaIn} weeks is outside 22–44 weeks.`);
+      const dobVal = document.getElementById('bDobDt').value;
+      if (dobVal) { const dt = new Date(dobVal); if (!isNaN(dt) && dt.getTime() > Date.now() + 60 * 60 * 1000) entryFlags.push('Date/time of birth is in the future.'); }
+      if (volMlKgDay > 220) entryFlags.push(`Feeds work out at ${fmt(volMlKgDay,0)} mL/kg/d — check mL per feed and the interval.`);
+      const gc = growthDataChecks(entries.filter(e => e.isBirth || e.isLatest));
+      gc.items.forEach(c => entryFlags.push(c.msg));
+      // The dosing weight is the highest recorded weight: warn if it comes from a flagged entry
+      if (document.getElementById('fRefSrc').value !== 'birth') {
+        const all = growthDataChecks();
+        const best = bestWeight();
+        const src = entries.find(e => !e.isBirth && Number(e.wt) === best && all.byId[String(e._id)]);
+        if (src) entryFlags.push(`The dosing weight (${best} g) comes from a flagged measurement on day ${src.dol}. Every per-kg value on this page uses it — check or remove that entry on the Growth screen.`);
+      }
+      entryFlags.forEach(m => flags.push(`<b>Check entry:</b> ${m}`));
+    }
     if (!tpnMode()) {
       const ftg = totalFluidTarget(refWeight, dayNum);
       if (volMlKgDay < (ftg.min != null ? ftg.min : ftg.lo - 10)) flags.push(`Feeds (${fmt(volMlKgDay,0)} mL/kg/d) are below today's fluid target (${fluidRangeTxt(ftg)} mL/kg/d). Advance feeds, or switch to "Feeds + IV / TPN" for a top-up.`);
@@ -4986,6 +5119,7 @@
     document.getElementById('calcTop').style.display = v === 'calc' ? '' : 'none';
     document.querySelector('.lib-section').style.display = v === 'lib' ? '' : 'none';
     document.getElementById('growthView').style.display = v === 'growth' ? '' : 'none';
+    if (v === 'growth' && typeof buildChart === 'function') buildChart();
     if (v === 'lib' && !opts.keepTopic) setLibMode('index');
     const ft = document.querySelector('body > footer');
     if (ft) ft.style.display = v === 'lib' ? '' : 'none';
