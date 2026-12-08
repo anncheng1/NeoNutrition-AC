@@ -4929,7 +4929,8 @@
     'sNaDose', 'sNaFreq', 'sPhos', 'sCaCO3', 'sCaFreq', 'sMyo', 'sCarb', 'sCarbUnit', 'sMct', 'sMctFreq',
     'ivType', 'ivRate', 'lipidRate', 'kvoType', 'kvoRate',
     'naTarget', 'naTargetCustom', 'naFormulation',
-    'microFe', 'microVitD', 'microZn', 'microCu', 'microSe', 'microI'
+    'microFe', 'microVitD', 'microZn', 'microCu', 'microSe', 'microI',
+    'safetySampleTime', 'safetyGlucose', 'safetyPhosphate', 'safetyPotassium', 'safetyMagnesium', 'safetyCalcium', 'safetyLabNotes'
   ];
 
   function getSavedPatients(){
@@ -4949,9 +4950,8 @@
       const el = document.getElementById(id);
       if (el) state.fields[id] = el.value;
     });
-    state.toggles.includeEnteral = document.getElementById('includeEnteralToggle').checked;
-    state.toggles.includeLipid = document.getElementById('includeLipidToggle').checked;
     state.toggles.hypo = document.getElementById('hypoToggle').checked;
+    state.toggles.maternalDiabetes = document.getElementById('maternalDiabetesRisk').checked;
     state.mode = tpnMode() ? 'tpn' : 'enteral';
     state.modeUserSet = modeUserSet;
     return state;
@@ -4975,12 +4975,9 @@
     });
 
     if (state.toggles) {
-      document.getElementById('includeEnteralToggle').checked = !!state.toggles.includeEnteral;
-      document.getElementById('includeLipidToggle').checked = !!state.toggles.includeLipid;
       document.getElementById('hypoToggle').checked = !!state.toggles.hypo;
+      document.getElementById('maternalDiabetesRisk').checked = !!state.toggles.maternalDiabetes;
     }
-    enteralToggleUserSet = true;
-    lipidToggleUserSet = true;
     // Restored rate/interval fields represent a deliberate prior entry — treat
     // them as manual so the auto-calc doesn't immediately overwrite them.
     ivRateUserOverridden = true;
@@ -5101,8 +5098,6 @@
     ivRateUserOverridden = false;
     lipidRateUserOverridden = false;
     intervalUserOverridden = false;
-    enteralToggleUserSet = false;
-    lipidToggleUserSet = false;
     modeUserSet = false;
     document.getElementById('savedPatientSelect').value = '';
     goStep('baby');
