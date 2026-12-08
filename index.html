@@ -1377,12 +1377,8 @@
         <div id="pnDayTable" style="position:relative; z-index:1; margin-top:12px;"></div>
       </details>
       <details class="more-box" style="margin-bottom:0;">
-        <summary>Fluid calculation options</summary>
-        <div style="margin-top:12px;">
-          <label class="pn-check"><input type="checkbox" id="includeEnteralToggle" checked> Count enteral feeds in the fluid total <span style="color:#7FBDB3;">(auto-off when ≤20 mL/kg/d trophic)</span></label>
-          <label class="pn-check"><input type="checkbox" id="includeLipidToggle" checked> Count lipid in the fluid total <span style="color:#7FBDB3;">(auto-off when &lt;10 mL/kg/d)</span></label>
-          <p class="tt-note" style="margin:0;">Max TPN 135 mL/kg/d; max lipid 15 mL/kg/d (≈3 g/kg/d at 20%) — flagged if exceeded. Heparin saline counted as 0.9% NS. GIR and nutrients from all IV lines appear in Results.</p>
-        </div>
+        <summary>Fluid calculation notes</summary>
+        <p class="tt-note" style="margin:12px 0 0;">All administered enteral feeds, IV/TPN, lipid and KVO are included in the displayed total fluid and in the automatic IV allowance calculation. Trophic feeds and early lipid are not excluded. Max TPN 135 mL/kg/d; max lipid 15 mL/kg/d (≈3 g/kg/d at 20%) — flagged if exceeded. Heparin saline is counted as 0.9% saline.</p>
       </details>
     </div>
 
@@ -1399,6 +1395,21 @@
         <div id="handoverStatus" class="handover-status" role="status" aria-live="polite"></div>
       </section>
       <div id="clinicalFlags" style="margin-bottom:18px;"></div>
+      <details class="more-box" id="metabolicSafetyPanel" open>
+        <summary>ELBW / SGA refeeding and LGA hypoglycaemia monitoring</summary>
+        <p class="tt-note">Enter the latest measured values and sampling time. This is a monitoring aid, not an automated diagnosis or treatment protocol. Interpret against local neonatal laboratory ranges and the infant's serial trend.</p>
+        <div class="calc-inputs" style="margin-top:10px;">
+          <div class="field full"><label class="pn-check"><input type="checkbox" id="maternalDiabetesRisk"> Maternal diabetes / infant of diabetic mother</label></div>
+          <div class="field"><label for="safetySampleTime">Latest sample date/time</label><input type="datetime-local" id="safetySampleTime"></div>
+          <div class="field"><label for="safetyGlucose">Blood glucose (mmol/L)</label><input type="number" id="safetyGlucose" min="0" step="0.1" placeholder="Not entered"></div>
+          <div class="field"><label for="safetyPhosphate">Phosphate (mmol/L)</label><input type="number" id="safetyPhosphate" min="0" step="0.01" placeholder="Not entered"></div>
+          <div class="field"><label for="safetyPotassium">Potassium (mmol/L)</label><input type="number" id="safetyPotassium" min="0" step="0.1" placeholder="Not entered"></div>
+          <div class="field"><label for="safetyMagnesium">Magnesium (mmol/L)</label><input type="number" id="safetyMagnesium" min="0" step="0.01" placeholder="Not entered"></div>
+          <div class="field"><label for="safetyCalcium">Calcium (mmol/L)</label><input type="number" id="safetyCalcium" min="0" step="0.01" placeholder="Not entered"></div>
+          <div class="field full"><label for="safetyLabNotes">Lab type / trend / clinical notes</label><input type="text" id="safetyLabNotes" placeholder="e.g. ionised calcium; compare with previous result"></div>
+        </div>
+        <div id="metabolicSafetyAlerts" aria-live="polite" style="margin-top:10px;"></div>
+      </details>
       <details class="more-box">
         <summary>Detailed breakdown — calories by source, osmolarity, velocity, reference targets</summary>
       <div class="readout-grid" id="nutSummaryReadouts" style="margin:14px 0;"></div>
@@ -3178,7 +3189,7 @@
     const ca = pre ? (d <= 3 ? [0.8,2.0] : [1.6,3.5]) : [0.8,1.5];
     const p = pre ? (d <= 3 ? [1.0,2.0] : [1.6,3.5]) : [0.7,1.3];
     return {
-      aa: { lo: aaLo, hi: aaHi, max: pre && wtG < 1500 ? 4.0 : aaMax + 0.5 },
+      aa: { lo: aaLo, hi: aaHi, max: aaMax },
       lipid: { lo: lipid[0], hi: lipid[1], max: pre ? 4 : 3 },
       gir: { lo: gir[0], hi: gir[1], max: 12 },
       kcal: { lo: kcal[0], hi: kcal[1] },
@@ -3408,9 +3419,6 @@
     renderFluids();
   });
 
-  let enteralToggleUserSet = false;
-  let lipidToggleUserSet = false;
-
   function suggestedIvFluidMlKgDay(targetMid, enteralMlKgDay, lipidMlKgDay, kvoMlKgDay){
     return Math.max(0, targetMid - enteralMlKgDay - lipidMlKgDay - kvoMlKgDay);
   }
@@ -3457,18 +3465,11 @@
     const kvoRateVal = parseFloat(document.getElementById('kvoRate').value) || 0;
     const kvoMlKgDay = (kvoRateVal * 24) / refKg;
 
-    const isTrophic = enteralMlKgDay <= 20;
-    const isLowLipid = lipidMlKgDay < 10;
-
-    // Auto-suggest the toggle state (excluded when below the respective threshold)
-    // unless the user has manually clicked that toggle.
-    const enteralToggle = document.getElementById('includeEnteralToggle');
-    const lipidToggle = document.getElementById('includeLipidToggle');
-    if (!enteralToggleUserSet) enteralToggle.checked = !isTrophic;
-    if (!lipidToggleUserSet) lipidToggle.checked = !isLowLipid;
-
-    const effectiveEnteral = enteralToggle.checked ? enteralMlKgDay : 0;
-    const effectiveLipid = lipidToggle.checked ? lipidMlKgDay : 0;
+    // Count every administered fluid component, including trophic feeds and
+    // early lipid, when calculating the remaining IV allowance. The displayed
+    // total-fluid calculation below already includes all these components.
+    const effectiveEnteral = enteralMlKgDay;
+    const effectiveLipid = lipidMlKgDay;
 
     // KVO contributes to total fluid and must be deducted from the remaining allowance.
     const suggestedIvMlKgDay = suggestedIvFluidMlKgDay(targetMid, effectiveEnteral, effectiveLipid, kvoMlKgDay);
@@ -3491,16 +3492,6 @@
     renderTpnAdvisory(refWeight, dayNum, enteralMlKgDay);
   }
 
-  document.getElementById('includeEnteralToggle').addEventListener('change', function(){
-    enteralToggleUserSet = true;
-    renderFluidTarget();
-    renderFluids();
-  });
-  document.getElementById('includeLipidToggle').addEventListener('change', function(){
-    lipidToggleUserSet = true;
-    renderFluidTarget();
-    renderFluids();
-  });
   document.getElementById('ivRate').addEventListener('input', function(){
     if (!programmaticIvUpdate) { ivRateUserOverridden = true; document.getElementById('ivAutoTag').textContent = '(manual)'; }
     renderFluids();
@@ -3510,6 +3501,46 @@
     renderFluidTarget();
     renderFluids();
   });
+
+  function renderMetabolicSafetyPanel(){
+    const out = document.getElementById('metabolicSafetyAlerts');
+    if (!out) return;
+    const bw = parseFloat(document.getElementById('bWt').value) || 0;
+    const day = parseInt(document.getElementById('day').value) || 1;
+    const size = bw > 0 ? fentonBirthSize(GSEX, GA_WK, bw) : null;
+    const sga = !!(size && !size.unavailable && size.cls === 'SGA');
+    const lga = !!(size && !size.unavailable && size.cls === 'LGA');
+    const elbw = bw > 0 && bw < 1000;
+    const maternalDM = document.getElementById('maternalDiabetesRisk').checked;
+    const hypoTreatment = document.getElementById('hypoToggle').checked;
+    const values = [
+      ['Glucose', 'safetyGlucose', 'mmol/L'],
+      ['Phosphate', 'safetyPhosphate', 'mmol/L'],
+      ['Potassium', 'safetyPotassium', 'mmol/L'],
+      ['Magnesium', 'safetyMagnesium', 'mmol/L'],
+      ['Calcium', 'safetyCalcium', 'mmol/L']
+    ];
+    const entered = values.filter(([,id]) => document.getElementById(id).value !== '');
+    const readouts = entered.length
+      ? '<p><b>Entered latest results:</b> ' + entered.map(([label,id,unit]) => label + ' ' + document.getElementById(id).value + ' ' + unit).join(' · ') + '</p>'
+      : '<p>No laboratory results entered yet.</p>';
+    const alerts = [];
+    if ((elbw || sga) && day <= 7) {
+      alerts.push('<li><b>Refeeding / electrolyte risk:</b> ' + (elbw ? 'ELBW' : '') + (elbw && sga ? ' and ' : '') + (sga ? 'SGA' : '') + ' in the first week. Ensure baseline and serial phosphate, potassium, magnesium and calcium are reviewed alongside glucose/energy and amino-acid delivery, renal function, fluid balance and clinical status.</li>');
+      alerts.push('<li>Assess the direction and magnitude of change from baseline using local neonatal reference ranges. Risk status alone does not diagnose refeeding syndrome; do not automatically withhold or reduce amino acids solely because the infant is at risk.</li>');
+    }
+    if (lga || maternalDM || hypoTreatment) {
+      alerts.push('<li><b>Neonatal hypoglycaemia risk:</b> ' + [lga ? 'LGA by the app birth-size chart' : '', maternalDM ? 'maternal diabetes selected' : '', hypoTreatment ? 'hypoglycaemia treatment selected' : ''].filter(Boolean).join('; ') + '. Follow the unit screening/treatment protocol and document timed glucose responses after each intervention.</li>');
+      alerts.push('<li>Use the displayed IV GIR for the IV glucose infusion. Keep enteral carbohydrate intake separate; it is not interchangeable with IV GIR. Persistent/recurrent hypoglycaemia or an unexpectedly high GIR requirement warrants senior review and a protocol-directed critical sample.</li>');
+    }
+    if (!alerts.length) alerts.push('<li>Enter birth details and select maternal diabetes / hypoglycaemia treatment where applicable to activate the relevant monitoring reminders.</li>');
+    const sample = document.getElementById('safetySampleTime').value;
+    const notes = document.getElementById('safetyLabNotes').value.trim();
+    out.innerHTML = '<div class="opt-note warn"><ul style="margin:0;">' + alerts.join('') + '</ul>' + readouts +
+      (sample ? '<p><b>Sample:</b> ' + sample.replace('T',' ') + '</p>' : '') +
+      (notes ? '<p><b>Notes:</b> ' + notes.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])) + '</p>' : '') +
+      '</div>';
+  }
 
   function renderTpnAdvisory(refWeight, dayNum, enteralMlKgDay){
     const el = document.getElementById('tpnAdvisory');
@@ -5824,9 +5855,18 @@
     });
   }
 
+  // Keep the dedicated metabolic monitoring reminders current as clinical inputs change.
+  document.addEventListener('input', function(e){
+    if (e.target && ['bWt','gGaWk','gGaDy','day','hypoToggle','maternalDiabetesRisk','safetySampleTime','safetyGlucose','safetyPhosphate','safetyPotassium','safetyMagnesium','safetyCalcium','safetyLabNotes'].includes(e.target.id)) renderMetabolicSafetyPanel();
+  });
+  document.addEventListener('change', function(e){
+    if (e.target && ['bWt','gGaWk','gGaDy','day','hypoToggle','maternalDiabetesRisk','safetySampleTime','safetyGlucose','safetyPhosphate','safetyPotassium','safetyMagnesium','safetyCalcium','safetyLabNotes'].includes(e.target.id)) renderMetabolicSafetyPanel();
+  });
+
   // ---- Init ----
   initModeControl();
   onBirthDetailsChange();
+  renderMetabolicSafetyPanel();
   if (TPN_TYPES.includes(document.getElementById('ivType').value)) autoStartLipid();
   renderFeedCalc();
   renderSchedule();
