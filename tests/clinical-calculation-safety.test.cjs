@@ -67,6 +67,7 @@ vm.runInContext([
   extractFunction('ironPlan'),
   extractFunction('ironTargetRange'),
   extractFunction('growthTarget'),
+  extractFunction('pmaParts'),
   extractFunction('suggestedMode'),
   extractFunction('fentonBirthSize'),
   extractFunction('renderSgaBanner'),
@@ -86,14 +87,28 @@ test('DOL follows local calendar date, not UTC 08:00 boundary', () => {
   assert.ok(result.dolFloat > 1.3 && result.dolFloat < 1.34);
 });
 
-test('date-and-time DOB (datetime-local input) is parsed, not ignored', () => {
+test('birth TIME is used: Day 1 is the first 24 h after the entered birth time', () => {
   const saved = elements.bDobDt.value;
-  elements.bDobDt.value = '2026-11-09T08:00';
-  const dob = context.getDOB();
-  assert.ok(dob, 'datetime-local value must produce a DOB');
-  assert.equal(dob.getDate(), 9);
-  assert.equal(context.computeDOL().dolInt, 1);
+  // Fixed clock is ~07:40 on 10 Nov 2026 (see DOL test above).
+  elements.bDobDt.value = '2026-11-09T08:00';            // ~23.7 h old
+  const a = context.computeDOL();
+  assert.equal(a.dob.getHours(), 8, 'birth time must not be discarded');
+  assert.equal(a.dolInt, 0);
+  assert.equal(a.dayOfLife, 1);
+  elements.bDobDt.value = '2026-11-09T07:00';            // ~24.7 h old
+  const b = context.computeDOL();
+  assert.equal(b.dolInt, 1);
+  assert.equal(b.dayOfLife, 2);
+  elements.bDobDt.value = '2026-11-10T07:00';            // ~0.7 h old — not "7 hours" of clock time
+  const c = context.computeDOL();
+  assert.equal(c.dayOfLife, 1);
+  assert.ok(c.hours < 1.5, `hours since birth ${c.hours}`);
   elements.bDobDt.value = saved;
+});
+
+test('PMA days roll over to the next week instead of showing 7d', () => {
+  assert.equal(context.pmaParts(29 + 6.6 / 7).text, '30w 0d');
+  assert.equal(context.pmaParts(29 + 3 / 7).text, '29w 3d');
 });
 
 test('preterm fluid keeps Malaysian Paediatric Protocols start values as the unit value, within an ESPGHAN 2018 range', () => {
@@ -145,6 +160,9 @@ test('preterm vitamin D uses IU/kg/day target and an absolute 1,000 IU/day upper
 
 test('term vitamin D status uses the fixed 400 IU/day MOH reference', () => {
   assert.equal(context.vitaminDIntakeStatus(400, 3200, false).status, 'green');
+  assert.equal(context.vitaminDIntakeStatus(438, 3200, false).status, 'green', 'Appeton Baby Drops 1 mL = 438 IU/day is a routine dose');
+  assert.equal(context.vitaminDIntakeStatus(500, 3200, false).status, 'green');
+  assert.equal(context.vitaminDIntakeStatus(501, 3200, false).status, 'yellow');
   assert.equal(context.vitaminDIntakeStatus(600, 3200, false).status, 'yellow');
   assert.equal(context.vitaminDIntakeStatus(1100, 3200, false).status, 'red');
 });
@@ -194,9 +212,11 @@ test('birth size is not classified below 22 completed weeks', () => {
   assert.match(elements.sgaBanner.innerHTML, /Birth size not classified/);
 });
 
-test('preterm weight-gain reference uses the MOH 15–25 g/kg/day range', () => {
-  assert.equal(context.growthTarget(32).range, '15–25 g/kg/d');
-  assert.equal(context.growthTarget(36.9).range, '15–25 g/kg/d');
+test('weight-gain target follows the Library PMA table (Fenton & Kim 2013; Landau-Crangle 2018)', () => {
+  assert.equal(context.growthTarget(26).range, '19–21 g/kg/d');
+  assert.equal(context.growthTarget(32.9).range, '19–21 g/kg/d');
+  assert.equal(context.growthTarget(33).range, '13–19 g/kg/d');
+  assert.equal(context.growthTarget(37.9).range, '13–19 g/kg/d');
   assert.equal(context.growthTarget(38).range, '8–11 g/kg/d');
 });
 

@@ -1329,6 +1329,9 @@
             <option value="tpnD75">TPN (D7.5%)</option>
             <option value="tpnHighNa">TPN (high sodium)</option>
             <option value="tpnPeripheral">TPN (peripheral)</option>
+            <option value="tpnTerm">TPN (standard term)</option>
+            <option value="tpnPeriphTerm">TPN (peripheral term)</option>
+            <option value="tpnFluidRestr">TPN (fluid-restricted preterm)</option>
           </select>
         </div>
         <div class="field">
@@ -1395,7 +1398,7 @@
       <details class="more-box">
         <summary>Detailed breakdown — calories by source, osmolarity, velocity, reference targets</summary>
       <div class="readout-grid" id="nutSummaryReadouts" style="margin:14px 0;"></div>
-      <p style="position:relative; z-index:1; font-size:12.5px; color:#8FB3AC; margin:0 0 18px;">TPN composition per SGH standard bags (Sept 2024); dextrose 3.4 kcal/g, protein 4 kcal/g, lipid 20% emulsion assumed at 10 kcal/g (2 kcal/mL). Feed-type kcal/protein/electrolyte values are representative averages — verify against the actual fortifier/formula label. K/Cl/Mg are PN-only; enteral contributions to these three are not tracked.</p>
+      <p style="position:relative; z-index:1; font-size:12.5px; color:#8FB3AC; margin:0 0 18px;">TPN composition per SGH standard bags (Sept 2024); glucose 3.9 kcal/g in SGH bags (3.4 kcal/g in plain dextrose), protein 4 kcal/g, lipid 20% emulsion assumed at 10 kcal/g (2 kcal/mL). Feed-type kcal/protein/electrolyte values are representative averages — verify against the actual fortifier/formula label. K/Cl/Mg are PN-only; enteral contributions to these three are not tracked.</p>
         <div class="readout-grid" id="readouts"></div>
       </details>
 
@@ -1483,7 +1486,7 @@
         <div class="chart-legend" id="growthLegend">
           <span><i class="swatch" style="background:#1C2B39;"></i>Measurement</span>
           <span><i class="swatch" style="background:#C2410C;"></i>Check entry</span>
-          <span id="legendBand"><i class="swatch" style="background:#BFE3DC;"></i>Projected 15–25 g/kg/d from latest weight</span>
+          <span id="legendBand"><i class="swatch" style="background:#BFE3DC;"></i>Projected at target weight gain from latest weight</span>
         </div>
         <div id="growthChartSvg"><div class="chart-empty">Enter birth details above to plot the chart.</div></div>
       </div>
@@ -1666,7 +1669,7 @@
       <p>Extremely low birth weight (ELBW) infants have only ~200 kcal of glucose stores at birth and lose 1–2% of body protein per day on glucose alone, versus a fetus receiving ~4 g/kg/day of protein in utero. Early amino acids are protective, not risky.</p>
       <table>
         <tr><th>Nutrient</th><th>Day of life 1</th><th>By day 3</th><th>From ~day 7 onward</th></tr>
-        <tr><td>Amino acids</td><td class="mono">≥1.5–2.0 g/kg/d (min 2 g/kg/d)</td><td class="mono">3.5–4.0 g/kg/d</td><td class="mono">3.8 g/kg/d target; max 2.5–3.5 (up to 4)</td></tr>
+        <tr><td>Amino acids</td><td class="mono">1.5–2.0 g/kg/d (at least 1.5)</td><td class="mono">2.5–3.0 → 3.0–3.5 g/kg/d</td><td class="mono">3.0–3.5 g/kg/d (max 4.0 if &lt;1500 g)</td></tr>
         <tr><td>Lipids (ILE)</td><td class="mono">2 g/kg/d start (not &gt;2 on DOL1)</td><td class="mono">3–4 g/kg/d</td><td class="mono">Max 3–4 g/kg/d; reduce if TG &gt;265 mg/dL</td></tr>
         <tr><td>Carbohydrate (glucose)</td><td class="mono">5.8–11.5 g/kg/d</td><td class="mono">up to 11.5–14.4 g/kg/d</td><td class="mono">Titrate to glucose tolerance</td></tr>
         <tr><td>Total energy</td><td class="mono">~45–55 kcal/kg/d IV</td><td class="mono">—</td><td class="mono">120 kcal/kg/d (PN+EN) to limit growth faltering</td></tr>
@@ -1844,6 +1847,7 @@
         <tr><td>Magnesium</td><td class="mono">0.1–0.2 mmol/kg/d (2.5–5 mg)</td><td class="mono">0.2–0.3 mmol/kg/d (5–7.5 mg)</td><td class="mono">0.4–0.5 mmol/kg/d (9–12.5 mg)</td></tr>
         <tr><td>Vitamin D</td><td class="mono">Use pharmacy-approved PN multivitamin dose</td><td class="mono">Use pharmacy-approved PN multivitamin dose</td><td class="mono">Preterm: 400–700 IU/kg/day (max 1,000 IU/day); term: 400 IU/day</td></tr>
       </table>
+      <p style="font-size:12.5px;">Table values are from Nutritional Care of Preterm Infants, 2nd ed. (Koletzko 2021). The Bedside Target Calculator checks PN calcium and phosphate against ESPGHAN 2018 (1.6–3.5 mmol/kg/d after the first days), so its range differs slightly from this table.</p>
       <p style="font-size:12.5px;">For PN, verify actual vitamin D delivery from the pharmacy-approved multivitamin product and count it in total intake. For preterm enteral intake, ESPGHAN 2022 recommends 400–700 IU/kg/day (maximum routine dose 1,000 IU/day); Malaysian Paediatric Protocols also provide a 400 IU/day supplementation prompt after day 14 once full feeds are reached.</p>
     </div>
     <div class="grid-2">
@@ -1884,7 +1888,7 @@
       </div>
       <div class="card">
         <h3><span class="num">03</span>Iodine &amp; manganese</h3>
-        <p><strong>Iodine:</strong> enteral 10–55 µg/kg/day; parenteral 1–10 µg/kg/day (favor 10 µg/kg in long-term PN — 3 µg/kg/day has been linked to negative iodine balance). Fetal deficiency causes irreversible brain injury; if suspected, check thyroid status.</p>
+        <p><strong>Iodine:</strong> enteral 11–55 µg/kg/day; parenteral 1–10 µg/kg/day (favor 10 µg/kg in long-term PN — 3 µg/kg/day has been linked to negative iodine balance). Fetal deficiency causes irreversible brain injury; if suspected, check thyroid status.</p>
         <p><strong>Manganese:</strong> deficiency is rarely reported; the bigger clinical concern is excess accumulation, so avoid over-supplementation, especially in cholestasis.</p>
       </div>
     </div>
@@ -1896,7 +1900,7 @@
 
     <div class="card">
       <h3><span class="num">05</span>Micronutrient status tracker</h3>
-      <p>Enter today's total daily intake (feeds + supplements + PN combined) for each micronutrient to check it against ESPGHAN 2021 enteral targets. Uses the birth/best weight already entered in the Bedside Target Calculator.</p>
+      <p>Enter today's total daily intake (feeds + supplements + PN combined) for each micronutrient to check it against ESPGHAN 2022 enteral targets (Embleton et al. 2023). Uses the birth/best weight already entered in the Bedside Target Calculator.</p>
       <table class="entries-table" style="display:table;" id="microTrackerTable">
         <thead><tr><th>Micronutrient</th><th>Current intake</th><th>Target</th><th>Status</th></tr></thead>
         <tbody>
@@ -1933,12 +1937,12 @@
           <tr>
             <td>Iodine</td>
             <td><input type="number" id="microI" step="1" min="0" max="100" style="width:70px;"> µg/kg/d</td>
-            <td class="mono">10–55</td>
+            <td class="mono">11–55</td>
             <td id="microIStatus"></td>
           </tr>
         </tbody>
       </table>
-      <p style="margin-top:10px; font-size:12.5px;">Targets: ESPGHAN 2021 enteral recommendations (Nutritional Care of Preterm Infants, 2nd ed.). Green = within target. Yellow = borderline (within 50% of the lower bound, or up to 1.5× the upper bound). Red = likely deficient or clearly excessive — for iron and copper specifically, excess carries its own toxicity risk, so red-high is a caution, not just red-low.</p>
+      <p style="margin-top:10px; font-size:12.5px;">Targets: ESPGHAN 2022 enteral recommendations (Embleton et al., JPGN 2023), with Nutritional Care of Preterm Infants, 2nd ed. (2021). Green = within target. Yellow = borderline (within 50% of the lower bound, or up to 1.5× the upper bound). Red = likely deficient or clearly excessive — for iron and copper specifically, excess carries its own toxicity risk, so red-high is a caution, not just red-low.</p>
     </div>
   </div>
 
@@ -2145,7 +2149,7 @@
     <div class="grid-2">
       <div class="card">
         <h3><span class="num">04</span>Hypophosphatemia — stepwise management</h3>
-        <p><strong>Mild:</strong> restrict PN amino acids to 3 g/kg/day; recheck full electrolytes/Mg/phosphate before any further advance; adjust Ca:P ratio (e.g. toward 2:1 if on central access and PN &lt;100 mL/kg/day, shifting toward 1:1 if serum calcium is also elevated); enteral sodium phosphate 0.5 mmol/kg/day, titrating up to 2 mmol/kg/day.</p>
+        <p><strong>Mild:</strong> restrict PN amino acids to 3 g/kg/day; recheck full electrolytes/Mg/phosphate before any further advance; increase PN phosphate and lower the Ca:P molar ratio toward 0.8–1:1 (reduce PN calcium if serum calcium is elevated — hypercalcaemia with hypophosphataemia signals phosphate deficit); enteral sodium phosphate 0.5 mmol/kg/day, titrating up to 2 mmol/kg/day.</p>
         <p><strong>Moderate:</strong> same PN adjustments, plus consider IV sodium or potassium phosphate if there's clinical concern for evolving refeeding-like syndrome and phosphate is trending down on consecutive checks.</p>
         <p><strong>Severe:</strong> sodium phosphate 0.25 mmol/kg IV once, or potassium phosphate 0.18 mmol/kg IV once. Potassium phosphate contains aluminium — reserve for when sodium phosphate is undesirable on the labs, and use discretion with potassium in renal impairment.</p>
       </div>
@@ -2247,7 +2251,7 @@
 <div id="printArea"></div>
 
 <script>
-  const APP_VERSION = '2026.12.08-c';
+  const APP_VERSION = '2026.12.09-a';
 
   // ---- Shared patient / growth state (declared first so every module can use it) ----
   let GSEX = 'boy', GMETRIC = 'w';
@@ -2289,9 +2293,13 @@
 
   // Reference weight velocity bands are descriptive estimates, not universal
   // treatment targets; interpret with illness, fluid status and body composition.
-  function growthTarget(ga){
-    if(ga < 37) return {label:'20 g/kg/d', range:'15–25 g/kg/d', band:'Preterm (MOH reference)'};
-    return {label:'9 g/kg/d', range:'8–11 g/kg/d', band:'Term-equivalent reference'};
+  // Target weight gain by postmenstrual age (completed weeks) — same table as the Library
+  // (Fenton & Kim 2013; Landau-Crangle et al. 2018). Pass the CURRENT PMA, not GA at birth.
+  function growthTarget(pma){
+    const w = Math.floor(pma);
+    if (w <= 32) return {label:'20 g/kg/d', range:'19–21 g/kg/d', band:'24–32 wk PMA'};
+    if (w <= 37) return {label:'17 g/kg/d', range:'13–19 g/kg/d', band:'33–37 wk PMA'};
+    return {label:'9 g/kg/d', range:'8–11 g/kg/d', band:'38–41 wk PMA'};
   }
 
   function ironPlan(bw){
@@ -2317,7 +2325,8 @@
     const day = parseInt(dayEl.value)||1;
     const vol = parseFloat(volEl.value)||0;
 
-    const gt = growthTarget(ga);
+    const pmaNow = currentPma();
+    const gt = growthTarget(pmaNow);
     const iron = ironPlan(bw);
     const pn = pnTargets(day);
     const en = enteralAdvance(bw);
@@ -2333,7 +2342,7 @@
     else { fortStatus='Below fortification threshold — continue advancing first'; fortFlagClass='warn'; }
 
     // enteral mineral totals (mg/day) using enteral ranges: Ca 120-220 mg/kg/d, P 70-120 mg/kg/d, Mg 8-15 mg/kg/d
-    const kg = bw/1000;
+    const kg = getRefWeight() / 1000;   // dosing/reference weight, not birth weight
     const caRange = `${Math.round(120*kg)}–${Math.round(200*kg)} mg/d`;
     const pRange = `${Math.round(68*kg)}–${Math.round(115*kg)} mg/d`;
     const mgRange = `${Math.round(9.7*kg)}–${Math.round(12.2*kg)} mg/d`;
@@ -2356,7 +2365,7 @@
         <span class="flag ${fortFlagClass}">${fortFull ? 'FULL STRENGTH MCF' : (fortReady ? 'START MCF' : 'ADVANCE FEEDS FIRST')}</span>
       </div>
       <div class="readout">
-        <div class="rlabel"><span>Target weight gain</span><span>${ga} wk PMA</span></div>
+        <div class="rlabel"><span>Target weight gain</span><span>${pmaParts(pmaNow).text} PMA</span></div>
         <div class="rvalue">${gt.label}</div>
         <div class="rsub">Range ${gt.range} · band ${gt.band}</div>
       </div>
@@ -2365,13 +2374,15 @@
         <div class="rvalue">${iron.dose}</div>
         <div class="rsub">Start ${iron.start} of age · continue ${iron.dur}</div>
       </div>
-      <div class="readout">
-        <div class="rlabel"><span>Enteral minerals · daily total</span><span>at full feeds</span></div>
+      <div class="readout" data-preterm-only>
+        <div class="rlabel"><span>Enteral minerals · daily total</span><span>at ${fmt(kg * 1000, 0)} g</span></div>
         <div class="rvalue" style="font-size:15px; line-height:1.6;">Ca ${caRange}<br>P ${pRange}<br>Mg ${mgRange}</div>
         <div class="rsub">Vitamin D 400 IU/day from day 14 once full feeds are reached (MOH Paediatric Protocols 5th Ed.); individualise if deficient or high risk</div>
       </div>
     `;
     if (!tpnMode()) readouts.querySelectorAll('[data-pn]').forEach(n => n.remove());
+    // ESPGHAN 2022 Ca/P/Mg ranges apply to preterm infants only
+    if (!isPreterm()) readouts.querySelectorAll('[data-preterm-only]').forEach(n => n.remove());
   }
 
   [bwEl,gaEl,dayEl,volEl].forEach(el=>el.addEventListener('input', render));
@@ -2540,7 +2551,9 @@
       zDetail = 'Export the serial measurements and calculate Z-scores using the official Fenton 2025 Plotter';
     }
     const logged = Array.isArray(energyLog) ? energyLog.slice().sort((a,b)=>a.dol-b.dol) : [];
-    const balance = logged.reduce((sum,e)=>sum+(Number(e.eMax)||0)-(Number(e.totalKcalKg)||0),0);
+    // NB: logged snapshots store the day's MINIMUM targets in fields historically named eMax/pMax
+    // (eMax = tgt.eMin, pMax = tgt.pMin); names kept so saved records and backups stay readable.
+    const shortfall = logged.reduce((sum,e)=>sum+(Number(e.eMax)||0)-(Number(e.totalKcalKg)||0),0);
     const proteinBelow = logged.filter(e=>Number(e.totalProtKg)<Number(e.pMax)).length;
     const firstText = first ? fmt(Number(first.wt),0)+' g (DOL '+first.dol+')' : '—';
     const lastText = last ? fmt(Number(last.wt),0)+' g (DOL '+last.dol+')' : 'No weight entries';
@@ -2548,7 +2561,7 @@
     cards.push('<div class="readout"><div class="rlabel"><span>Serial weight records</span><span>distinct days</span></div><div class="rvalue">'+distinct.length+'</div><div class="rsub">First: '+firstText+'<br>Latest: '+lastText+'</div></div>');
     cards.push('<div class="readout"><div class="rlabel"><span>Recent weight velocity</span><span>last two records</span></div><div class="rvalue">'+velocityText+'</div><div class="rsub">Average-weight method using the last two recorded weights</div></div>');
     cards.push('<div class="readout"><div class="rlabel"><span>Weight Z-score change</span><span>first to latest</span></div><div class="rvalue">'+zText+'</div><div class="rsub">'+zDetail+'</div></div>');
-    cards.push('<div class="readout"><div class="rlabel"><span>Cumulative energy balance</span><span>'+logged.length+' logged day(s)</span></div><div class="rvalue">'+(logged.length ? (balance>0?'−':'+')+fmt(Math.abs(balance),0)+' kcal/kg' : 'Not logged')+'</div><div class="rsub">Sum of recorded daily minimum-target minus delivered energy; positive indicates a recorded shortfall</div></div>');
+    cards.push('<div class="readout"><div class="rlabel"><span>Cumulative energy balance</span><span>'+logged.length+' logged day(s)</span></div><div class="rvalue">'+(logged.length ? (shortfall>0?'−':'+')+fmt(Math.abs(shortfall),0)+' kcal/kg' : 'Not logged')+'</div><div class="rsub">Delivered energy minus each logged day\'s minimum target, summed. A minus sign means a cumulative shortfall.</div></div>');
     cards.push('<div class="readout"><div class="rlabel"><span>Days below protein minimum</span><span>logged days only</span></div><div class="rvalue">'+(logged.length ? proteinBelow+' / '+logged.length : 'Not logged')+'</div><div class="rsub">Missing days are not assumed to be adequate or deficient</div></div>');
     el.innerHTML = cards.join('');
   }
@@ -2566,8 +2579,7 @@
     let prev = null;
     body.innerHTML = entries.slice().sort((a, b) => a.dol - b.dol).map(e => {
       const pma = gaBirth + e.dol / 7;
-      let pmaWk = Math.floor(pma), pmaDy = Math.round((pma - pmaWk) * 7);
-      if (pmaDy === 7) { pmaWk += 1; pmaDy = 0; }
+      const pmaP = pmaParts(pma), pmaWk = pmaP.wk, pmaDy = pmaP.dy;
       let vel = '—';
       if (prev && e.dol > prev.dol && Number(e.wt) > 0 && Number(prev.wt) > 0) {
         const v = ((Number(e.wt) - Number(prev.wt)) / (e.dol - prev.dol)) / ((Number(e.wt) + Number(prev.wt)) / 2000);
@@ -2637,7 +2649,7 @@
     let band = null;
     if (metric === 'w') {
       const last = pts[pts.length - 1];
-      const tgt = growthTarget(gaB);
+      const tgt = growthTarget(last.pma);
       const m = String(tgt.range).match(/(\d+)\D+(\d+)/);
       if (last && m) {
         const vLo = Number(m[1]), vHi = Number(m[2]);
@@ -2814,26 +2826,45 @@
   function getDOB(){
     const v = document.getElementById('bDobDt').value;
     if (!v) return null;
-    // Accepts date-only (YYYY-MM-DD) and datetime-local (YYYY-MM-DDTHH:MM) values.
-    // Day of life is counted by local calendar date, so parse at local midnight, not UTC.
-    const parts = v.split('T')[0].split('-').map(Number);
-    if (parts.length !== 3 || parts.some(n => !Number.isFinite(n))) return null;
-    const dob = new Date(parts[0], parts[1] - 1, parts[2], 0, 0, 0, 0);
+    // Accepts datetime-local (YYYY-MM-DDTHH:MM) and legacy date-only (YYYY-MM-DD) values,
+    // parsed as LOCAL time (not UTC). A date without a time is taken as 00:00.
+    const [datePart, timePart] = v.split('T');
+    const d = datePart.split('-').map(Number);
+    if (d.length !== 3 || d.some(n => !Number.isFinite(n))) return null;
+    let hh = 0, mm = 0;
+    if (timePart) {
+      const t = timePart.split(':').map(Number);
+      if (Number.isFinite(t[0])) hh = t[0];
+      if (Number.isFinite(t[1])) mm = t[1];
+    }
+    const dob = new Date(d[0], d[1] - 1, d[2], hh, mm, 0, 0);
     return Number.isNaN(dob.getTime()) ? null : dob;
   }
 
+  // Age is measured from the entered birth date AND time.
+  //   dolInt     = completed days of age (0 during the first 24 h) — used for growth records
+  //   dayOfLife  = dolInt + 1 — "Day 1" is the first 24 h after birth; drives fluid/PN/lipid targets
   function computeDOL(){
     const dob = getDOB();
     if (!dob || isNaN(dob.getTime())) return null;
     const now = new Date();
-    // DOB is entered without a birth time, so use local calendar-day DOL.
-    const todayLocal = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const dobLocal = new Date(dob.getFullYear(), dob.getMonth(), dob.getDate());
-    const dayDiff = Math.round((todayLocal - dobLocal) / 86400000);
-    if (dayDiff < 0) return null;
-    const elapsedTodayMs = now - todayLocal;
-    const dolFloat = dayDiff + elapsedTodayMs / 86400000;
-    return { dolFloat, dolInt: dayDiff, dob, now };
+    const ms = now - dob;
+    if (ms < 0) return null;
+    const dolFloat = ms / 86400000;
+    const dolInt = Math.floor(dolFloat);
+    return { dolFloat, dolInt, dayOfLife: dolInt + 1, hours: ms / 3600000, dob, now };
+  }
+
+  // Postmenstrual age as whole weeks + days, rolling 7 days over to the next week
+  function pmaParts(pma){
+    let wk = Math.floor(pma), dy = Math.round((pma - wk) * 7);
+    if (dy === 7) { wk += 1; dy = 0; }
+    return { wk, dy, text: `${wk}w ${dy}d` };
+  }
+  function currentPma(){
+    const info = computeDOL();
+    const days = info ? info.dolFloat : Math.max(0, (parseInt(document.getElementById('day').value) || 1) - 1);
+    return GA_WK + GA_DY / 7 + days / 7;
   }
 
 
@@ -2841,14 +2872,12 @@
     const chipsEl = document.getElementById('dolChips');
     const info = computeDOL();
     if (!info) { chipsEl.innerHTML = ''; return; }
-    const gaBirth = GA_WK + GA_DY / 7;
-    const pma = gaBirth + info.dolFloat / 7;
-    const pmaWk = Math.floor(pma), pmaDy = Math.round((pma - pmaWk) * 7);
+    const pma = pmaParts(GA_WK + GA_DY / 7 + info.dolFloat / 7);
     const hoursRem = Math.floor((info.dolFloat - info.dolInt) * 24);
     chipsEl.innerHTML = `
       <div class="chip"><span class="chip-val">${isPreterm() ? 'Preterm' : 'Term'}</span><span class="chip-lbl">Target set</span></div>
-      <div class="chip"><span class="chip-val">${info.dolInt}d ${hoursRem}h</span><span class="chip-lbl">Day of life (live)</span></div>
-      <div class="chip"><span class="chip-val">${pmaWk}w ${pmaDy}d</span><span class="chip-lbl">Current PMA</span></div>
+      <div class="chip"><span class="chip-val">Day ${info.dayOfLife}</span><span class="chip-lbl">${info.dolInt}d ${hoursRem}h old</span></div>
+      <div class="chip"><span class="chip-val">${pma.text}</span><span class="chip-lbl">Current PMA</span></div>
     `;
   }
 
@@ -3010,8 +3039,8 @@
     GA_DY = parseFloat(document.getElementById('gGaDy').value) || 0;
     const dolNow = computeDOL();
     document.getElementById('dayField').style.display = dolNow ? 'none' : '';
-    if (dolNow && String(dolNow.dolInt) !== document.getElementById('day').value) {
-      document.getElementById('day').value = dolNow.dolInt;
+    if (dolNow && String(dolNow.dayOfLife) !== document.getElementById('day').value) {
+      document.getElementById('day').value = dolNow.dayOfLife;
       if (typeof TPN_TYPES !== 'undefined' && TPN_TYPES.includes(document.getElementById('ivType').value)) autoStartLipid();
     }
     upsertBirthEntry();
@@ -3046,7 +3075,7 @@
     onBirthDetailsChange();
     const info = computeDOL();
     if (info) {
-      document.getElementById('day').value = info.dolInt;
+      document.getElementById('day').value = info.dayOfLife;
       document.getElementById('eDol').value = info.dolInt;
       render();
     }
@@ -3286,7 +3315,10 @@
     tpnPreterm: 'TPN (preterm)',
     tpnD75: 'TPN (D7.5%)',
     tpnHighNa: 'TPN (high sodium)',
-    tpnPeripheral: 'TPN (peripheral)'
+    tpnPeripheral: 'TPN (peripheral)',
+    tpnTerm: 'TPN (standard term)',
+    tpnPeriphTerm: 'TPN (peripheral term)',
+    tpnFluidRestr: 'TPN (fluid-restricted preterm)'
   };
 
   // ===========================================================================
@@ -3339,7 +3371,7 @@
   let lipidRateUserOverridden = false;
   let programmaticLipidUpdate = false;
 
-  const TPN_TYPES = ['tpnStarter', 'tpnPreterm', 'tpnD75', 'tpnHighNa', 'tpnPeripheral'];
+  const TPN_TYPES = ['tpnStarter', 'tpnPreterm', 'tpnD75', 'tpnHighNa', 'tpnPeripheral', 'tpnTerm', 'tpnPeriphTerm', 'tpnFluidRestr'];
 
   function autoStartLipid(){
     if (lipidRateUserOverridden) return;
@@ -3388,8 +3420,9 @@
     if (!Number.isFinite(iuPerDay) || !Number.isFinite(weightG) || iuPerDay < 0 || weightG <= 0) return null;
     const iuKgDay = iuPerDay / (weightG / 1000);
     if (!preterm) {
-      const status = iuPerDay < 400 ? 'red' : (iuPerDay <= 400 ? 'green' : (iuPerDay <= 1000 ? 'yellow' : 'red'));
-      const label = iuPerDay < 400 ? 'Below 400 IU/day' : (iuPerDay <= 400 ? 'MOH routine dose' : (iuPerDay <= 1000 ? 'Above routine dose — review' : 'Above 1,000 IU/day'));
+      // MOH routine 400 IU/day; up to 500 IU/day accepted (Appeton Baby Drops 1 mL = 438 IU)
+      const status = iuPerDay < 400 ? 'red' : (iuPerDay <= 500 ? 'green' : (iuPerDay <= 1000 ? 'yellow' : 'red'));
+      const label = iuPerDay < 400 ? 'Below 400 IU/day' : (iuPerDay <= 500 ? 'Routine dose (400–500 IU/day)' : (iuPerDay <= 1000 ? 'Above routine dose — review' : 'Above 1,000 IU/day'));
       return { iuKgDay, status, label, basis: 'term' };
     }
     // ESPGHAN 2022: 400–700 IU/kg/day, with an absolute maximum routine dose of 1,000 IU/day.
@@ -3564,7 +3597,10 @@
   // NOT verified against current Hospital Miri pharmacy formulations; verify every
   // component with pharmacy before any clinical use.
   // Osmolarity is a fixed property of the bag (mOsm/L), independent of rate.
-  // Glucose 3.4 kcal/g, protein/AA 4 kcal/g, lipid 20% emulsion 10 kcal/g (2 kcal/mL).
+  // Energy: amino acids 4 kcal/g. Glucose in SGH PN bags 3.9 kcal/g (matches the SGH NICU
+  // formulation sheet, Sept 2024: e.g. Standard Preterm 510 kcal/L); plain dextrose fluids
+  // (D10, D12.5, D15, saline–dextrose) 3.4 kcal/g (dextrose monohydrate). Lipid 20% emulsion
+  // 1.8 kcal/mL (9 kcal/g fat), as used on the SGH sheet. kcalG = glucose kcal per gram.
   // Mineral molar masses (mg/mmol): Na 23, K 39.1, Cl 35.45, Ca 40.08, Mg 24.3, P 30.97.
   // Dextrose-only fluid osmolarity estimated at ~50 mOsm/L per 1% dextrose.
   // ===========================================================================
@@ -3574,11 +3610,14 @@
     'D12.5':       { aa: 0,     glucose: 0.125, na: 0,      k: 0,     cl: 0,     ca: 0,      mg: 0,      p: 0,      osm: 625 },
     D15:           { aa: 0,     glucose: 0.150, na: 0,      k: 0,     cl: 0,     ca: 0,      mg: 0,      p: 0,      osm: 750 },
     '15NSD10':     { aa: 0,     glucose: 0.100, na: 0.0308, k: 0,     cl: 0.0308,ca: 0,      mg: 0,      p: 0,      osm: 562 },
-    tpnStarter:    { aa: 0.033, glucose: 0.100, na: 0.030,  k: 0,     cl: 0,     ca: 0.014,  mg: 0.0025, p: 0.015,  osm: 882 },
-    tpnPreterm:    { aa: 0.030, glucose: 0.100, na: 0.037,  k: 0.022, cl: 0.022, ca: 0.013,  mg: 0.0025, p: 0.012,  osm: 918 },
-    tpnD75:        { aa: 0.030, glucose: 0.075, na: 0.037,  k: 0.022, cl: 0.022, ca: 0.013,  mg: 0.0025, p: 0.012,  osm: 781 },
-    tpnHighNa:     { aa: 0.030, glucose: 0.100, na: 0.056,  k: 0.022, cl: 0.022, ca: 0.013,  mg: 0.0025, p: 0.015,  osm: 956 },
-    tpnPeripheral: { aa: 0.030, glucose: 0.100, na: 0.037,  k: 0.022, cl: 0.022, ca: 0.0035, mg: 0.0025, p: 0.003,  osm: 902 },
+    tpnStarter:    { aa: 0.033, glucose: 0.100, na: 0.030,  k: 0,     cl: 0,     ca: 0.014,  mg: 0.0025, p: 0.015,  osm: 882, kcalG: 3.9 },
+    tpnPreterm:    { aa: 0.030, glucose: 0.100, na: 0.037,  k: 0.022, cl: 0.022, ca: 0.013,  mg: 0.0025, p: 0.012,  osm: 918, kcalG: 3.9 },
+    tpnD75:        { aa: 0.030, glucose: 0.075, na: 0.037,  k: 0.022, cl: 0.022, ca: 0.013,  mg: 0.0025, p: 0.012,  osm: 781, kcalG: 3.9 },
+    tpnHighNa:     { aa: 0.030, glucose: 0.100, na: 0.056,  k: 0.022, cl: 0.022, ca: 0.013,  mg: 0.0025, p: 0.015,  osm: 956, kcalG: 3.9 },
+    tpnPeripheral: { aa: 0.030, glucose: 0.100, na: 0.037,  k: 0.022, cl: 0.022, ca: 0.0035, mg: 0.0025, p: 0.003,  osm: 902, kcalG: 3.9 },
+    tpnTerm:       { aa: 0.023, glucose: 0.120, na: 0.025,  k: 0.020, cl: 0.020, ca: 0.012,  mg: 0.0025, p: 0.010,  osm: 947, kcalG: 3.9 },
+    tpnPeriphTerm: { aa: 0.023, glucose: 0.120, na: 0.025,  k: 0.020, cl: 0.020, ca: 0.0035, mg: 0.0025, p: 0.003,  osm: 931, kcalG: 3.9 },
+    tpnFluidRestr: { aa: 0.033, glucose: 0.1125,na: 0.042,  k: 0.025, cl: 0.025, ca: 0.0148, mg: 0.0028, p: 0.0133, osm: 1029, kcalG: 3.9 },
     NS:            { aa: 0,     glucose: 0,     na: 0.154,  k: 0,     cl: 0.154, ca: 0,      mg: 0,      p: 0,      osm: 308 },
     halfNSD10:     { aa: 0,     glucose: 0.100, na: 0.077,  k: 0,     cl: 0.077, ca: 0,      mg: 0,      p: 0,      osm: 654 },
     heparinSaline: { aa: 0,     glucose: 0,     na: 0.154,  k: 0,     cl: 0.154, ca: 0,      mg: 0,      p: 0,      osm: 308 }
@@ -3776,8 +3815,8 @@
     const pnMgMgDay = ivMlDay * comp.mg * MG_PER_MMOL.mg;
     const pnPMgDay = ivMlDay * comp.p * MG_PER_MMOL.p;
 
-    // PN calories decomposed by macronutrient (glucose 3.4, protein 4 kcal/g)
-    const pnGlucoseKcalDay = pnGlucoseGDay * 3.4;
+    // PN calories decomposed by macronutrient (glucose kcal/g per fluid, protein 4 kcal/g)
+    const pnGlucoseKcalDay = ivMlDay * comp.glucose * (comp.kcalG || 3.4) + kvoMlDayForCalc * kvoComp.glucose * (kvoComp.kcalG || 3.4);
     const pnProteinKcalDay = pnAaGDay * 4;
 
     const pnAaKg = pnAaGDay / refKg;
@@ -3791,11 +3830,11 @@
     const pnMgKg = pnMgMgDay / refKg;
     const pnPKg = pnPMgDay / refKg;
 
-    // Lipid (20% emulsion, independent of IV/TPN selection) — 10 kcal/g, 2 kcal/mL
+    // Lipid (20% emulsion, independent of IV/TPN selection) — 0.2 g fat/mL × 9 kcal/g = 1.8 kcal/mL (SGH sheet)
     const lipidRate = tpnMode() ? (parseFloat(document.getElementById('lipidRate').value) || 0) : 0;
     const lipidMlDay = lipidRate * 24;
     const lipidGDay = lipidMlDay * 0.2;
-    const lipidKcalDay = lipidMlDay * 2;
+    const lipidKcalDay = lipidMlDay * 1.8;
     const lipidGKg = lipidGDay / refKg;
     const lipidKcalKg = lipidKcalDay / refKg;
     const lipidMlKg = lipidMlDay / refKg;
@@ -4112,6 +4151,7 @@
     const fluidTgtNow = totalFluidTarget(refWeight, dayNum);
     const tfiNow = volMlKgDay + ((ivType === 'none' ? 0 : ivMlDay) + lipidMlDay + kvoMlDayForCalc) / refKg;
     latestNutritionSnapshot = {
+      // eMax/pMax hold the MINIMUM targets (legacy field names kept for saved data)
       totalKcalKg, eMax: tgt.eMin, totalProtKg, pMax: tgt.pMin,
       enteralKcalKg, pnGlucoseKcalKg, pnProteinKcalKg, lipidKcalKg,
       enteralProtKg, pnAaKg, feedVol: volMlKgDay, tfi: tfiNow,
@@ -4396,7 +4436,7 @@
     const sexLabel = GSEX === 'boy' ? 'Male' : 'Female';
     const info = computeDOL();
     const gaBirth = GA_WK + GA_DY / 7;
-    const dolText = info ? `${info.dolInt}d (as of ${info.now.toLocaleString()})` : '—';
+    const dolText = info ? `Day ${info.dayOfLife} (${info.dolInt}d ${Math.floor((info.dolFloat - info.dolInt) * 24)}h old, as of ${info.now.toLocaleString()})` : '—';
     const sgaHtml = document.getElementById('sgaBanner').innerHTML || '<p>Birth measurements not yet entered.</p>';
     const tableHtml = document.getElementById('entriesTable').outerHTML;
 
@@ -4494,7 +4534,7 @@
       const lipid = parseFloat(document.getElementById('nLipid').value) || 0;
       const gir = parseFloat(document.getElementById('nGIR').value) || 0;
       const dextroseGKgDay = gir * 1.44;
-      pnKcal = aa * 4 + lipid * 10 + dextroseGKgDay * 3.4;
+      pnKcal = aa * 4 + lipid * 9 + dextroseGKgDay * 3.4;   // lipid 9 kcal/g (1.8 kcal/mL of 20%), as in the main calculator
       pnProt = aa;
     }
 
@@ -4623,7 +4663,7 @@
       { id: 'microZn', status: 'microZnStatus', lo: 2.0, hi: 3.0 },
       { id: 'microCu', status: 'microCuStatus', lo: 120, hi: 230 },
       { id: 'microSe', status: 'microSeStatus', lo: 7, hi: 10 },
-      { id: 'microI', status: 'microIStatus', lo: 10, hi: 55 }
+      { id: 'microI', status: 'microIStatus', lo: 11, hi: 55 }
     ];
     checks.forEach(c => {
       const rawVal = parseFloat(document.getElementById(c.id).value);
@@ -5058,7 +5098,7 @@
     const pid = (document.getElementById('bPid').value || '').trim() || 'Patient';
     const sexLabel = GSEX === 'boy' ? 'Male' : 'Female';
     const info = computeDOL();
-    const dolText = info ? `${info.dolInt} days (as of ${info.now.toLocaleString()})` : 'Not calculated — date/time of birth not entered';
+    const dolText = info ? `Day ${info.dayOfLife} (${info.dolInt}d ${Math.floor((info.dolFloat - info.dolInt) * 24)}h old, as of ${info.now.toLocaleString()})` : 'Not calculated — date/time of birth not entered';
     const gaText = `${document.getElementById('gGaWk').value}w ${document.getElementById('gGaDy').value}d`;
     const bw = document.getElementById('bWt').value || '—';
     const bl = document.getElementById('bLen').value || '—';
@@ -5752,7 +5792,7 @@
   setInterval(() => {
     renderDolChips(); renderSchedule();
     const d = computeDOL();
-    if (d && String(d.dolInt) !== document.getElementById('day').value) { document.getElementById('day').value = d.dolInt; render(); renderFluidTarget(); renderFluids(); refreshMode(); }
+    if (d && String(d.dayOfLife) !== document.getElementById('day').value) { document.getElementById('day').value = d.dayOfLife; render(); renderFluidTarget(); renderFluids(); refreshMode(); }
   }, 60000);
 </script>
 

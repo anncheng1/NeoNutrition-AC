@@ -64,24 +64,24 @@ function runCase(input) {
 test('Case A: ELBW day-one minimal EBM plus starter PN', () => {
   // Independent arithmetic:
   // EBM: 20 x 67/100 = 13.4 kcal/kg/d; protein = 20 x 1.4/100 = 0.28 g/kg/d.
-  // PN: AA 2.5 x 4 = 10; lipid 2 x 10 = 20;
-  // glucose = GIR 6 x 1.44 x 3.4 = 29.376 kcal/kg/d.
-  // Total energy = 72.776; total protein = 2.78.
+  // PN: AA 2.5 x 4 = 10; lipid 2 g x 9 kcal/g = 18 (1.8 kcal/mL of 20%, SGH sheet);
+  // glucose = GIR 6 x 1.44 x 3.4 = 29.376 kcal/kg/d (plain dextrose factor in the optimizer).
+  // Total energy = 70.776; total protein = 2.78; ratio 2.78/70.776 x 100 = 3.93.
   const r = runCase({ weightG: 850, feedVolume: 20, feed: 'ebm', pn: true, aa: 2.5, lipid: 2, gir: 6 });
-  assert.equal(r.energy, '73 kcal/kg/d');
+  assert.equal(r.energy, '71 kcal/kg/d');
   assert.equal(r.protein, '2.78 g/kg/d');
-  assert.equal(r.ratio, '3.82');
+  assert.equal(r.ratio, '3.93');
 });
 
 test('Case B: VLBW transition with standard-fortified EBM and PN', () => {
   // Independent arithmetic:
   // Enteral = 80 x 80/100 = 64 kcal; protein = 80 x 2/100 = 1.6 g.
-  // PN = AA 2 x 4 + lipid 2 x 10 + (GIR 5 x 1.44 x 3.4)
-  // = 8 + 20 + 24.48 = 52.48 kcal. Total = 116.48 kcal and 3.6 g protein.
+  // PN = AA 2 x 4 + lipid 2 x 9 + (GIR 5 x 1.44 x 3.4)
+  // = 8 + 18 + 24.48 = 50.48 kcal. Total = 114.48 kcal and 3.6 g protein; ratio 3.14.
   const r = runCase({ weightG: 1200, feedVolume: 80, feed: 'ebmStdFort', pn: true, aa: 2, lipid: 2, gir: 5 });
-  assert.equal(r.energy, '116 kcal/kg/d');
+  assert.equal(r.energy, '114 kcal/kg/d');
   assert.equal(r.protein, '3.60 g/kg/d');
-  assert.equal(r.ratio, '3.09');
+  assert.equal(r.ratio, '3.14');
 });
 
 test('Case C: preterm infant on high-fortified EBM without PN', () => {
@@ -101,10 +101,10 @@ test('Case D: term infant on term formula without PN', () => {
 });
 
 test('Case E: zero enteral volume with PN only', () => {
-  // Independent arithmetic: AA 3 x 4 + lipid 3 x 10 + GIR 8 x 1.44 x 3.4
-  // = 12 + 30 + 39.168 = 81.168 kcal/kg/d; protein = 3 g/kg/d.
+  // Independent arithmetic: AA 3 x 4 + lipid 3 x 9 + GIR 8 x 1.44 x 3.4
+  // = 12 + 27 + 39.168 = 78.168 kcal/kg/d; protein = 3 g/kg/d; ratio 3.84.
   const r = runCase({ weightG: 900, feedVolume: 0, feed: 'ebm', pn: true, aa: 3, lipid: 3, gir: 8 });
-  assert.equal(r.energy, '81 kcal/kg/d');
+  assert.equal(r.energy, '78 kcal/kg/d');
   assert.equal(r.protein, '3.00 g/kg/d');
-  assert.equal(r.ratio, '3.70');
+  assert.equal(r.ratio, '3.84');
 });
