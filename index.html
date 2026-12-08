@@ -5078,6 +5078,9 @@
     document.getElementById('bLen').value = '';
     document.getElementById('bOfc').value = '';
     document.getElementById('day').value = '1';
+    ['safetySampleTime','safetyGlucose','safetyPhosphate','safetyPotassium','safetyMagnesium','safetyCalcium','safetyLabNotes'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('maternalDiabetesRisk').checked = false;
+    document.getElementById('hypoToggle').checked = false;
     document.getElementById('latestWt').value = '';
     document.getElementById('latestLen').value = '';
     document.getElementById('latestOfc').value = '';
