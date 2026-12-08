@@ -93,11 +93,11 @@ test('Case C: preterm infant on high-fortified EBM without PN', () => {
 });
 
 test('Case D: term infant on term formula without PN', () => {
-  // Independent arithmetic: 120 x 67/100 = 80.4 kcal; 120 x 1.4/100 = 1.68 g protein.
+  // Independent arithmetic: 120 x 67/100 = 80.4 kcal; 120 x 1.3/100 = 1.56 g protein; 1.56/80.4 x 100 = 1.94.
   const r = runCase({ weightG: 3200, feedVolume: 120, feed: 'termFormula', pn: false });
   assert.equal(r.energy, '80 kcal/kg/d');
-  assert.equal(r.protein, '1.68 g/kg/d');
-  assert.equal(r.ratio, '2.09');
+  assert.equal(r.protein, '1.56 g/kg/d');
+  assert.equal(r.ratio, '1.94');
 });
 
 test('Case E: zero enteral volume with PN only', () => {

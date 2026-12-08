@@ -1189,6 +1189,7 @@
             <option value="halfFort">½ fortified EBM</option>
             <option value="fullFort">Full fortified EBM</option>
             <option value="pretermFormula">Preterm formula (Dupro Preterm)</option>
+            <option value="termFormula">Term formula (generic — check label)</option>
             <option value="mixed">Mixed feeding (number of feeds of each type)</option>
           </select>
         </div>
@@ -1336,13 +1337,16 @@
         </div>
         <div class="field">
           <label for="ivRate">IV / TPN rate (mL/h) <span id="ivAutoTag" style="text-transform:none; letter-spacing:0; color:#7FBDB3;">(auto)</span></label>
-          <input type="number" id="ivRate" min="0" max="20" step="0.1" value="0">
+          <input type="number" id="ivRate" min="0" max="20" step="0.01" value="0">
           <div style="margin-top:4px;"><span class="btn-ghost" id="ivResetAutoBtn" style="border-color:rgba(127,189,179,.3); color:#7FBDB3;">↺ reset to auto</span></div>
         </div>
         <div class="field">
           <label for="lipidRate">Lipid 20% (mL/h) <span id="lipidAutoTag" style="text-transform:none; letter-spacing:0; color:#7FBDB3;">(auto)</span></label>
-          <input type="number" id="lipidRate" min="0" max="10" step="0.1" value="0">
+          <input type="number" id="lipidRate" min="0" max="10" step="0.01" value="0">
           <div style="margin-top:4px;"><span class="btn-ghost" id="lipidResetAutoBtn" style="border-color:rgba(127,189,179,.3); color:#7FBDB3;">↺ reset to auto</span></div>
+        </div>
+        <div class="field full">
+          <label class="pn-check" style="text-transform:none; letter-spacing:0;"><input type="checkbox" id="hypoToggle"> Treating hypoglycaemia <span style="color:#7FBDB3;">(GIR titrated to blood glucose — routine GIR band not applied)</span></label>
         </div>
       </div>
       <div id="fluidTargetReadouts" style="position:relative; z-index:1; margin-bottom:12px;"></div>
@@ -2251,7 +2255,7 @@
 <div id="printArea"></div>
 
 <script>
-  const APP_VERSION = '2026.12.09-a';
+  const APP_VERSION = '2026.12.09-b';
 
   // ---- Shared patient / growth state (declared first so every module can use it) ----
   let GSEX = 'boy', GMETRIC = 'w';
@@ -2285,6 +2289,8 @@
   // Rate-specific formatter: rounds to 1 decimal, drops the decimal entirely for
   // whole numbers (3 not 3.0), and always keeps a leading zero (0.1 not .1).
   function fmtRate(n){
+    // Small pump rates (ELBW) keep 2 decimals so 0.45 mL/h is not shown as 0.5
+    if (Math.abs(Number(n)) > 0 && Math.abs(Number(n)) < 1) { const r2 = Math.round(Number(n) * 100) / 100; return String(+r2.toFixed(2)); }
     const rounded = Math.round(Number(n) * 10) / 10;
     if (Object.is(rounded, -0)) return '0';
     if (Number.isInteger(rounded)) return String(rounded);
@@ -3633,7 +3639,9 @@
     ebm:            { label: 'EBM (unfortified)',   kcal: 67, prot: 1.4, carb: 7.2, fat: 3.5, na: 15, ca: 28,  p: 14 },
     halfFort:       { label: '½ fortified EBM',      kcal: 74, prot: 1.7, carb: 7.8, fat: 3.8, na: 20, ca: 60,  p: 34 },
     fullFort:       { label: 'Full fortified EBM',   kcal: 80, prot: 2.2, carb: 8.5, fat: 4.2, na: 25, ca: 100, p: 55 },
-    pretermFormula: { label: 'Preterm formula (Dupro Preterm)', kcal: 80, prot: 2.6, carb: 8.6, fat: 4.1, na: 53, ca: 100, p: 58 }
+    pretermFormula: { label: 'Preterm formula (Dupro Preterm)', kcal: 80, prot: 2.6, carb: 8.6, fat: 4.1, na: 53, ca: 100, p: 58 },
+    // Generic standard term formula (typical label values); replace with the unit's product label
+    termFormula:    { label: 'Term formula (generic)', kcal: 67, prot: 1.3, carb: 7.5, fat: 3.5, na: 18, ca: 50, p: 28 }
   };
 
   // Mixed feeding by feed count: number of feeds/day of unfortified EBM, ½ fortified
@@ -3842,18 +3850,27 @@
     // GIR — parenteral dextrose only, staged target by day of life
     const gir = (pnGlucoseGDay * 1000) / (refKg * 1440);
     const girBand = { lo: pnT.gir.lo, hi: pnT.gir.hi, label: `${isPreterm() ? 'Preterm' : 'Term'} day ${dayIndex(dayNum)}${dayIndex(dayNum) === 5 ? '+' : ''}` };
-    const girFlag = (gir < girBand.lo) ? 'warn' : (gir > 12 ? 'danger' : (gir > girBand.hi ? 'warn' : 'ok'));
-    const girStatus = gir < girBand.lo ? 'LOW' : (gir > 12 ? 'ABOVE MAX OXIDATION' : (gir > girBand.hi ? 'ABOVE ROUTINE BAND' : 'ON TARGET'));
-    const totalGir = gir + enteralGir; // combined enteral + parenteral glucose/carbohydrate delivery rate, informational only
+    const totalGir = gir + enteralGir; // combined enteral + parenteral glucose/carbohydrate delivery rate
+    // Plain dextrose/saline drip (no amino acids): IV-fluid mode — PN AA/lipid/Ca/P targets do not apply.
+    const plainIv = tpnMode() && ivType !== 'none' && comp.aa === 0;
+    // Hypoglycaemia treatment: GIR is titrated to blood glucose, so the routine band is not applied.
+    const hypoMode = tpnMode() && !!(document.getElementById('hypoToggle') || {}).checked;
+    // While feeds are advancing, judge glucose on total delivery (feeds + IV) and scale PN-only targets by PN share.
+    const fEnt = tpnMode() ? (tgt.f || 0) : 1;
+    const onFeeds = tpnMode() && fEnt >= 0.05;
+    const pnShare = Math.max(0, 1 - fEnt);
+    const girJudge = onFeeds ? totalGir : gir;
+    const girFlag = gir > 12 ? 'danger' : (hypoMode ? 'ok' : (girJudge < girBand.lo || girJudge > girBand.hi ? 'warn' : 'ok'));
+    const girStatus = gir > 12 ? 'ABOVE MAX OXIDATION' : (hypoMode ? 'GLUCOSE SUPPORT' : (onFeeds ? 'TOTAL ' : '') + (girJudge < girBand.lo ? 'LOW' : (girJudge > girBand.hi ? 'ABOVE ROUTINE BAND' : 'ON TARGET')));
 
     // Lipid staged target by day of life, in mL/kg/d (20% emulsion): D1 5, D2 10, D3+ 15
-    const lipidTargetMlKg = lipidTargetForDay(dayNum);
+    const lipidTargetMlKg = lipidTargetForDay(dayNum) * (onFeeds ? pnShare : 1); // minimum scales with PN share; ceiling stays 20 mL/kg/d
     const lipidBand = {
       target: lipidTargetMlKg,
-      label: dayNum <= 1 ? 'Start (D1: 5 mL/kg/d)' : (dayNum === 2 ? 'Advancing (D2: 10 mL/kg/d)' : 'Target (D3+: 15 mL/kg/d ≈ 3 g/kg/d)')
+      label: (dayNum <= 1 ? 'Start (D1: 5 mL/kg/d)' : (dayNum === 2 ? 'Advancing (D2: 10 mL/kg/d)' : 'Target (D3+: 15 mL/kg/d ≈ 3 g/kg/d)')) + (onFeeds ? ` · min × PN share ${Math.round(pnShare * 100)}%` : '')
     };
-    const lipidFlag = (lipidMlKg < lipidTargetMlKg * 0.7) ? 'warn' : (lipidMlKg > 15 ? 'danger' : 'ok');
-    const lipidFlagStatus = lipidMlKg < lipidTargetMlKg * 0.7 ? 'BELOW STAGE' : (lipidMlKg > 15 ? 'EXCEEDS MAX' : 'ON TARGET');
+    const lipidFlag = (lipidMlKg < lipidTargetMlKg * 0.7) ? 'warn' : (lipidMlKg > 20 ? 'danger' : 'ok');
+    const lipidFlagStatus = lipidMlKg < lipidTargetMlKg * 0.7 ? 'BELOW STAGE' : (lipidMlKg > 20 ? 'EXCEEDS MAX' : 'ON TARGET');
     const totalFatKg = enteralFatKg + lipidGKg; // combined enteral + PN lipid, informational only
 
     // Totals
@@ -3876,7 +3893,8 @@
 
     // Ca:P molar ratio — ESPGHAN 2022 recommends an enteral molar ratio ≤1.4:1.
     const caMol = totalCaKg / MG_PER_MMOL.ca, pMol = totalPKg / MG_PER_MMOL.p;
-    const caPRatio = pMol > 0 ? caMol / pMol : (caMol > 0 ? Infinity : 0);
+    // Ratio judged at its displayed precision (2 dp) so the table, readout and flags agree
+    const caPRatio = pMol > 0 ? Math.round(caMol / pMol * 100) / 100 : (caMol > 0 ? Infinity : 0);
     const caPBand = tpnMode() ? { lo: 0.8, hi: 1.3 } : (enteralMineralTargets().caP || { lo: 0, hi: 1.4 });
     const caPFlag = (caPRatio < caPBand.lo || caPRatio > caPBand.hi) ? 'warn' : 'ok';
     const caPStatus = caPFlag === 'ok' ? 'IDEAL' : (caPRatio > caPBand.hi ? 'TOO MUCH CALCIUM' : 'TOO MUCH PHOSPHATE');
@@ -3905,20 +3923,29 @@
       const tfiDel = volMlKgDay + ((ivType === 'none' ? 0 : ivMlDay) + lipidMlDay + kvoMlDayForCalc) / refKg;
       const ftg = totalFluidTarget(refWeight, dayNum);
       const naMmol = totalNaKg / MG_PER_MMOL.na, caMmol = totalCaKg / MG_PER_MMOL.ca, pMmol = totalPKg / MG_PER_MMOL.p;
+      // PN-only targets scaled by the PN share of volume while feeds advance (milk K not counted, so K too)
+      // While feeds advance only the MINIMUM is scaled to the PN share; the PN ceiling is unchanged.
+      const sc = t => onFeeds ? { lo: +(t.lo * pnShare).toFixed(2), hi: t.hi, max: t.max } : t;
+      const info = { info: true, txt: 'info — on IV fluid' };
       const rows = [
         ['Fluid', fmt(tfiDel,0), 'mL/kg/d', { lo: ftg.min != null ? ftg.min : ftg.lo, hi: ftg.hi, max: ftg.max != null ? ftg.max : ftg.hi + 20, disp: fluidRangeTxt(ftg) }, 0],
-        ['Energy', fmt(totalKcalKg,0), 'kcal/kg/d', { lo: tgt.eMin, hi: tgt.eMax }, 0],
-        ['Protein', fmt(totalProtKg,2), 'g/kg/d', { lo: tgt.pMin, hi: tgt.pMax }, 1]
+        ['Energy', fmt(totalKcalKg,0), 'kcal/kg/d', plainIv ? info : { lo: tgt.eMin, hi: tgt.eMax }, 0],
+        ['Protein', fmt(totalProtKg,2), 'g/kg/d', plainIv ? info : { lo: tgt.pMin, hi: tgt.pMax }, 1]
       ];
       if (tpn) {
-        rows.push(['PN amino acids', fmt(pnAaKg,2), 'g/kg/d', pnT.aa, 1]);
-        rows.push(['Glucose (GIR)', fmt(gir,1), 'mg/kg/min', pnT.gir, 1]);
-        rows.push(['Lipid', fmt(lipidGKg,2), 'g/kg/d', pnT.lipid, 0]);
+        if (!plainIv) rows.push([onFeeds ? `PN amino acids <small>min × PN share ${Math.round(pnShare * 100)}%</small>` : 'PN amino acids', fmt(pnAaKg,2), 'g/kg/d', sc(pnT.aa), 1]);
+        if (hypoMode) rows.push(['Glucose (GIR, IV)', fmt(gir,1), 'mg/kg/min', { glucose: true }, 1]);
+        else if (plainIv && onFeeds) rows.push(['Glucose (GIR, IV)', fmt(gir,1), 'mg/kg/min', { info: true, txt: 'judged on total below' }, 1]);
+        else rows.push([onFeeds ? `Glucose (GIR, IV) <small>min × PN share</small>` : 'Glucose (GIR)', fmt(gir,1), 'mg/kg/min', onFeeds ? sc(pnT.gir) : pnT.gir, 1]);
+        if (onFeeds || hypoMode) rows.push(['Total glucose (feeds + IV)', fmt(totalGir,1), 'mg/kg/min', hypoMode ? { glucose: true } : { lo: pnT.gir.lo, hi: pnT.gir.hi }, 1]);
+        if (!plainIv || lipidGKg > 0) rows.push([onFeeds ? `Lipid <small>min × PN share</small>` : 'Lipid', fmt(lipidGKg,2), 'g/kg/d', sc(pnT.lipid), 0]);
         rows.push(['Sodium', fmt(naMmol,1), 'mmol/kg/d', pnT.na, 0]);
-        rows.push([supp.k > 0 ? 'Potassium (PN + Sandoz)' : 'Potassium (PN)', fmt((pnKKg + supp.k) / MG_PER_MMOL.k,1), 'mmol/kg/d', pnT.k, 1]);
-        rows.push(['Calcium', fmt(caMmol,2), 'mmol/kg/d', pnT.ca, 1]);
-        rows.push(['Phosphate', fmt(pMmol,2), 'mmol/kg/d', pnT.p, 1]);
-        rows.push(['Ca : P (molar)', fmt(caPRatio,2), ': 1', dayIndex(dayNum) <= 3 ? { lo: 0.8, hi: 1.0, max: 1.3 } : pnT.caP, 1]);
+        if (!plainIv) {
+          rows.push([(supp.k > 0 ? 'Potassium (PN + Sandoz)' : 'Potassium (PN)') + (onFeeds ? ' <small>min × PN share</small>' : ''), fmt((pnKKg + supp.k) / MG_PER_MMOL.k,1), 'mmol/kg/d', sc(pnT.k), 1]);
+          rows.push(['Calcium', fmt(caMmol,2), 'mmol/kg/d', pnT.ca, 1]);
+          rows.push(['Phosphate', fmt(pMmol,2), 'mmol/kg/d', pnT.p, 1]);
+          rows.push(['Ca : P (molar)', fmt(caPRatio,2), ': 1', dayIndex(dayNum) <= 3 ? { lo: 0.8, hi: 1.0, max: 1.3 } : pnT.caP, 1]);
+        }
       } else {
         rows.push(['Sodium', fmt(naMmol,1), 'mmol/kg/d', emT.na, 0]);
         if (emT.ca) rows.push(['Calcium', fmt(caMmol,2), 'mmol/kg/d', emT.ca, 1]);
@@ -3926,12 +3953,14 @@
         if (emT.caP) rows.push(['Ca : P (molar)', fmt(caPRatio,2), ': 1', emT.caP, 1]);
       }
       const body = rows.map(r => {
+        if (r[3] && r[3].info) return `<tr><td>${r[0]}</td><td class="mono num">${r[1]} <small>${r[2]}</small></td><td class="mono">${r[3].txt}</td><td><span class="flag">—</span></td></tr>`;
+        if (r[3] && r[3].glucose) return `<tr><td>${r[0]}</td><td class="mono num">${r[1]} <small>${r[2]}</small></td><td class="mono">titrate to glucose <small>max 12</small></td><td><span class="flag ${parseFloat(r[1]) > 12 ? 'danger' : 'ok'}">${parseFloat(r[1]) > 12 ? 'HIGH' : 'SUPPORT'}</span></td></tr>`;
         const st = statusOf(parseFloat(r[1]), r[3]);
         const targetText = r[0] === 'Ca : P (molar)' && !tpn ? '≤1.4' : (r[3] && r[3].disp ? r[3].disp : rangeTxt(r[3], r[4]) + (r[3] && r[3].max != null && r[3].max > r[3].hi && r[0] !== 'Fluid' ? ` <small>max ${r[3].max}</small>` : ''));
         return `<tr><td>${r[0]}</td><td class="mono num">${r[1]} <small>${r[2]}</small></td><td class="mono">${targetText}</td><td><span class="flag ${st.cls}">${st.txt}</span></td></tr>`;
       }).join('');
       document.getElementById('nutDashboard').innerHTML = `
-        <div class="tt-head"><b>${isPreterm() ? 'Preterm' : 'Term'}</b> · ${document.getElementById('gGaWk').value}+${document.getElementById('gGaDy').value} wk · ${fmt(refWeight,0)} g · day ${dayNum} · ${tpn ? 'Feeds + IV/TPN' : 'Feeds only'}<br><span>${tgt.label} · ${tgt.phase}</span>${tpn && tgt.f > 0.05 ? '<small>Energy/protein target blend is estimated from fluid-volume share; it is not a prescribed target.</small>' : ''}</div>
+        <div class="tt-head"><b>${isPreterm() ? 'Preterm' : 'Term'}</b> · ${document.getElementById('gGaWk').value}+${document.getElementById('gGaDy').value} wk · ${fmt(refWeight,0)} g · day ${dayNum} · ${tpn ? (plainIv ? 'Feeds + IV fluid (no PN)' : 'Feeds + IV/TPN') : 'Feeds only'}${hypoMode ? ' · treating hypoglycaemia' : ''}<br><span>${tgt.label} · ${tgt.phase}</span>${tpn && tgt.f > 0.05 ? '<small>Energy/protein target blend is estimated from fluid-volume share; it is not a prescribed target.</small>' : ''}</div>
         <div class="table-scroll"><table class="today-tbl"><thead><tr><th>Today</th><th>Delivered</th><th>Target</th><th></th></tr></thead><tbody>${body}</tbody></table></div>`;
     }
 
@@ -3940,21 +3969,21 @@
       <div class="readout" data-pn>
         <div class="rlabel"><span>GIR</span><span>${girBand.label}</span></div>
         <div class="rvalue">${fmt(gir,1)} mg/kg/min</div>
-        <div class="rsub">Parenteral glucose ${fmt(pnGlucoseGKg,1)} g/kg/d · target ${girBand.lo}–${girBand.hi}, max 12</div>
+        <div class="rsub">Parenteral glucose ${fmt(pnGlucoseGKg,1)} g/kg/d · ${hypoMode ? 'titrated to blood glucose' : (onFeeds ? `total with feeds ${fmt(totalGir,1)} vs target ${girBand.lo}–${girBand.hi}` : `target ${girBand.lo}–${girBand.hi}`)}, max 12</div>
         <span class="flag ${girFlag}">${girStatus}</span>
       </div>
       <div class="readout" data-pn>
         <div class="rlabel"><span>Total glucose delivery</span><span>enteral + parenteral</span></div>
         <div class="rvalue">${fmt(totalGir,1)} mg/kg/min</div>
-        <div class="rsub">Enteral carb ${fmt(enteralGir,1)} + parenteral ${fmt(gir,1)} mg/kg/min — reference only, not the dosing target above</div>
+        <div class="rsub">Enteral carb ${fmt(enteralGir,1)} + parenteral ${fmt(gir,1)} mg/kg/min${onFeeds && !hypoMode ? ' — judged against the GIR target while feeds advance' : ''}</div>
       </div>
       <div class="readout">
         <div class="rlabel"><span>Protein</span><span>${tgt.label}</span></div>
         <div class="rvalue">${fmt(totalProtKg,2)} g/kg/d</div>
         <div class="rsub">Enteral ${fmt(enteralProtKg,2)} + PN AA ${fmt(pnAaKg,2)} · target ${fmt(tgt.pMin,1)}–${fmt(tgt.pMax,1)}</div>
-        <span class="flag ${proteinFlag}">${proteinFlag === 'ok' ? 'ON TARGET' : (totalProtKg < tgt.pMin ? 'BELOW TARGET' : 'ABOVE TARGET')}</span>
+        ${plainIv ? '<span class="flag">INFO — NO PN</span>' : `<span class="flag ${proteinFlag}">${proteinFlag === 'ok' ? 'ON TARGET' : (totalProtKg < tgt.pMin ? 'BELOW TARGET' : 'ABOVE TARGET')}</span>`}
       </div>
-      <div class="readout" data-pn>
+      <div class="readout" data-pn ${lipidGKg > 0 ? '' : 'data-pnonly'}>
         <div class="rlabel"><span>Lipid</span><span>${lipidBand.label}</span></div>
         <div class="rvalue">${fmtRate(lipidMlKg)} mL/kg/d</div>
         <div class="rsub">${fmtRate(lipidRate)} mL/h × 20% emulsion · ${fmt(lipidGKg,2)} g/kg/d</div>
@@ -3975,18 +4004,18 @@
         <div class="rvalue">${fmt(proteinCalPercent,0)}%</div>
         <div class="rsub">Protein ${fmt(proteinCalKg,0)} kcal/kg/d · non-protein ${fmt(nonProteinKcalKg,0)} kcal/kg/d</div>
       </div>
-      <div class="readout">
+      <div class="readout" data-pnonly>
         <div class="rlabel"><span>Energy deficit</span><span>vs full target</span></div>
-        <div class="rvalue">${fmt(Math.abs(energyDeficit),0)} kcal/kg/d</div>
-        <div class="rsub">${energyDeficit > 0 ? `Below today's minimum ${fmt(tgt.eMin,0)} kcal/kg/d` : 'At or above today\'s minimum'}</div>
-        <span class="flag ${energyDeficit > 10 ? 'warn' : 'ok'}">${energyDeficit > 10 ? 'DEFICIT' : 'ADEQUATE'}</span>
+        <div class="rvalue">${energyDeficit > 0 ? fmt(energyDeficit,0) + ' kcal/kg/d' : 'None'}</div>
+        <div class="rsub">${energyDeficit > 0 ? `Below today's minimum ${fmt(tgt.eMin,0)} kcal/kg/d` : `${fmt(-energyDeficit,0)} kcal/kg/d above today's minimum ${fmt(tgt.eMin,0)}`}</div>
+        <span class="flag ${energyDeficit > 10 ? 'warn' : 'ok'}">${energyDeficit > 10 ? 'DEFICIT' : (energyDeficit > 0 ? 'SMALL DEFICIT' : 'ADEQUATE')}</span>
       </div>
       <div class="readout">
         <div class="rlabel"><span>Sodium</span><span>enteral + PN</span></div>
         <div class="rvalue">${fmt(totalNaKg,0)} mg/kg/d</div>
         <div class="rsub">Enteral ${fmt(enteralNaKg,0)} + PN ${fmt(pnNaKg,0)} mg/kg/d (${fmt(totalNaKg/23,1)} mmol/kg/d)</div>
       </div>
-      <div class="readout" data-pn>
+      <div class="readout" data-pn data-pnonly>
         <div class="rlabel"><span>Potassium</span><span>PN only</span></div>
         <div class="rvalue">${fmt((pnKKg + supp.k)/MG_PER_MMOL.k,2)} mmol/kg/d</div>
         <div class="rsub">PN ${fmt(pnKKg/MG_PER_MMOL.k,2)}${supp.k > 0 ? ` + Sandoz ${fmt(supp.k/MG_PER_MMOL.k,2)}` : ''} mmol/kg/d — milk K not tracked</div>
@@ -3996,7 +4025,7 @@
         <div class="rvalue">${fmt(pnClKg/MG_PER_MMOL.cl,2)} mmol/kg/d</div>
         <div class="rsub">${fmt(pnClKg,0)} mg/kg/d from PN — enteral Cl not tracked</div>
       </div>
-      <div class="readout" data-pn>
+      <div class="readout" data-pn data-pnonly>
         <div class="rlabel"><span>Magnesium</span><span>PN only</span></div>
         <div class="rvalue">${fmt(pnMgKg/MG_PER_MMOL.mg,3)} mmol/kg/d</div>
         <div class="rsub">${fmt(pnMgKg,0)} mg/kg/d from PN — enteral Mg not tracked</div>
@@ -4011,13 +4040,13 @@
         <div class="rvalue">${fmt(totalPKg,0)} mg/kg/d</div>
         <div class="rsub">Enteral ${fmt(enteralPKg,0)} + PN ${fmt(pnPKg,0)} mg/kg/d</div>
       </div>
-      <div class="readout">
+      <div class="readout" data-pnonly>
         <div class="rlabel"><span>Ca : P molar ratio</span><span>bone mineralization</span></div>
         <div class="rvalue">${fmt(caPRatio,2)} : 1</div>
         <div class="rsub">Target ${tpnMode() ? `${caPBand.lo}–${caPBand.hi}` : '≤1.4'} : 1 (${tpnMode() ? 'parenteral' : 'enteral'})</div>
         <span class="flag ${caPFlag}">${caPStatus}</span>
       </div>
-      <div class="readout">
+      <div class="readout" data-pnonly>
         <div class="rlabel"><span>Protein : energy ratio</span><span>g/100kcal</span></div>
         <div class="rvalue">${fmt(ratio,2)}</div>
         <div class="rsub">Enteral reference 2.8–3.6 g/100 kcal; meaningful only when energy and protein targets are met</div>
@@ -4049,6 +4078,7 @@
     `;
 
     if (!tpnMode()) el.querySelectorAll('[data-pn]').forEach(n => n.remove());
+    if (plainIv) el.querySelectorAll('[data-pnonly]').forEach(n => n.remove());
 
     // ---- Actionable clinical flags ----
     const flagsEl = document.getElementById('clinicalFlags');
@@ -4062,21 +4092,40 @@
     }
     if (refWeight < 1800 && feedTypeVal === 'ebm' && volMlKgDay >= 100) flags.push(`On unfortified EBM at ${fmt(volMlKgDay,0)} mL/kg/d in a <1800 g infant — start full-strength fortifier (indicated from 50–100 mL/kg/d).`);
     if (tpnMode() && pnAaKg > pnT.aa.max + 0.05) flags.push(`PN amino acids ${fmt(pnAaKg,1)} g/kg/d exceed the parenteral ceiling for this weight (${fmt(pnT.aa.max,1)}) — reduce the PN rate or AA concentration.`);
-    if (totalProtKg < tgt.pMin) flags.push(`Protein intake (${fmt(totalProtKg,2)} g/kg/d) is below today's target (${fmt(tgt.pMin,1)} g/kg/d, ${tgt.label}, ${tgt.phase}). Consider increasing amino acids or feed fortification by ~0.5 g/kg/d.`);
+    if (!plainIv && totalProtKg < tgt.pMin) flags.push(`Protein intake (${fmt(totalProtKg,2)} g/kg/d) is below today's target (${fmt(tgt.pMin,1)} g/kg/d, ${tgt.label}, ${tgt.phase}). Consider increasing amino acids or feed fortification by ~0.5 g/kg/d.`);
     if (gir > 12) flags.push(`GIR is high (${fmt(gir,1)} mg/kg/min, above max oxidation). Consider reducing dextrose concentration or infusion rate, especially if hyperglycaemia persists.`);
-    else if (tpnMode() && gir < girBand.lo) flags.push(`GIR is below the ${girBand.label.toLowerCase()} target (${girBand.lo}–${girBand.hi} mg/kg/min). Consider advancing dextrose delivery if glucose tolerance allows.`);
+    else if (tpnMode() && !hypoMode && girJudge < girBand.lo) flags.push(onFeeds
+      ? `Total glucose delivery (feeds ${fmt(enteralGir,1)} + IV ${fmt(gir,1)} = ${fmt(totalGir,1)} mg/kg/min) is below the ${girBand.label.toLowerCase()} target (${girBand.lo}–${girBand.hi}). Consider advancing feeds or IV dextrose if glucose tolerance allows.`
+      : `GIR is below the ${girBand.label.toLowerCase()} target (${girBand.lo}–${girBand.hi} mg/kg/min). Consider advancing dextrose delivery if glucose tolerance allows.`);
+    if (hypoMode && gir >= 8) {
+      const ftgNow = totalFluidTarget(refWeight, dayNum);
+      const tfiNow = volMlKgDay + (ivMlDay + lipidMlDay + kvoMlDayForCalc) / refKg;
+      flags.push(`<b>Hypoglycaemia:</b> IV GIR ${fmt(gir,1)} mg/kg/min (total with feeds ${fmt(totalGir,1)}). A requirement above 8–10 mg/kg/min suggests hyperinsulinism (common after maternal diabetes or in LGA infants): send a critical sample during hypoglycaemia (insulin, cortisol, β-hydroxybutyrate) and consider glucagon.${tfiNow > ftgNow.hi ? ` Total fluid ${fmt(tfiNow,0)} mL/kg/d is above today's ${fluidRangeTxt(ftgNow)} — a more concentrated dextrose (central access above 12.5%) limits volume.` : ''} Check unit policy for the maximum peripheral dextrose concentration (often 12.5%).`);
+    }
+    if (tpnMode() && !plainIv && dayNum >= 1 && dayNum <= 7 && pnAaKg >= 2) {
+      const fbs = fentonBirthSize(GSEX, parseFloat(document.getElementById('gGaWk').value), bw);
+      const sga = !!(fbs && fbs.cls === 'SGA');
+      if (sga || bw < 1000) {
+        const pM = totalPKg / MG_PER_MMOL.p, kM = (pnKKg + supp.k) / MG_PER_MMOL.k, mgM = pnMgKg / MG_PER_MMOL.mg;
+        const issues = [];
+        if (caPRatio > 1.0) issues.push(`Ca:P ${fmt(caPRatio,2)}:1 is above 1.0`);
+        if (pM < 1.5) issues.push(`phosphate ${fmt(pM,2)} mmol/kg/d is below 1.5`);
+        flags.push(`<b>Refeeding risk</b> (${sga ? 'SGA' : 'birth weight <1000 g'}, PN amino acids ${fmt(pnAaKg,1)} g/kg/d, day ${dayNum}): delivering phosphate ${fmt(pM,2)}, potassium ${fmt(kM,2)} (milk K not counted) and magnesium ${fmt(mgM,2)} mmol/kg/d. ${issues.length ? issues.join('; ') + ' — increase PN phosphate and aim for Ca:P 0.8–1.0. ' : ''}Check serum phosphate, K, Mg and Ca at 24–48 h and after each advance.`);
+      }
+    }
     if (!tpnMode() && isPreterm() && totalKcalKg >= tgt.eMin && totalKcalKg <= tgt.eMax &&
         totalProtKg >= tgt.pMin && totalProtKg <= tgt.pMax && ratio < 2.8) {
       flags.push(`Enteral protein:energy ratio is below 2.8 g/100 kcal (${fmt(ratio,2)}). Review nutrient composition and feeding plan; do not use the ratio alone to direct changes.`);
     }
-    if (caPRatio > caPBand.hi && totalPKg > 0 && (tpnMode() || isPreterm())) flags.push(`Ca:P molar ratio is high (${fmt(caPRatio,2)}:1) — relative phosphate deficiency; watch for hypophosphatemia, especially early in refeeding.`);
+    if (plainIv) {}
+    else if (caPRatio > caPBand.hi && totalPKg > 0 && (tpnMode() || isPreterm())) flags.push(`Ca:P molar ratio is high (${fmt(caPRatio,2)}:1) — relative phosphate deficiency; watch for hypophosphatemia, especially early in refeeding.`);
     else if (caPRatio < caPBand.lo && caPRatio > 0 && (tpnMode() || isPreterm())) flags.push(`Ca:P molar ratio is low (${fmt(caPRatio,2)}:1) — relative calcium deficiency relative to phosphate intake.`);
     if (osm > 900) flags.push(`${IV_FLUID_LABELS[ivType]} osmolarity (${fmt(osm,0)} mOsm/L) exceeds the typical peripheral-line threshold — central access recommended.`);
     if (vel.velocity !== null) {
       const lo = parseFloat(vel.velTarget.range.split('–')[0]), hi = parseFloat(vel.velTarget.range.split('–')[1]);
       if (vel.velocity < lo) flags.push(`Weight velocity (${fmt(vel.velocity,1)} g/kg/d) is below target for current PMA. Review caloric intake, protein adequacy, sodium intake, and feeding interruptions.`);
     }
-    if (energyDeficit > 10) flags.push(`Cumulative energy shortfall of ~${fmt(energyDeficit,0)} kcal/kg/d today versus full target — deficits compound over days if not corrected.`);
+    if (!plainIv && energyDeficit > 10) flags.push(`Energy is ~${fmt(energyDeficit,0)} kcal/kg/d below today's minimum target — deficits compound over days if not corrected.`);
 
     if (flags.length === 0) {
       flagsEl.innerHTML = `<div class="opt-note"><strong>All tracked parameters are within target.</strong><p style="margin-top:6px; color:#DCEEEB;">Continue current regimen and re-assess at the next scheduled review.</p></div>`;
@@ -4217,6 +4266,7 @@
     document.getElementById(id).addEventListener('change', renderNutritionSummary);
   });
 
+  document.getElementById('hypoToggle').addEventListener('change', renderNutritionSummary);
   document.getElementById('fFeedType').addEventListener('change', function(){
     if (this.value === 'mixed' && mixedCounts().every(c => c.n === 0)) {
       const fpd = feedsPerDayNow();
@@ -4496,7 +4546,7 @@
     ebmStdFort: { kcal: 80, prot: 2.0 },
     ebmHiFort: { kcal: 85, prot: 2.8 },
     pretermFormula: { kcal: 80, prot: 2.6 },
-    termFormula: { kcal: 67, prot: 1.4 }
+    termFormula: { kcal: 67, prot: 1.3 }
   };
 
   document.getElementById('nFeed').addEventListener('change', function(){
@@ -4570,7 +4620,7 @@
         <div class="rsub">Enteral ${fmt(enteralProt,2)} + PN ${fmt(pnProt,2)} · target ${tgt.pMin}–${tgt.pMax}</div>
         <span class="flag ${proteinFlag}">${proteinFlag === 'ok' ? 'ON TARGET' : (totalProt < tgt.pMin ? 'BELOW TARGET' : 'ABOVE TARGET')}</span>
       </div>
-      <div class="readout">
+      <div class="readout" data-pnonly>
         <div class="rlabel"><span>Protein : energy ratio</span><span>g/100kcal</span></div>
         <div class="rvalue">${fmt(ratio,2)}</div>
         <div class="rsub">Reference 2.8–3.6 g/100 kcal; interpret only when energy and protein targets are met</div>
@@ -4870,6 +4920,7 @@
     });
     state.toggles.includeEnteral = document.getElementById('includeEnteralToggle').checked;
     state.toggles.includeLipid = document.getElementById('includeLipidToggle').checked;
+    state.toggles.hypo = document.getElementById('hypoToggle').checked;
     state.mode = tpnMode() ? 'tpn' : 'enteral';
     state.modeUserSet = modeUserSet;
     return state;
@@ -4895,6 +4946,7 @@
     if (state.toggles) {
       document.getElementById('includeEnteralToggle').checked = !!state.toggles.includeEnteral;
       document.getElementById('includeLipidToggle').checked = !!state.toggles.includeLipid;
+      document.getElementById('hypoToggle').checked = !!state.toggles.hypo;
     }
     enteralToggleUserSet = true;
     lipidToggleUserSet = true;
