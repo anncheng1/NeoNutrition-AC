@@ -656,6 +656,53 @@
 
   /* ---------- TODAY TABLE / PN-BY-DAY ---------- */
   .tt-head{position:relative; z-index:1; font-size:13px; color:#C9D8D4; margin-bottom:8px; line-height:1.45;}
+  /* ---- Clinical pathways ---- */
+  .path-chips{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; position:relative; z-index:1;}
+  .path-chip{display:flex; flex-direction:column; align-items:flex-start; gap:4px; text-align:left; min-height:64px; padding:12px 14px; border-radius:14px; border:1px solid rgba(127,189,179,.28); background:rgba(255,255,255,.03); color:#DCE8E5; cursor:pointer; font:inherit;}
+  .path-chip b{font-size:14.5px; color:#fff;}
+  .path-chip small{font-size:12px; color:#9FB3AE; line-height:1.35;}
+  .path-chip .pc-tag{font-size:11px; letter-spacing:.04em; text-transform:uppercase; color:#7FBDB3;}
+  .path-chip.on{border-color:#5FC4B4; background:rgba(47,143,132,.22); box-shadow:inset 0 0 0 1px #5FC4B4;}
+  .path-chip.on .pc-tag{color:#8FE0D2;}
+  .path-chip.suggested:not(.on){border-style:dashed; border-color:#E2A33D;}
+  .path-chip.suggested:not(.on) .pc-tag{color:#F3C879;}
+  .path-note{position:relative; z-index:1; font-size:12.5px; color:#9FB3AE; margin:10px 0 0; line-height:1.45;}
+  .rf-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:0 12px; position:relative; z-index:1; margin:2px 0 4px;}
+  .rf-grid .pn-check, .pw-inputs .pn-check{min-height:44px; padding:4px 0; align-items:center; font-family:inherit; font-size:13.5px; text-transform:none; letter-spacing:0; color:#DCE8E5; line-height:1.3;}
+  .rf-grid .pn-check input{width:20px; height:20px; flex:0 0 20px;}
+  .pw-card{position:relative; z-index:1; border:1px solid rgba(127,189,179,.22); border-radius:14px; padding:12px 14px; margin:12px 0; background:rgba(255,255,255,.025);}
+  .pw-card h4{margin:0 0 6px; font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:14.5px; font-weight:650; color:#fff; line-height:1.35;}
+  .pw-table td, .pw-table th{white-space:normal; padding:8px 6px;}
+  .pw-table .btn-ghost{padding:2px 10px; min-height:30px; font-size:14px;}
+  .pw-scroll{position:relative; z-index:1; overflow-x:auto; -webkit-overflow-scrolling:touch;}
+  .pw-table td:first-child{white-space:nowrap;}
+  .pw-card p, .pw-card li{font-size:13px; color:#C9D8D4; line-height:1.5;}
+  .pw-card ul, .pw-card ol{margin:4px 0 0 18px; padding:0;}
+  .pw-card.warn{border-color:rgba(226,163,61,.55); background:rgba(226,163,61,.07);}
+  .pw-card.danger{border-color:rgba(217,105,79,.6); background:rgba(217,105,79,.08);}
+  .pw-card.ok{border-color:rgba(95,196,180,.45);}
+  .ladder li{margin:4px 0; padding:4px 8px; border-radius:8px;}
+  .ladder li.now{background:rgba(226,163,61,.16); outline:1px solid rgba(226,163,61,.5);}
+  .ladder li.done{opacity:.6;}
+  .pw-inputs{display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:10px; position:relative; z-index:1; align-items:end;}
+  .pw-inputs .field.wide{grid-column:span 2;}
+  .tier-badge{display:inline-block; padding:3px 10px; border-radius:100px; font-size:12px; font-weight:600; letter-spacing:.03em;}
+  .tier-badge.high{background:rgba(217,105,79,.25); color:#F3A78F;}
+  .tier-badge.moderate{background:rgba(226,163,61,.2); color:#F3C879;}
+  .tier-badge.low{background:rgba(47,143,132,.2); color:#8FE0D2;}
+  .prog{position:relative; height:12px; border-radius:100px; background:rgba(255,255,255,.08); margin:22px 0 26px;}
+  .prog > i{position:absolute; left:0; top:0; bottom:0; border-radius:100px; background:#2F8F84;}
+  .prog .mk{position:absolute; top:-18px; transform:translateX(-50%); font-size:10.5px; color:#9FB3AE; white-space:nowrap;}
+  .prog .mk::after{content:''; position:absolute; left:50%; top:16px; width:1px; height:20px; background:rgba(255,255,255,.35);}
+  .pw-table td.v-warn{color:#F3C879; font-weight:600;}
+  .pw-table td.v-danger{color:#F3A78F; font-weight:700;}
+  .pw-table td.v-ok{color:#8FE0D2;}
+  .wf-paths{display:grid; gap:8px; margin:4px 0 14px;}
+  .wf-path{display:flex; align-items:center; gap:12px; text-align:left; width:100%; min-height:56px; padding:10px 14px; border-radius:14px; border:1px solid var(--line); background:#fff; color:var(--ink); font:inherit; cursor:pointer;}
+  .wf-path b{display:block; font-size:14.5px;}
+  .wf-path small{display:block; font-size:12.5px; color:#5B6B78; line-height:1.35;}
+  .wf-path .wf-pico{flex:0 0 36px; height:36px; border-radius:10px; display:grid; place-items:center; background:var(--teal-deep); color:#fff; font-size:16px; font-weight:700;}
+  .wf-path:hover{border-color:var(--teal);}
   .tt-head b{color:#fff;}
   .tt-head span{font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; color:#7FBDB3;}
   .calc-panel .today-tbl, .calc-panel .pn-day{position:relative; z-index:1; margin:0; font-size:13.5px;}
@@ -1058,8 +1105,13 @@
     <section class="workflow-guide" id="workflowGuide" aria-labelledby="workflowTitle">
       <div class="wf-head">
         <span class="wf-kicker">New nutrition review</span>
-        <h2 id="workflowTitle">Four steps to today’s plan</h2>
-        <p>Enter the baby, then feeds. Results update live as you type.</p>
+        <h2 id="workflowTitle">Choose a clinical pathway</h2>
+        <p>One calculation engine, three pathways. Or start with baby details — the app suggests the pathway from birth data.</p>
+      </div>
+      <div class="wf-paths" role="group" aria-label="Clinical pathways">
+        <button type="button" class="wf-path" data-pick-pathway="elbw"><span class="wf-pico" aria-hidden="true">1</span><span><b>ELBW / Preterm nutrition</b><small>PN, fluid, GIR, amino acids, lipid, minerals and enteral transition</small></span></button>
+        <button type="button" class="wf-path" data-pick-pathway="refeed"><span class="wf-pico" aria-hidden="true">2</span><span><b>SGA / Refeeding safety</b><small>Risk tier, serial phosphate, K, Mg, Ca monitoring and electrolyte delivery</small></span></button>
+        <button type="button" class="wf-path" data-pick-pathway="hypo"><span class="wf-pico" aria-hidden="true">3</span><span><b>Term / LGA hypoglycaemia</b><small>Glucose treatment, GIR escalation, glucose monitoring and persistent hypoglycaemia work-up</small></span></button>
       </div>
       <div class="wf-list">
         <button type="button" class="wf-row workflow-card" data-workflow-step="baby" aria-label="Step 1: Baby — Birth details, gestation and weight">
@@ -1150,6 +1202,19 @@
 
     <div class="chips-live" id="dolChips" style="display:flex; flex-wrap:wrap; gap:10px; margin:16px 0;"></div>
     <div id="sgaBanner"></div>
+    </div>
+
+    <div class="section-divider" id="secPathway" data-step="baby">
+      <span class="section-label">CLINICAL PATHWAY</span>
+      <div id="pathwayPanel"></div>
+      <p class="path-note" style="margin:14px 0 6px;"><b>Risk factors</b> refine the suggestion (size for gestation comes from the Fenton 2025 birth-size table):</p>
+      <div class="rf-grid">
+        <label class="pn-check"><input type="checkbox" id="rfIugr"> IUGR / placental insufficiency</label>
+        <label class="pn-check"><input type="checkbox" id="rfPet"> Maternal pre-eclampsia</label>
+        <label class="pn-check"><input type="checkbox" id="rfAredf"> Absent / reversed end-diastolic flow</label>
+        <label class="pn-check"><input type="checkbox" id="rfIdm"> Maternal diabetes (GDM or pre-existing)</label>
+        <label class="pn-check"><input type="checkbox" id="rfHypo"> Hypoglycaemia already documented</label>
+      </div>
     </div>
 
     <div class="section-divider" id="secMeasure" data-step="baby">
@@ -1386,6 +1451,52 @@
       </details>
     </div>
 
+    <div class="section-divider" id="secRefeed" data-step="labs" style="display:none;">
+      <span class="section-label">SGA / REFEEDING SAFETY</span>
+      <div id="refeedPanel"></div>
+      <div class="pw-card">
+        <h4>Add serum results (mmol/L)</h4>
+        <div class="pw-inputs">
+          <div class="field wide"><label for="labTime">Sample time</label><input type="datetime-local" id="labTime"></div>
+          <div class="field"><label for="labPo4">Phosphate</label><input type="number" id="labPo4" step="0.01" min="0" inputmode="decimal" placeholder="PO4"></div>
+          <div class="field"><label for="labK">Potassium</label><input type="number" id="labK" step="0.1" min="0" inputmode="decimal" placeholder="K"></div>
+          <div class="field"><label for="labMg">Magnesium</label><input type="number" id="labMg" step="0.01" min="0" inputmode="decimal" placeholder="Mg"></div>
+          <div class="field"><label for="labCa">Calcium (total)</label><input type="number" id="labCa" step="0.01" min="0" inputmode="decimal" placeholder="Ca"></div>
+          <div class="field"><label for="labNa">Sodium</label><input type="number" id="labNa" step="1" min="0" inputmode="decimal" placeholder="Na"></div>
+          <div class="field"><button type="button" class="btn-add" id="labAddBtn" style="width:100%;">Add results</button></div>
+        </div>
+      </div>
+      <div id="labTableWrap" class="pw-scroll"></div>
+      <div id="refeedActions"></div>
+    </div>
+
+    <div class="section-divider" id="secHypo" data-step="glucose" style="display:none;">
+      <span class="section-label">TERM / LGA HYPOGLYCAEMIA</span>
+      <div id="hypoStatus"></div>
+      <div class="pw-card">
+        <h4>Add glucose result</h4>
+        <div class="pw-inputs">
+          <div class="field wide"><label for="gluTime">Time</label><input type="datetime-local" id="gluTime"></div>
+          <div class="field"><label for="gluVal">Glucose (mmol/L)</label><input type="number" id="gluVal" step="0.1" min="0" inputmode="decimal" placeholder="e.g. 2.4"></div>
+          <div class="field"><label for="gluMethod">Method</label><select id="gluMethod"><option value="meter">Capillary meter</option><option value="gas">Blood gas</option><option value="lab">Lab plasma</option></select></div>
+          <div class="field wide"><label for="gluAction">Treatment given now</label><select id="gluAction">
+            <option value="">None / routine check</option>
+            <option value="feed">Feed (breastfeed / EBM / formula)</option>
+            <option value="gel">40% dextrose gel 0.5 mL/kg + feed</option>
+            <option value="bolus">D10 bolus 2 mL/kg</option>
+            <option value="ivStart">IV dextrose started</option>
+            <option value="ivUp">IV GIR increased</option>
+            <option value="ivDown">IV GIR reduced (weaning)</option>
+            <option value="glucagon">Glucagon given</option>
+          </select></div>
+          <div class="field"><label class="pn-check" style="text-transform:none; letter-spacing:0;"><input type="checkbox" id="gluSx"> Symptomatic</label></div>
+          <div class="field"><button type="button" class="btn-add" id="gluAddBtn" style="width:100%;">Add glucose</button></div>
+        </div>
+      </div>
+      <div id="gluTableWrap" class="pw-scroll"></div>
+      <div id="hypoPlan"></div>
+    </div>
+
     <div class="section-divider" id="secNutrition" data-step="results">
       <span class="section-label">TODAY'S INTAKE VS TARGET</span>
       <div id="nutDashboard" style="margin-bottom:16px;"></div>
@@ -1445,6 +1556,11 @@
         </table>
         <div class="readout-grid" id="deficitSummary" style="margin-top:14px;"></div>
       </div>
+    </div>
+
+    <div class="section-divider" id="secElbw" data-step="results" style="display:none;">
+      <span class="section-label">ELBW / PRETERM PATHWAY — PN AND ENTERAL TRANSITION</span>
+      <div id="elbwPanel"></div>
     </div>
 
     <div class="section-divider" id="secSave" data-step="results">
@@ -2255,7 +2371,7 @@
 <div id="printArea"></div>
 
 <script>
-  const APP_VERSION = '2026.12.09-b';
+  const APP_VERSION = '2026.12.09-c';
 
   // ---- Shared patient / growth state (declared first so every module can use it) ----
   let GSEX = 'boy', GMETRIC = 'w';
@@ -2263,6 +2379,9 @@
   let entries = [];
   let latestNutritionSnapshot = null;
   let energyLog = [];
+  let labLog = [];        // SGA / refeeding pathway serum results
+  let glucoseLog = [];    // hypoglycaemia pathway glucose results
+  let pathwayState = { active: [], userSet: false };
   let confirmedChecks = new Set();   // "id|message" keys the clinician has confirmed as correct
 
   { const v = document.getElementById('appVersion'); if (v) v.textContent = 'v' + APP_VERSION; }
@@ -2888,7 +3007,7 @@
   }
 
   // ---- Entry issues: values that look like typing errors must be corrected or confirmed ----
-  const STEP_ORDER = ['baby', 'feeds', 'iv', 'results'];
+  const STEP_ORDER = ['baby', 'feeds', 'iv', 'labs', 'glucose', 'results'];
   function issueKey(id, msg){ return String(id) + '|' + msg; }
   function isIssueConfirmed(id, msg){ return confirmedChecks.has(issueKey(id, msg)); }
   function calcEntryIssues(){
@@ -3061,6 +3180,7 @@
     const eDolEl = document.getElementById('eDol');
     if (info && eDolEl && (eDolEl.value === '' || eDolEl.value === '0')) eDolEl.value = info.dolInt;
     if (typeof render === 'function') render();
+    if (typeof refreshPathways === 'function') refreshPathways();
   }
 
   function onLatestMeasurementChange(){
@@ -3854,7 +3974,7 @@
     // Plain dextrose/saline drip (no amino acids): IV-fluid mode — PN AA/lipid/Ca/P targets do not apply.
     const plainIv = tpnMode() && ivType !== 'none' && comp.aa === 0;
     // Hypoglycaemia treatment: GIR is titrated to blood glucose, so the routine band is not applied.
-    const hypoMode = tpnMode() && !!(document.getElementById('hypoToggle') || {}).checked;
+    const hypoMode = tpnMode() && (!!(document.getElementById('hypoToggle') || {}).checked || pathwayOn('hypo'));
     // While feeds are advancing, judge glucose on total delivery (feeds + IV) and scale PN-only targets by PN share.
     const fEnt = tpnMode() ? (tgt.f || 0) : 1;
     const onFeeds = tpnMode() && fEnt >= 0.05;
@@ -4103,14 +4223,13 @@
       flags.push(`<b>Hypoglycaemia:</b> IV GIR ${fmt(gir,1)} mg/kg/min (total with feeds ${fmt(totalGir,1)}). A requirement above 8–10 mg/kg/min suggests hyperinsulinism (common after maternal diabetes or in LGA infants): send a critical sample during hypoglycaemia (insulin, cortisol, β-hydroxybutyrate) and consider glucagon.${tfiNow > ftgNow.hi ? ` Total fluid ${fmt(tfiNow,0)} mL/kg/d is above today's ${fluidRangeTxt(ftgNow)} — a more concentrated dextrose (central access above 12.5%) limits volume.` : ''} Check unit policy for the maximum peripheral dextrose concentration (often 12.5%).`);
     }
     if (tpnMode() && !plainIv && dayNum >= 1 && dayNum <= 7 && pnAaKg >= 2) {
-      const fbs = fentonBirthSize(GSEX, parseFloat(document.getElementById('gGaWk').value), bw);
-      const sga = !!(fbs && fbs.cls === 'SGA');
-      if (sga || bw < 1000) {
+      const rTier = refeedRiskTier(bw, (fentonBirthSize(GSEX, parseFloat(document.getElementById('gGaWk').value), bw) || {}).cls, riskFactors());
+      if (rTier.tier !== 'low') {
         const pM = totalPKg / MG_PER_MMOL.p, kM = (pnKKg + supp.k) / MG_PER_MMOL.k, mgM = pnMgKg / MG_PER_MMOL.mg;
         const issues = [];
         if (caPRatio > 1.0) issues.push(`Ca:P ${fmt(caPRatio,2)}:1 is above 1.0`);
         if (pM < 1.5) issues.push(`phosphate ${fmt(pM,2)} mmol/kg/d is below 1.5`);
-        flags.push(`<b>Refeeding risk</b> (${sga ? 'SGA' : 'birth weight <1000 g'}, PN amino acids ${fmt(pnAaKg,1)} g/kg/d, day ${dayNum}): delivering phosphate ${fmt(pM,2)}, potassium ${fmt(kM,2)} (milk K not counted) and magnesium ${fmt(mgM,2)} mmol/kg/d. ${issues.length ? issues.join('; ') + ' — increase PN phosphate and aim for Ca:P 0.8–1.0. ' : ''}Check serum phosphate, K, Mg and Ca at 24–48 h and after each advance.`);
+        flags.push(`<b>Refeeding risk — ${rTier.tier}</b> (${rTier.reasons.join(', ')}; PN amino acids ${fmt(pnAaKg,1)} g/kg/d, day ${dayNum}): delivering phosphate ${fmt(pM,2)}, potassium ${fmt(kM,2)} (milk K not counted) and magnesium ${fmt(mgM,2)} mmol/kg/d. ${issues.length ? issues.join('; ') + ' — increase PN phosphate and aim for Ca:P 0.8–1.0. ' : ''}Check serum phosphate, K, Mg and Ca at 24–48 h and after each advance.`);
       }
     }
     if (!tpnMode() && isPreterm() && totalKcalKg >= tgt.eMin && totalKcalKg <= tgt.eMax &&
@@ -4168,6 +4287,7 @@
       'PROTEIN: ' + fmt(snapshot.totalProtKg,2) + ' g/kg/day (target minimum ' + fmt(snapshot.pMax,2) + ')',
       '  Enteral ' + fmt(snapshot.enteralProtKg,2) + ' + PN amino acids ' + fmt(snapshot.pnAaKg,2) + ' g/kg/day',
       'WEIGHT VELOCITY: ' + velocity,
+      ...(typeof pathwayHandoverLines === 'function' ? pathwayHandoverLines(snapshot) : []),
       '',
       'Clinical decision support only. Verify patient details, actual product composition, fluid balance and prescribed regimen against the patient record and local protocol.'
     ];
@@ -4205,8 +4325,16 @@
       enteralKcalKg, pnGlucoseKcalKg, pnProteinKcalKg, lipidKcalKg,
       enteralProtKg, pnAaKg, feedVol: volMlKgDay, tfi: tfiNow,
       day: dayNum, refWeight, mode: tpnMode() ? 'tpn' : 'enteral',
-      weightVelocity: vel.velocity
+      weightVelocity: vel.velocity,
+      // fields used by the clinical pathways (same engine outputs as the dashboard)
+      gir, totalGir, enteralGir, plainIv, ivType, ivRate, ivConc: comp ? comp.glucose * 100 : 0,
+      lipidGKg, pnAaTarget: pnT.aa, girTarget: girBand, lipidTarget: pnT.lipid,
+      pMmol: totalPKg / MG_PER_MMOL.p, caMmol: totalCaKg / MG_PER_MMOL.ca,
+      kMmol: (pnKKg + supp.k) / MG_PER_MMOL.k, mgMmol: pnMgKg / MG_PER_MMOL.mg, caP: caPRatio,
+      eMin: tgt.eMin, pMin: tgt.pMin, fluidTarget: fluidTgtNow
     };
+    window.__renderHandover = renderHandoverSummary; // nested function: expose so pathway changes refresh the handover
+    if (typeof renderPathwayPanels === 'function') renderPathwayPanels();
     renderHandoverSummary(latestNutritionSnapshot);
     updateLiveSummary({
       tfi: tfiNow, tfiState: (tfiNow < fluidTgtNow.lo - 10 || tfiNow > fluidTgtNow.hi + 10) ? 'warn' : 'ok',
@@ -4921,6 +5049,9 @@
     state.toggles.includeEnteral = document.getElementById('includeEnteralToggle').checked;
     state.toggles.includeLipid = document.getElementById('includeLipidToggle').checked;
     state.toggles.hypo = document.getElementById('hypoToggle').checked;
+    state.pathway = { active: pathwayState.active.slice(), userSet: pathwayState.userSet, rf: riskFactors() };
+    state.labLog = labLog;
+    state.glucoseLog = glucoseLog;
     state.mode = tpnMode() ? 'tpn' : 'enteral';
     state.modeUserSet = modeUserSet;
     return state;
@@ -4948,6 +5079,11 @@
       document.getElementById('includeLipidToggle').checked = !!state.toggles.includeLipid;
       document.getElementById('hypoToggle').checked = !!state.toggles.hypo;
     }
+    labLog = Array.isArray(state.labLog) ? state.labLog : [];
+    glucoseLog = Array.isArray(state.glucoseLog) ? state.glucoseLog : [];
+    const pw = state.pathway || {};
+    setRiskFactors(pw.rf || {});
+    pathwayState = { active: Array.isArray(pw.active) ? pw.active.filter(k => PATHWAY_META[k]) : [], userSet: !!pw.userSet };
     enteralToggleUserSet = true;
     lipidToggleUserSet = true;
     // Restored rate/interval fields represent a deliberate prior entry — treat
@@ -5067,6 +5203,10 @@
     document.querySelectorAll('#gSexSeg button').forEach(b => b.classList.toggle('active', b.dataset.sex === 'boy'));
     entries = [];
     energyLog = [];
+    labLog = [];
+    glucoseLog = [];
+    pathwayState = { active: [], userSet: false };
+    setRiskFactors({});
     ivRateUserOverridden = false;
     lipidRateUserOverridden = false;
     intervalUserOverridden = false;
@@ -5254,6 +5394,456 @@
 
 
   // ===========================================================================
+  // CLINICAL PATHWAYS — three pathways on one calculation engine.
+  //   elbw   : ELBW / Preterm nutrition (PN, fluid, GIR, AA, lipid, minerals, transition)
+  //   refeed : SGA / Refeeding safety (risk tier, serial labs, electrolyte delivery)
+  //   hypo   : Term / LGA hypoglycaemia (glucose log, GIR escalation, persistent work-up)
+  // Sources: BWH DPNM Neonatal Refeeding-like Syndrome quick reference; Queensland Clinical
+  // Guidelines phosphate monograph (2022); Koletzko et al. Nutritional Care of Preterm Infants
+  // 2nd ed (2021); Malaysian Paediatric Protocols 5th ed; operational glucose threshold 2.6 mmol/L.
+  // ===========================================================================
+  const PATHWAY_META = {
+    elbw:   { label: 'ELBW / Preterm nutrition', tag: 'Pathway 1', desc: 'PN, fluid, GIR, amino acids, lipid, minerals and enteral transition' },
+    refeed: { label: 'SGA / Refeeding safety', tag: 'Pathway 2', desc: 'Risk tier, serial phosphate, K, Mg, Ca and electrolyte delivery' },
+    hypo:   { label: 'Term / LGA hypoglycaemia', tag: 'Pathway 3', desc: 'Glucose treatment, GIR escalation, monitoring, persistent hypoglycaemia' }
+  };
+  function pathwayOn(id){ return !!(typeof pathwayState !== 'undefined' && pathwayState.active.includes(id)); }
+
+  // Three-tier refeeding risk (BWH: VLBW + ≥1 of IUGR, maternal pre-eclampsia, SGA; ELBW added as high)
+  function refeedRiskTier(bwG, sizeCls, rf){
+    rf = rf || {};
+    bwG = Number(bwG);
+    if (!(bwG > 0)) return { tier: 'low', reasons: ['birth weight not entered'] };
+    const growth = [];
+    if (sizeCls === 'SGA') growth.push('SGA');
+    if (rf.iugr) growth.push('IUGR');
+    if (rf.pet) growth.push('maternal pre-eclampsia');
+    if (rf.aredf) growth.push('absent/reversed EDF');
+    if (bwG < 1000) return { tier: 'high', reasons: ['birth weight <1000 g'].concat(growth) };
+    if (bwG < 1500 && growth.length) return { tier: 'high', reasons: ['VLBW'].concat(growth) };
+    if (bwG < 1500) return { tier: 'moderate', reasons: ['VLBW without growth-restriction factors'] };
+    if (sizeCls === 'SGA' || rf.iugr) return { tier: 'moderate', reasons: growth.filter(r => r === 'SGA' || r === 'IUGR').concat(['birth weight ≥1500 g']) };
+    return { tier: 'low', reasons: growth.length ? growth : ['no refeeding risk factors'] };
+  }
+
+  function suggestPathways(gaWk, bwG, sizeCls, rf){
+    rf = rf || {};
+    gaWk = Number(gaWk); bwG = Number(bwG);
+    const list = [], why = {};
+    if (!(bwG > 0) || !(gaWk > 0)) return { list, why };
+    if (gaWk < 32 || bwG < 1500) { list.push('elbw'); why.elbw = gaWk < 32 ? 'born before 32 weeks' : 'birth weight <1500 g'; }
+    const t = refeedRiskTier(bwG, sizeCls, rf);
+    if (t.tier !== 'low') { list.push('refeed'); why.refeed = t.tier + ' refeeding risk (' + t.reasons.join(', ') + ')'; }
+    const h = [];
+    if (gaWk >= 35) {
+      if (sizeCls === 'LGA') h.push('LGA');
+      if (rf.idm) h.push('maternal diabetes');
+      if (sizeCls === 'SGA') h.push('SGA');
+      if (gaWk < 37) h.push('late preterm');
+    }
+    if (rf.hypo) h.push('documented hypoglycaemia');
+    if (h.length) { list.push('hypo'); why.hypo = h.join(', '); }
+    return { list, why };
+  }
+
+  // Serum result grading, mmol/L (BWH classification converted from mg/dL)
+  function gradeLab(kind, v){
+    v = Number(v);
+    if (!Number.isFinite(v)) return null;
+    if (kind === 'po4') {
+      if (v < 0.5) return { g: 'severe hypophosphataemia', c: 'danger', s: 3 };
+      if (v < 0.8) return { g: 'moderate hypophosphataemia', c: 'danger', s: 2 };
+      if (v < 1.3) return { g: 'mild hypophosphataemia', c: 'warn', s: 1 };
+      return { g: 'normal', c: 'ok', s: 0 };
+    }
+    if (kind === 'k') {
+      if (v < 2.5) return { g: 'moderate/severe hypokalaemia', c: 'danger', s: 2 };
+      if (v <= 3.1) return { g: 'mild hypokalaemia', c: 'warn', s: 1 };
+      return { g: 'not low', c: 'ok', s: 0 };
+    }
+    if (kind === 'mg') return v < 0.62 ? { g: 'hypomagnesaemia', c: 'danger', s: 2 } : { g: 'not low', c: 'ok', s: 0 };
+    if (kind === 'ca') return v > 2.75 ? { g: 'hypercalcaemia', c: 'warn', s: 1 } : { g: 'not high', c: 'ok', s: 0 };
+    return null;
+  }
+
+  function labPlausible(kind, v){
+    const R = { po4: [0.1, 6], k: [1, 12], mg: [0.1, 4], ca: [0.5, 5], na: [90, 200] };
+    const r = R[kind];
+    if (!r || v === '' || v == null) return '';
+    v = Number(v);
+    if (!Number.isFinite(v) || v < r[0] || v > r[1]) return `${kind.toUpperCase()} ${v} is outside ${r[0]}–${r[1]} mmol/L — check the units (mmol/L) and value.`;
+    return '';
+  }
+
+  // Schedule from the BWH flow chart: labs at 24 h of life, repeat within 48–72 h to establish
+  // the trend, daily while abnormal or phosphate is falling.
+  function refeedLabSchedule(tier, labs, ageNowH){
+    labs = (labs || []).filter(l => l.ageH != null).sort((a, b) => a.ageH - b.ageH);
+    if (tier === 'low') return { text: 'Routine PN bloods per unit protocol.', dueAgeH: null };
+    if (!labs.length) return { text: tier === 'high' ? 'First PO4, K, Mg, Ca, Na at 24 h of life.' : 'First PO4, K, Mg, Ca, Na at 24–48 h of life.', dueAgeH: tier === 'high' ? 24 : 48 };
+    const last = labs[labs.length - 1];
+    const po4s = labs.filter(l => Number.isFinite(Number(l.po4)) && l.po4 !== '' && l.po4 != null);
+    const falling = po4s.length >= 2 && Number(po4s[po4s.length - 1].po4) < Number(po4s[po4s.length - 2].po4);
+    const abnormal = ['po4', 'k', 'mg', 'ca'].some(k => { const g = gradeLab(k, last[k]); return g && g.s > 0; });
+    if (abnormal || falling) return { text: 'Daily while results are abnormal' + (falling ? ' or phosphate is falling' : '') + ', and before any amino-acid increase.', dueAgeH: last.ageH + 24, falling, abnormal };
+    if (labs.length < 2) return { text: 'Repeat within 24–48 h to establish the trend (by 48–72 h of life).', dueAgeH: last.ageH + (tier === 'high' ? 24 : 48) };
+    if (tier === 'high' && ageNowH != null && ageNowH < 168) return { text: 'Every 48–72 h in the first week, and before each amino-acid advance.', dueAgeH: last.ageH + 48 };
+    return { text: 'Further labs at the team’s discretion (trend established and normal).', dueAgeH: null };
+  }
+
+  // Glucose: operational threshold 2.6 mmol/L; aim ≥3.3 mmol/L after 48 h
+  function glucoseTarget(ageH){
+    return (ageH != null && ageH >= 48) ? { lo: 3.3, label: '≥3.3 mmol/L (after 48 h)' } : { lo: 2.6, label: '≥2.6 mmol/L (first 48 h)' };
+  }
+  function gradeGlucose(v, ageH){
+    v = Number(v);
+    if (!Number.isFinite(v)) return null;
+    const t = glucoseTarget(ageH);
+    if (v < 1.5) return { g: 'severe hypoglycaemia', c: 'danger', s: 3 };
+    if (v < 2.6) return { g: 'hypoglycaemia', c: 'danger', s: 2 };
+    if (v < t.lo) return { g: 'below target after 48 h', c: 'warn', s: 1 };
+    return { g: 'at target', c: 'ok', s: 0 };
+  }
+
+  // Where the infant is on the escalation ladder.
+  // Steps: 0 monitor · 1 feed · 2 gel + feed · 3 IV bolus + infusion · 4 titrate GIR · 5 persistent work-up · 6 wean
+  function hypoAssessment(log, ivGir){
+    log = (log || []).filter(e => Number.isFinite(Number(e.g))).slice().sort((a, b) => (a.ageH ?? 0) - (b.ageH ?? 0));
+    ivGir = Number(ivGir) || 0;
+    const res = { latest: null, grade: null, persistent: false, reasons: [], consecutiveOk: 0, lowRun: 0, step: 0 };
+    const lateLows = log.filter(e => e.ageH != null && e.ageH >= 48 && Number(e.g) < glucoseTarget(e.ageH).lo);
+    if (ivGir > 8) res.reasons.push(`IV GIR ${ivGir.toFixed(1)} mg/kg/min (>8)`);
+    if (lateLows.length >= 2) res.reasons.push(`${lateLows.length} readings below 3.3 mmol/L after 48 h`);
+    res.persistent = res.reasons.length > 0;
+    if (!log.length) { res.step = res.persistent ? 5 : 0; return res; }
+    const latest = log[log.length - 1];
+    res.latest = latest;
+    res.grade = gradeGlucose(latest.g, latest.ageH);
+    for (let i = log.length - 1; i >= 0; i--) { const g = gradeGlucose(log[i].g, log[i].ageH); if (g && g.s === 0) res.consecutiveOk++; else break; }
+    for (let i = log.length - 1; i >= 0; i--) { const g = gradeGlucose(log[i].g, log[i].ageH); if (g && g.s > 0) res.lowRun++; else break; }
+    if (res.persistent) res.step = 5;
+    else if (res.grade.s > 0) {
+      if (ivGir > 0) res.step = 4;
+      else if (res.grade.s >= 3 || latest.sx || res.lowRun >= 2) res.step = 3;
+      else res.step = (latest.ageH != null && latest.ageH >= 48) ? 1 : 2;
+    } else res.step = (ivGir > 0 && res.consecutiveOk >= 3) ? 6 : 0;
+    return res;
+  }
+
+  // GIR (mg/kg/min) = dextrose % × 10 × rate (mL/h) / (60 × weight kg)
+  function girStepPlan(weightKg, rateMlH, concPct, targetGir){
+    weightKg = Number(weightKg); rateMlH = Number(rateMlH) || 0; concPct = Number(concPct) || 0; targetGir = Number(targetGir);
+    if (!(weightKg > 0) || !(targetGir > 0)) return null;
+    const current = (concPct > 0 && rateMlH > 0) ? concPct * 10 * rateMlH / (60 * weightKg) : 0;
+    const rateAtConc = concPct > 0 ? targetGir * 60 * weightKg / (concPct * 10) : null;
+    const concAtRate = rateMlH > 0 ? targetGir * 60 * weightKg / (rateMlH * 10) : null;
+    return { current, rateAtConc, mlKgDayAtConc: rateAtConc != null ? rateAtConc * 24 / weightKg : null, concAtRate };
+  }
+
+  // ---------------- DOM helpers ----------------
+  function riskFactors(){
+    const c = id => !!(document.getElementById(id) || {}).checked;
+    return { iugr: c('rfIugr'), pet: c('rfPet'), aredf: c('rfAredf'), idm: c('rfIdm'), hypo: c('rfHypo') };
+  }
+  function setRiskFactors(rf){
+    rf = rf || {};
+    [['rfIugr', 'iugr'], ['rfPet', 'pet'], ['rfAredf', 'aredf'], ['rfIdm', 'idm'], ['rfHypo', 'hypo']].forEach(([id, k]) => { const el = document.getElementById(id); if (el) el.checked = !!rf[k]; });
+  }
+  function pwNowLocal(){
+    const d = new Date(), z = n => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`;
+  }
+  function pwParseLocal(str){
+    const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(str || '');
+    return m ? new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]) : null;
+  }
+  function pwAgeH(str){
+    const dob = typeof getDOB === 'function' ? getDOB() : null, t = pwParseLocal(str);
+    return (dob && t) ? (t - dob) / 3600000 : null;
+  }
+  function pwFmtTime(str){
+    const t = pwParseLocal(str);
+    if (!t) return '—';
+    const z = n => String(n).padStart(2, '0');
+    return `${z(t.getDate())}/${z(t.getMonth() + 1)} ${z(t.getHours())}:${z(t.getMinutes())}`;
+  }
+  function pwDueText(dueAgeH){
+    const dob = typeof getDOB === 'function' ? getDOB() : null;
+    if (dueAgeH == null) return '';
+    if (!dob) return `due at ~${Math.round(dueAgeH)} h of life (enter date/time of birth for a clock time)`;
+    const due = new Date(dob.getTime() + dueAgeH * 3600000), late = due < new Date();
+    return `<b class="${late ? 'v-danger' : ''}">${late ? 'OVERDUE — was due ' : 'Next due '}${due.toLocaleString([], { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}</b> (${Math.round(dueAgeH)} h of life)`;
+  }
+  function pwSizeClass(){
+    const bw = parseFloat(document.getElementById('bWt').value), ga = parseFloat(document.getElementById('gGaWk').value);
+    const r = fentonBirthSize(GSEX, ga, bw);
+    return r && r.cls ? r.cls : null;
+  }
+
+  // ---------------- Pathway chooser ----------------
+  function refreshPathways(){
+    const bw = parseFloat(document.getElementById('bWt').value);
+    const gaWk = (parseFloat(document.getElementById('gGaWk').value) || 0) + (parseFloat(document.getElementById('gGaDy').value) || 0) / 7;
+    const cls = pwSizeClass(), rf = riskFactors();
+    const sug = suggestPathways(gaWk, bw, cls, rf);
+    if (!pathwayState.userSet) pathwayState.active = sug.list.slice();
+    const tier = refeedRiskTier(bw, cls, rf);
+    const panel = document.getElementById('pathwayPanel');
+    if (panel) {
+      const differs = pathwayState.userSet && sug.list.join() !== pathwayState.active.slice().sort((a, b) => ['elbw', 'refeed', 'hypo'].indexOf(a) - ['elbw', 'refeed', 'hypo'].indexOf(b)).join();
+      const missing = sug.list.filter(k => !pathwayState.active.includes(k));
+      panel.innerHTML = `
+        <div class="path-chips">${Object.keys(PATHWAY_META).map(k => {
+          const on = pathwayOn(k), sg = sug.list.includes(k);
+          return `<button type="button" class="path-chip ${on ? 'on' : ''} ${sg ? 'suggested' : ''}" data-toggle-pathway="${k}" aria-pressed="${on}">
+            <span class="pc-tag">${on ? '✓ Active' : (sg ? 'Suggested — tap to add' : 'Tap to add')}</span><b>${PATHWAY_META[k].label}</b>
+            <small>${sg && sug.why[k] ? 'Why: ' + sug.why[k] : PATHWAY_META[k].desc}</small></button>`;
+        }).join('')}</div>
+        <p class="path-note">${!(bw > 0) ? 'Enter gestation and birth weight to get a suggestion.' :
+          (sug.list.length ? 'Suggested from birth data: <b>' + sug.list.map(k => PATHWAY_META[k].label).join(' + ') + '</b>.' : 'No pathway suggested from birth data — the calculator runs with general targets.')}
+          Refeeding risk: <span class="tier-badge ${tier.tier}">${tier.tier.toUpperCase()}</span> ${tier.reasons.join(', ')}.
+          ${pathwayState.userSet ? (missing.length ? ` <b>Birth data also suggests ${missing.map(k => PATHWAY_META[k].label).join(', ')}.</b>` : '') + (differs ? ' <button type="button" class="btn-ghost" id="pathUseSuggest">Use suggestion</button>' : ' (chosen by clinician)') : ' Tap a card to add or remove a pathway.'}</p>`;
+      panel.querySelectorAll('[data-toggle-pathway]').forEach(b => b.addEventListener('click', () => {
+        const k = b.dataset.togglePathway;
+        pathwayState.active = pathwayOn(k) ? pathwayState.active.filter(x => x !== k) : pathwayState.active.concat([k]);
+        pathwayState.userSet = true;
+        refreshPathways();
+      }));
+      const us = document.getElementById('pathUseSuggest');
+      if (us) us.addEventListener('click', () => { pathwayState.userSet = false; refreshPathways(); });
+    }
+    const show = (id, on) => { const el = document.getElementById(id); if (el) el.style.display = on ? '' : 'none'; };
+    show('secRefeed', pathwayOn('refeed'));
+    show('secHypo', pathwayOn('hypo'));
+    show('secElbw', pathwayOn('elbw'));
+    const ht = document.getElementById('hypoToggle');
+    if (ht) {
+      if (pathwayOn('hypo')) { ht.checked = true; ht.disabled = true; ht.dataset.auto = '1'; }
+      else if (ht.dataset.auto === '1') { ht.checked = false; ht.disabled = false; delete ht.dataset.auto; }
+    }
+    if (window.__navReady) {
+      buildJumpRow();
+      goStep(window.__step || 'baby', { scroll: false });
+      if (typeof updateStepBadges === 'function') updateStepBadges();
+    }
+    if (typeof renderNutritionSummary === 'function' && window.__navReady) renderNutritionSummary();
+    renderPathwayPanels();
+  }
+
+  function renderPathwayPanels(){
+    if (latestNutritionSnapshot && typeof window.__renderHandover === 'function') window.__renderHandover(latestNutritionSnapshot);
+    renderElbwPanel(latestNutritionSnapshot);
+    renderRefeedPanel(latestNutritionSnapshot);
+    renderHypoPanel(latestNutritionSnapshot);
+  }
+
+  // ---------------- Pathway 1: ELBW / Preterm ----------------
+  function renderElbwPanel(snap){
+    const el = document.getElementById('elbwPanel');
+    if (!el || !pathwayOn('elbw')) { if (el) el.innerHTML = ''; return; }
+    if (!snap) { el.innerHTML = '<p class="path-note">Enter weight and feeds to see the transition tracker.</p>'; return; }
+    const fv = snap.feedVol || 0, pct = v => Math.min(100, v / 160 * 100);
+    let phase, cls = '';
+    if (fv < 75) phase = 'Building PN alongside trophic/advancing feeds. Keep full PN amino acids and lipid — do not taper amino acids before enteral intake reaches 75 mL/kg/d (Koletzko 2021).';
+    else if (fv < 100) phase = 'PN amino acids can taper as feeds advance; continue lipid until feeds reach 100 mL/kg/d.';
+    else if (fv < 120) phase = 'Lipid can stop (unit rule: feeds ≥100 mL/kg/d). Review PN weaning — Malaysian Paediatric Protocols 5th ed: consider stopping PN at 100–120 mL/kg/d once feeds are tolerated.';
+    else phase = 'Consider stopping PN once feeds are tolerated. Fortified feeds should give protein 3.5–4.0 g/kg/d at 150–180 mL/kg/d.';
+    const checks = [];
+    if (snap.mode === 'tpn' && fv < 75 && snap.pnAaTarget && !snap.plainIv && snap.pnAaKg < snap.pnAaTarget.lo * 0.9) { checks.push(`PN amino acids ${fmt(snap.pnAaKg,2)} g/kg/d are below today's ${snap.pnAaTarget.lo}–${snap.pnAaTarget.hi} while feeds are under 75 mL/kg/d — avoid tapering too early.`); cls = 'warn'; }
+    if (fv >= 100 && snap.lipidGKg > 0) checks.push(`Lipid still running (${fmt(snap.lipidGKg,2)} g/kg/d) with feeds ≥100 mL/kg/d — consider stopping.`);
+    if (snap.totalKcalKg < snap.eMin) checks.push(`Energy ${fmt(snap.totalKcalKg,0)} kcal/kg/d is below today's minimum ${fmt(snap.eMin,0)}.`);
+    if (snap.totalProtKg < snap.pMin) checks.push(`Protein ${fmt(snap.totalProtKg,2)} g/kg/d is below today's minimum ${fmt(snap.pMin,2)}.`);
+    el.innerHTML = `
+      <div class="pw-card ${cls}">
+        <h4>Enteral transition — feeds ${fmt(fv,0)} mL/kg/d · day ${snap.day}</h4>
+        <div class="prog" role="img" aria-label="Enteral feeds ${fmt(fv,0)} of 160 mL/kg/d"><i style="width:${pct(fv)}%"></i>
+          <span class="mk" style="left:${pct(75)}%">75 taper AA</span><span class="mk" style="left:${pct(100)}%">100 stop lipid</span><span class="mk" style="left:${pct(120)}%">120 stop PN</span><span class="mk" style="left:${pct(150)}%">150 full</span></div>
+        <p>${phase}</p>
+      </div>
+      <div class="pw-card">
+        <h4>Today on the shared engine</h4>
+        <table class="entries-table pw-table" style="display:table;"><tbody>
+          <tr><td>Energy</td><td class="${snap.totalKcalKg < snap.eMin ? 'v-warn' : 'v-ok'}">${fmt(snap.totalKcalKg,0)} kcal/kg/d</td><td>min ${fmt(snap.eMin,0)}</td></tr>
+          <tr><td>Protein</td><td class="${snap.totalProtKg < snap.pMin ? 'v-warn' : 'v-ok'}">${fmt(snap.totalProtKg,2)} g/kg/d</td><td>min ${fmt(snap.pMin,2)}</td></tr>
+          ${snap.mode === 'tpn' ? `<tr><td>PN amino acids</td><td>${fmt(snap.pnAaKg,2)} g/kg/d</td><td>full-PN target ${snap.pnAaTarget.lo}–${snap.pnAaTarget.hi}</td></tr>
+          <tr><td>GIR (IV) / total</td><td>${fmt(snap.gir,1)} / ${fmt(snap.totalGir,1)} mg/kg/min</td><td>target ${snap.girTarget.lo}–${snap.girTarget.hi}</td></tr>
+          <tr><td>Lipid</td><td>${fmt(snap.lipidGKg,2)} g/kg/d</td><td>full-PN target ${snap.lipidTarget.lo}–${snap.lipidTarget.hi}</td></tr>` : ''}
+          <tr><td>Ca / P · Ca:P</td><td>${fmt(snap.caMmol,2)} / ${fmt(snap.pMmol,2)} mmol/kg/d</td><td>${Number.isFinite(snap.caP) ? fmt(snap.caP,2) + ':1' : '—'}</td></tr>
+          <tr><td>Total fluid</td><td>${fmt(snap.tfi,0)} mL/kg/d</td><td>${fluidRangeTxt(snap.fluidTarget)}</td></tr>
+        </tbody></table>
+        ${checks.length ? `<ul>${checks.map(c => `<li>${c}</li>`).join('')}</ul>` : '<p>No transition alerts. Full target table and flags are in the Results section above.</p>'}
+      </div>`;
+  }
+
+  // ---------------- Pathway 2: SGA / Refeeding ----------------
+  function renderRefeedPanel(snap){
+    const el = document.getElementById('refeedPanel'), tw = document.getElementById('labTableWrap'), ac = document.getElementById('refeedActions');
+    if (!el || !pathwayOn('refeed')) { [el, tw, ac].forEach(n => { if (n) n.innerHTML = ''; }); return; }
+    const bw = parseFloat(document.getElementById('bWt').value);
+    const tier = refeedRiskTier(bw, pwSizeClass(), riskFactors());
+    const info = computeDOL(), ageNowH = info ? info.hours : null;
+    const labs = labLog.map(l => Object.assign({}, l, { ageH: pwAgeH(l.t) })).sort((a, b) => (pwParseLocal(a.t) || 0) - (pwParseLocal(b.t) || 0));
+    const sch = refeedLabSchedule(tier.tier, labs, ageNowH);
+    let deliv = '<p>Enter weight, feeds and PN to see delivery.</p>';
+    if (snap) {
+      const notes = [];
+      if (snap.pnAaKg >= 2 && snap.pMmol < 1.5) notes.push(`Phosphate ${fmt(snap.pMmol,2)} mmol/kg/d is below 1.5 with amino acids ${fmt(snap.pnAaKg,1)} g/kg/d.`);
+      if (Number.isFinite(snap.caP) && snap.caP > 1.0 && snap.mode === 'tpn') notes.push(`Ca:P ${fmt(snap.caP,2)}:1 is above 1.0 — aim 0.8–1.0 while at risk.`);
+      if (snap.mode === 'tpn' && !snap.plainIv && snap.kMmol < 0.5 && snap.day >= 2) notes.push('PN potassium is under 0.5 mmol/kg/d (the SGH Starter bag has no potassium) — review once urine output is established.');
+      deliv = `<table class="entries-table pw-table" style="display:table;"><tbody>
+        <tr><td>PN amino acids</td><td>${fmt(snap.pnAaKg,2)} g/kg/d</td></tr>
+        <tr><td>Phosphate</td><td class="${snap.pnAaKg >= 2 && snap.pMmol < 1.5 ? 'v-warn' : ''}">${fmt(snap.pMmol,2)} mmol/kg/d</td></tr>
+        <tr><td>Calcium · Ca:P</td><td class="${snap.caP > 1.0 && snap.mode === 'tpn' ? 'v-warn' : ''}">${fmt(snap.caMmol,2)} mmol/kg/d · ${Number.isFinite(snap.caP) ? fmt(snap.caP,2) + ':1' : '—'}</td></tr>
+        <tr><td>Potassium (PN + supplement)</td><td>${fmt(snap.kMmol,2)} mmol/kg/d <small>milk K not counted</small></td></tr>
+        <tr><td>Magnesium (PN)</td><td>${fmt(snap.mgMmol,2)} mmol/kg/d</td></tr>
+      </tbody></table>${notes.length ? `<ul>${notes.map(n => `<li>${n}</li>`).join('')}</ul>` : ''}`;
+    }
+    el.innerHTML = `
+      <div class="pw-card ${tier.tier === 'high' ? 'danger' : (tier.tier === 'moderate' ? 'warn' : 'ok')}">
+        <h4>Risk tier <span class="tier-badge ${tier.tier}">${tier.tier.toUpperCase()}</span></h4>
+        <p>${tier.reasons.join(', ')}. At risk (BWH): VLBW plus IUGR, maternal pre-eclampsia or SGA; ELBW is treated as high risk.</p>
+      </div>
+      <div class="pw-card ${/OVERDUE/.test(pwDueText(sch.dueAgeH)) ? 'danger' : ''}">
+        <h4>Monitoring schedule</h4>
+        <p>${sch.text}${sch.dueAgeH != null ? '<br>' + pwDueText(sch.dueAgeH) : ''}</p>
+      </div>
+      <div class="pw-card"><h4>Electrolyte delivery today (shared engine)</h4>${deliv}</div>`;
+
+    const cell = (k, v) => { if (v === '' || v == null) return '<td>—</td>'; const g = gradeLab(k, v); return `<td class="${g ? 'v-' + g.c : ''}">${v}</td>`; };
+    tw.innerHTML = labs.length ? `<table class="entries-table pw-table" style="display:table;"><thead><tr><th>Time</th><th>Age</th><th>PO4</th><th>K</th><th>Mg</th><th>Ca</th><th>Na</th><th></th></tr></thead><tbody>${
+      labs.slice().reverse().map(l => `<tr><td>${pwFmtTime(l.t)}</td><td>${l.ageH != null ? Math.round(l.ageH) + ' h' : '—'}</td>${cell('po4', l.po4)}${cell('k', l.k)}${cell('mg', l.mg)}${cell('ca', l.ca)}<td>${l.na === '' || l.na == null ? '—' : l.na}</td><td><button type="button" class="btn-ghost" data-del-lab="${l.id}" aria-label="Delete result">×</button></td></tr>`).join('')
+    }</tbody></table>` : '<p class="path-note">No results entered yet.</p>';
+    tw.querySelectorAll('[data-del-lab]').forEach(b => b.addEventListener('click', () => { labLog = labLog.filter(x => x.id !== b.dataset.delLab); renderPathwayPanels(); showToast('Result removed — save the patient to keep this change.'); }));
+
+    const last = labs[labs.length - 1], acts = [];
+    if (last) {
+      const gp = gradeLab('po4', last.po4), gk = gradeLab('k', last.k), gm = gradeLab('mg', last.mg), gc = gradeLab('ca', last.ca);
+      if (gp && gp.s >= 1) acts.push(`<b>${gp.g} (PO4 ${last.po4})</b>: hold PN amino acids at ≤3 g/kg/d and recheck before any advance; increase phosphate delivery (Ca:P about 1:1 molar; if serum calcium is high, 0.75:1 and then 0.5:1 for a short time); if feeding, enteral phosphate (Sandoz 1 mmol/kg/d; BWH 0.5, up to 2 mmol/kg/d).`);
+      if (gp && gp.s >= 2) acts.push('Moderate: if phosphate keeps falling on consecutive samples, consider IV phosphate.');
+      if (gp && gp.s >= 3) acts.push('<b>Severe (&lt;0.5 mmol/L)</b>: IV phosphate — BWH sodium phosphate 0.25 mmol/kg once; QLD 0.36 mmol/kg over 6 h central (max 0.06 mmol/kg/h) or 7.2 h peripheral (0.05 mmol/kg/h). Never in calcium-containing PN. Recheck PO4 and Ca in 12–24 h. QLD: &lt;0.7 mmol/L is implicated in neonatal refeeding syndrome in ELBW infants.');
+      if (gk && gk.s === 1) acts.push(`<b>${gk.g} (K ${last.k})</b>: increase PN potassium, or enteral KCl 1 mmol/kg 12-hourly (BWH).`);
+      if (gk && gk.s >= 2) acts.push(`<b>${gk.g} (K ${last.k})</b>: KCl 0.5–1 mmol/kg IV (BWH) with cardiac monitoring; use caution with renal impairment.`);
+      if (gm && gm.s) acts.push(`<b>Hypomagnesaemia (Mg ${last.mg})</b>: magnesium sulfate 0.2 mmol/kg IV once (BWH 0.4 mEq/kg).`);
+      if (gc && gc.s) acts.push(`<b>Hypercalcaemia (Ca ${last.ca})</b>${gp && gp.s ? ' with low phosphate signals phosphate deficit' : ''}: lower PN calcium and raise phosphate; turn PN down rather than stopping it, because stopping also stops phosphate delivery.`);
+      if (sch.falling) acts.push('<b>Phosphate falling</b> on consecutive samples — check daily.');
+    }
+    ac.innerHTML = `<div class="pw-card ${acts.length ? 'warn' : ''}"><h4>Actions${last ? ' — latest ' + pwFmtTime(last.t) : ''}</h4>${acts.length ? `<ul>${acts.map(a => `<li>${a}</li>`).join('')}</ul>` : `<p>${last ? 'Latest results are not in a treatment range.' : 'Enter results to see graded actions.'}</p>`}
+      <p class="path-note">Pearls (BWH): avoid increasing amino acids when PO4 is under 1.13 mmol/L (3.5 mg/dL) unless phosphate delivery can rise the same day. Return to the standard Ca:P once labs are stable on goal amino acids and phosphate. Doses are from the cited guidelines — check them against the unit formulary.</p></div>`;
+  }
+
+  // ---------------- Pathway 3: Term / LGA hypoglycaemia ----------------
+  function renderHypoPanel(snap){
+    const st = document.getElementById('hypoStatus'), tw = document.getElementById('gluTableWrap'), pl = document.getElementById('hypoPlan');
+    if (!st || !pathwayOn('hypo')) { [st, tw, pl].forEach(n => { if (n) n.innerHTML = ''; }); return; }
+    const info = computeDOL(), ageNowH = info ? info.hours : null, tgt = glucoseTarget(ageNowH);
+    const log = glucoseLog.map(e => Object.assign({}, e, { ageH: pwAgeH(e.t) })).sort((a, b) => (pwParseLocal(a.t) || 0) - (pwParseLocal(b.t) || 0));
+    const ivGir = snap && snap.mode === 'tpn' ? snap.gir : 0;
+    const a = hypoAssessment(log, ivGir);
+    const wt = snap ? snap.refWeight / 1000 : (parseFloat(document.getElementById('bWt').value) || 0) / 1000;
+    const interval = parseFloat(document.getElementById('fInterval').value) || 3;
+    let due = null;
+    if (a.latest && a.latest.ageH != null) due = a.latest.ageH + ((a.grade.s > 0 || a.latest.a) ? 0.5 : interval);
+    st.innerHTML = `
+      <div class="pw-card ${a.persistent ? 'danger' : (a.grade && a.grade.s > 0 ? 'warn' : 'ok')}">
+        <h4>${a.latest ? `Latest glucose ${a.latest.g} mmol/L — ${a.grade.g}` : 'No glucose results yet'}</h4>
+        <p>Age ${ageNowH != null ? Math.floor(ageNowH) + ' h' : 'unknown (enter date/time of birth)'} · target ${tgt.label} · treat below 2.6 mmol/L.
+          ${a.latest ? `<br>${a.consecutiveOk} consecutive value${a.consecutiveOk === 1 ? '' : 's'} at target.` : ''}
+          ${due != null ? '<br>' + pwDueText(due) + (a.grade.s > 0 || a.latest.a ? ' — recheck 30 min after treatment' : ' — pre-feed check') : ''}</p>
+        <p>Support now: feeds ${snap ? fmt(snap.feedVol,0) : '—'} mL/kg/d · IV GIR ${fmt(ivGir,1)} mg/kg/min · total glucose ${snap ? fmt(snap.totalGir,1) : '—'} mg/kg/min (feeds + IV).</p>
+      </div>
+      ${a.persistent ? `<div class="pw-card danger"><h4>Persistent hypoglycaemia — investigate</h4>
+        <p>${a.reasons.join('; ')}. Hyperinsulinism is the commonest cause after maternal diabetes or in LGA infants.</p>
+        <ul><li><b>Critical sample during hypoglycaemia</b> (before correcting): laboratory glucose, insulin, C-peptide, β-hydroxybutyrate, free fatty acids, cortisol, growth hormone, lactate, ammonia, blood gas.</li>
+        <li>Glucagon per the unit formulary while the infusion is optimised.</li>
+        <li>Dextrose above 12.5% needs central access (UVC/PICC).</li>
+        <li>Discuss with paediatric endocrinology. Also look for sepsis, hypothermia, polycythaemia and hypopituitarism (midline defects, micropenis, prolonged jaundice).</li></ul></div>` : ''}`;
+
+    tw.innerHTML = log.length ? `<table class="entries-table pw-table" style="display:table;"><thead><tr><th>Time</th><th>Age</th><th>Glucose</th><th>Method</th><th>Treatment</th><th></th></tr></thead><tbody>${
+      log.slice().reverse().map(e => { const g = gradeGlucose(e.g, e.ageH); return `<tr><td>${pwFmtTime(e.t)}</td><td>${e.ageH != null ? Math.round(e.ageH) + ' h' : '—'}</td><td class="v-${g ? g.c : ''}">${e.g}${e.sx ? ' <small>symptomatic</small>' : ''}</td><td>${{ meter: 'Meter', gas: 'Blood gas', lab: 'Lab' }[e.m] || '—'}</td><td>${HYPO_ACTION_LABELS[e.a] || '—'}</td><td><button type="button" class="btn-ghost" data-del-glu="${e.id}" aria-label="Delete result">×</button></td></tr>`; }).join('')
+    }</tbody></table>${log.some(e => e.m === 'meter' && Number(e.g) < 2.6) ? '<p class="path-note">Meters are least accurate at low values — confirm low meter readings with a blood gas or lab glucose, without delaying treatment.</p>' : ''}` : '<p class="path-note">No glucose results entered yet.</p>';
+    tw.querySelectorAll('[data-del-glu]').forEach(b => b.addEventListener('click', () => { glucoseLog = glucoseLog.filter(x => x.id !== b.dataset.delGlu); renderPathwayPanels(); showToast('Result removed — save the patient to keep this change.'); }));
+
+    const gel = wt > 0 ? ` = ${fmt(wt * 0.5,1)} mL for ${fmt(wt * 1000,0)} g` : '';
+    const bol = wt > 0 ? ` = ${fmt(wt * 2,1)} mL` : '';
+    const d10 = (mlkgd) => wt > 0 ? `${fmt(mlkgd * wt / 24,1)} mL/h` : '';
+    const steps = [
+      ['Monitor', `Pre-feed glucose while at risk; continue until ≥3 consecutive values at target on the current regimen.`],
+      ['Feed', 'Below 2.6 mmol/L and well: feed now (breastfeed, EBM or formula top-up) and recheck 30 min after the feed.'],
+      ['Dextrose gel + feed', `40% dextrose gel 0.5 mL/kg (200 mg/kg)${gel}, buccal, then feed; recheck 30 min after. For use in the first 48 h; repeat per unit policy.`],
+      ['IV dextrose', `If still below 2.6 after gel and feed, glucose under 1.5, or symptomatic: D10 bolus 2 mL/kg (200 mg/kg)${bol} over 5–10 min, then start an infusion. D10 at 60 mL/kg/d gives GIR 4.2 (${d10(60)}); at 90 mL/kg/d, 6.25 (${d10(90)}). Recheck 30 min after.`],
+      ['Titrate GIR', 'Still below target on IV: raise GIR by 1–2 mg/kg/min each step (repeat the bolus if under 1.5 or symptomatic). Concentrate dextrose to limit fluid; above 12.5% needs central access.'],
+      ['Persistent work-up', 'GIR above 8 mg/kg/min, or recurrent lows after 48 h: critical sample, glucagon and endocrinology (see the card above).'],
+      ['Wean', 'Stable (≥3 consecutive at target) and feeding: lower IV GIR by 1–2 mg/kg/min per step, checking glucose before each feed and before each step.']
+    ];
+    let calc = '';
+    if (snap && snap.mode === 'tpn' && snap.ivConc > 0 && snap.ivRate > 0 && wt > 0) {
+      const rows = [1, 2].map(d => { const t = snap.gir + d, pln = girStepPlan(wt, snap.ivRate, snap.ivConc, t);
+        return `<tr><td>${fmt(t,1)} (+${d})</td><td>${fmt(pln.rateAtConc,1)} mL/h <small>(${fmt(pln.mlKgDayAtConc,0)} mL/kg/d IV)</small></td><td class="${pln.concAtRate > 12.5 ? 'v-warn' : ''}">D${fmt(pln.concAtRate,1)}%${pln.concAtRate > 12.5 ? ' <small>central</small>' : ''}</td></tr>`; }).join('');
+      calc = `<div class="pw-card"><h4>GIR step calculator — now D${fmt(snap.ivConc,1)}% at ${fmtRate(snap.ivRate)} mL/h = ${fmt(snap.gir,1)} mg/kg/min</h4>
+        <table class="entries-table pw-table" style="display:table;"><thead><tr><th>Target GIR</th><th>Rate at current %</th><th>or % at current rate</th></tr></thead><tbody>${rows}</tbody></table>
+        <p class="path-note">GIR = dextrose % × 10 × mL/h ÷ (60 × kg). Total fluid today ${fmt(snap.tfi,0)} mL/kg/d vs ${fluidRangeTxt(snap.fluidTarget)}.</p></div>`;
+    } else if (wt > 0) {
+      calc = `<div class="pw-card"><h4>Starting IV dextrose for ${fmt(wt * 1000,0)} g</h4><p>Bolus D10 2 mL/kg${bol}. Infusion D10: 60 mL/kg/d = ${d10(60)} (GIR 4.2) · 80 mL/kg/d = ${d10(80)} (GIR 5.6) · 90 mL/kg/d = ${d10(90)} (GIR 6.25). Enter the IV fluid in the IV / TPN step to track GIR.</p></div>`;
+    }
+    pl.innerHTML = `<div class="pw-card"><h4>Escalation ladder</h4><ol class="ladder">${steps.map((s, i) => `<li class="${i === a.step ? 'now' : ''}"><b>${s[0]}${i === a.step ? ' — current step' : ''}.</b> ${s[1]}</li>`).join('')}</ol>
+      <p class="path-note">Operational threshold 2.6 mmol/L; aim for ≥3.3 mmol/L after 48 h. Check doses and steps against the Malaysian Paediatric Protocol and unit policy.</p></div>${calc}`;
+  }
+  const HYPO_ACTION_LABELS = { feed: 'Feed', gel: 'Gel + feed', bolus: 'D10 bolus', ivStart: 'IV started', ivUp: 'GIR increased', ivDown: 'GIR reduced', glucagon: 'Glucagon' };
+
+  function pathwayHandoverLines(snap){
+    if (!pathwayState.active.length) return [];
+    const out = ['PATHWAY: ' + pathwayState.active.map(k => PATHWAY_META[k].label).join(' + ')];
+    if (pathwayOn('refeed')) {
+      const t = refeedRiskTier(parseFloat(document.getElementById('bWt').value), pwSizeClass(), riskFactors());
+      const l = labLog.slice().sort((a, b) => (pwParseLocal(a.t) || 0) - (pwParseLocal(b.t) || 0)).pop();
+      out.push('  Refeeding risk ' + t.tier.toUpperCase() + ' (' + t.reasons.join(', ') + ')' + (l ? ' | Latest labs ' + pwFmtTime(l.t) + ': PO4 ' + (l.po4 || '—') + ', K ' + (l.k || '—') + ', Mg ' + (l.mg || '—') + ', Ca ' + (l.ca || '—') + ' mmol/L' : ' | No labs entered'));
+      if (snap) out.push('  Delivery: PO4 ' + fmt(snap.pMmol,2) + ', K ' + fmt(snap.kMmol,2) + ', Mg ' + fmt(snap.mgMmol,2) + ' mmol/kg/d, Ca:P ' + (Number.isFinite(snap.caP) ? fmt(snap.caP,2) : '—'));
+    }
+    if (pathwayOn('hypo')) {
+      const log = glucoseLog.map(e => Object.assign({}, e, { ageH: pwAgeH(e.t) }));
+      const a = hypoAssessment(log, snap && snap.mode === 'tpn' ? snap.gir : 0);
+      out.push('  Glucose: ' + (a.latest ? a.latest.g + ' mmol/L at ' + pwFmtTime(a.latest.t) + ' (' + a.grade.g + ')' : 'no results') + (snap ? ' | IV GIR ' + fmt(snap.mode === 'tpn' ? snap.gir : 0,1) + ', total ' + fmt(snap.totalGir,1) + ' mg/kg/min' : '') + (a.persistent ? ' | PERSISTENT: ' + a.reasons.join('; ') : ''));
+    }
+    return out;
+  }
+
+  function initPathways(){
+    ['rfIugr', 'rfPet', 'rfAredf', 'rfIdm', 'rfHypo'].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener('change', refreshPathways); });
+    const labBtn = document.getElementById('labAddBtn');
+    if (labBtn) labBtn.addEventListener('click', () => {
+      const t = document.getElementById('labTime').value || pwNowLocal();
+      const v = {}; let any = false;
+      for (const [k, id] of [['po4', 'labPo4'], ['k', 'labK'], ['mg', 'labMg'], ['ca', 'labCa'], ['na', 'labNa']]) {
+        const raw = document.getElementById(id).value.trim();
+        v[k] = raw === '' ? '' : Number(raw);
+        if (raw !== '') { any = true; const msg = labPlausible(k, raw); if (msg) { showToast(msg); document.getElementById(id).focus(); return; } }
+      }
+      if (!any) { showToast('Enter at least one result.'); return; }
+      labLog.push(Object.assign({ id: 'L' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), t }, v));
+      ['labPo4', 'labK', 'labMg', 'labCa', 'labNa', 'labTime'].forEach(id => document.getElementById(id).value = '');
+      renderPathwayPanels();
+      showToast('Results added — save the patient to keep them.');
+    });
+    let pendingHigh = 0;
+    const gluBtn = document.getElementById('gluAddBtn');
+    if (gluBtn) gluBtn.addEventListener('click', () => {
+      const raw = document.getElementById('gluVal').value.trim(), g = Number(raw);
+      if (raw === '' || !Number.isFinite(g) || g <= 0) { showToast('Enter glucose in mmol/L.'); return; }
+      if (g > 40) { showToast(`${g} looks like mg/dL (= ${fmt(g / 18,1)} mmol/L). Enter the value in mmol/L.`); return; }
+      if (g >= 20 && Date.now() - pendingHigh > 10000) { pendingHigh = Date.now(); showToast(`${g} mmol/L is very high. If this is mg/dL it is ${fmt(g / 18,1)} mmol/L. Tap Add again to accept ${g} mmol/L.`); return; }
+      pendingHigh = 0;
+      glucoseLog.push({ id: 'G' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), t: document.getElementById('gluTime').value || pwNowLocal(), g, m: document.getElementById('gluMethod').value, a: document.getElementById('gluAction').value, sx: !!document.getElementById('gluSx').checked });
+      ['gluVal', 'gluTime'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('gluAction').value = ''; document.getElementById('gluSx').checked = false;
+      renderPathwayPanels();
+      showToast('Glucose added — save the patient to keep it.');
+    });
+    window.__navReady = true;
+    refreshPathways();
+  }
+
+
+  // ===========================================================================
   // iPHONE NAVIGATION — section jump bar with scroll-spy, live summary strip,
   // bottom tab bar, library picker + prev/next pager, iOS keypad handling.
   // ===========================================================================
@@ -5261,12 +5851,29 @@
     { id: 'baby', label: 'Baby', target: 'birthDetailsSection' },
     { id: 'feeds', label: 'Feeds', target: 'secFeeds' },
     { id: 'iv', label: 'IV / TPN', target: 'secFluids' },
+    { id: 'labs', label: 'Labs', target: 'secRefeed' },
+    { id: 'glucose', label: 'Glucose', target: 'secHypo' },
     { id: 'results', label: 'Results', target: 'secNutrition' }
   ];
-  function visibleSteps(){ return STEPS.filter(s => s.id !== 'iv' || tpnMode()); }
+  function stepAvailable(id){
+    if (id === 'iv') return tpnMode();
+    if (id === 'labs') return pathwayOn('refeed');
+    if (id === 'glucose') return pathwayOn('hypo');
+    return true;
+  }
+  function visibleSteps(){ return STEPS.filter(s => stepAvailable(s.id)); }
+  function buildJumpRow(){
+    const row = document.getElementById('jumpRow');
+    if (!row) return;
+    row.classList.add('steps');
+    row.innerHTML = visibleSteps().map((s, i) => `<button type="button" class="jump-chip" data-step="${s.id}" data-target="${s.target}"><span class="step-n">${i + 1}</span>${s.label}<span class="badge" style="display:none;"></span></button>`).join('');
+    row.querySelectorAll('.jump-chip').forEach(b => b.addEventListener('click', () => goStep(b.dataset.step)));
+    row.querySelectorAll('.jump-chip').forEach(c => c.classList.toggle('active', c.dataset.step === window.__step));
+  }
   function goStep(id, opts){
     opts = opts || {};
     if (id === 'iv' && !tpnMode()) id = 'feeds';
+    if ((id === 'labs' || id === 'glucose') && !stepAvailable(id)) id = 'results';
     if (!opts.force && typeof unconfirmedCalcIssues === 'function') {
       const open = unconfirmedCalcIssues();
       if (open.length) {
@@ -5477,10 +6084,15 @@
 
   function initIphoneNav(){
     // Section jump chips
-    const row = document.getElementById('jumpRow');
-    row.classList.add('steps');
-    row.innerHTML = STEPS.map((s, i) => `<button type="button" class="jump-chip" data-step="${s.id}" data-target="${s.target}"><span class="step-n">${i + 1}</span>${s.label}<span class="badge" style="display:none;"></span></button>`).join('');
-    row.querySelectorAll('.jump-chip').forEach(b => b.addEventListener('click', () => goStep(b.dataset.step)));
+    buildJumpRow();
+    document.querySelectorAll('[data-pick-pathway]').forEach(btn => btn.addEventListener('click', () => {
+      pathwayState.active = [btn.dataset.pickPathway];
+      pathwayState.userSet = true;
+      refreshPathways();
+      goStep('baby', { scroll: false });
+      document.getElementById('birthDetailsSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast(PATHWAY_META[btn.dataset.pickPathway].label + ' pathway selected — enter birth details.');
+    }));
     document.querySelectorAll('.workflow-card').forEach(card => card.addEventListener('click', () => {
       const step = card.dataset.workflowStep;
       if (step === 'iv' && !tpnMode()) {
@@ -5838,6 +6450,7 @@
   initCollapsibleSections();
   refreshPatientList();
   initIphoneNav();
+  initPathways();
   if (!document.getElementById('fMlPerFeed').value) refreshMode();
   setMode(tpnMode() ? 'tpn' : 'enteral', false);
   updateNetBadge();
