@@ -3874,10 +3874,13 @@
     }
 
     const tgtTxt = fluidRangeTxt(target);
-    el.innerHTML = `<div class="fluid-line">Fluid target <b>${tgtTxt} mL/kg/d</b> (day ${dayNum <= 1 ? 1 : dayNum}) → suggested IV/TPN <b>${fmtRate(suggestedIvMlHour)} mL/h</b>
-      <small>${target.src}. Suggested rate uses ${fmt(targetMid,0)} mL/kg/d: ${fmt(suggestedIvMlKgDay,0)} mL/kg/d = ${fmt(targetMid,0)} − feeds ${fmtRate(effectiveEnteral)} − lipid ${fmtRate(effectiveLipid)} − KVO ${fmtRate(kvoMlKgDay)}${!enteralToggle.checked && enteralMlKgDay > 0 ? ` · trophic feeds (${fmtRate(enteralMlKgDay)}) not counted` : ''}${!lipidToggle.checked && lipidMlKgDay > 0 ? ` · lipid (${fmtRate(lipidMlKgDay)}) not counted` : ''}${kvoMlKgDay > 0 ? ' · KVO included' : ''}${ivRateUserOverridden ? ' · IV rate set manually' : ''}</small></div>`;
+    const lipidBreakdown = pnPathwayEligible() ? ` − lipid ${fmtRate(effectiveLipid)}` : '';
+    const routeLabel = pnPathwayEligible() ? 'IV/TPN' : 'IV fluid';
+    el.innerHTML = `<div class="fluid-line">Fluid target <b>${tgtTxt} mL/kg/d</b> (day ${dayNum <= 1 ? 1 : dayNum}) → suggested ${routeLabel} <b>${fmtRate(suggestedIvMlHour)} mL/h</b>
+      <small>${target.src}. Suggested rate uses ${fmt(targetMid,0)} mL/kg/d: ${fmt(suggestedIvMlKgDay,0)} mL/kg/d = ${fmt(targetMid,0)} − feeds ${fmtRate(effectiveEnteral)}${lipidBreakdown} − KVO ${fmtRate(kvoMlKgDay)}${!enteralToggle.checked && enteralMlKgDay > 0 ? ` · trophic feeds (${fmtRate(enteralMlKgDay)}) not counted` : ''}${pnPathwayEligible() && !lipidToggle.checked && lipidMlKgDay > 0 ? ` · lipid (${fmtRate(lipidMlKgDay)}) not counted` : ''}${kvoMlKgDay > 0 ? ' · KVO included' : ''}${ivRateUserOverridden ? ' · IV rate set manually' : ''}</small></div>`;
 
-    renderTpnAdvisory(refWeight, dayNum, enteralMlKgDay);
+    if (pnPathwayEligible()) renderTpnAdvisory(refWeight, dayNum, enteralMlKgDay);
+    else document.getElementById('tpnAdvisory').innerHTML = '';
   }
 
   document.getElementById('includeEnteralToggle').addEventListener('change', function(){
@@ -3902,6 +3905,7 @@
 
   function renderTpnAdvisory(refWeight, dayNum, enteralMlKgDay){
     const el = document.getElementById('tpnAdvisory');
+    if (!pnPathwayEligible()) { el.innerHTML = ''; return; }
     const d = dayNum <= 1 ? 1 : dayNum;
     const weanThreshold = 120;
     const notes = [];
@@ -5671,6 +5675,10 @@
   #pathwayPanel .path-chip.suggested:not(.on) .pc-tag{color:#FFE09A !important;}
   #pathwayPanel .path-note b{color:#FFFFFF !important;}
   #secElbw .pw-card, #secRefeed .pw-card, #secHypo .pw-card{color:#E5EFEC !important;}
+  #secElbw .pw-table td, #secElbw .pw-table th,
+  #secRefeed .pw-table td, #secRefeed .pw-table th,
+  #secHypo .pw-table td, #secHypo .pw-table th{color:#E5EFEC !important;}
+  #secElbw .pw-card small, #secRefeed .pw-card small, #secHypo .pw-card small{color:#D0E0DB !important;}
 </style></head>
 <body>
   <h1>Neonatal Nutrition Record</h1>
