@@ -1866,35 +1866,7 @@
   </div>
   <div class="panel active" id="growthPanel">
     <div class="card">
-      <h3><span class="num">01</span>Birth &amp; current measurements</h3>
-      <p>Enter birth length and OFC, then update the latest measurements here. These values are included in the growth chart, patient record and exported growth report.</p>
-      <h4 style="margin:14px 0 8px;">Birth date</h4>
-      <div class="calc-inputs"><div class="field full"><label for="gDobDate">Date of birth</label><input type="date" id="gDobDate"></div></div>
-      <h4 style="margin:14px 0 8px;">Birth measurements</h4>
-      <div class="calc-inputs">
-        <div class="field">
-          <label for="bLen">Birth length (cm)</label>
-          <input type="number" id="bLen" min="20" max="60" step="0.1" placeholder="optional">
-        </div>
-        <div class="field">
-          <label for="bOfc">Birth OFC (cm)</label>
-          <input type="number" id="bOfc" min="15" max="45" step="0.1" placeholder="optional">
-        </div>
-      </div>
-      <h4 style="margin:16px 0 8px;">Current measurements</h4>
-      <div class="calc-inputs">
-        <div class="field">
-          <label for="latestLen">Current length (cm)</label>
-          <input type="number" id="latestLen" min="20" max="60" step="0.1" placeholder="optional">
-        </div>
-        <div class="field">
-          <label for="latestOfc">Current OFC (cm)</label>
-          <input type="number" id="latestOfc" min="15" max="45" step="0.1" placeholder="optional">
-        </div>
-      </div>
-    </div>
-    <div class="card">
-      <h3><span class="num">02</span>Patient growth trajectory</h3>
+      <h3><span class="num">01</span>Patient growth trajectory</h3>
       <p>Birth measurements are plotted automatically as day 0. Log serial measurements to view the baby's trajectory by postmenstrual age. Official Fenton 2025 centiles and Z-scores are obtained separately using the CSV export and official Plotter.</p>
       <div class="opt-note warn"><b>Official reference workflow:</b> This app does not calculate Fenton centiles or Z-scores. It exports measurements in a format for the official Fenton 2025 Plotter. Import the CSV there, choose Growth monitoring for preterm longitudinal growth or BirthSize for term birth-size evaluation, then calculate the official results. No estimated centiles are shown here.</div>
 
@@ -1952,12 +1924,12 @@
 
     </div>
     <div class="card" id="longitudinalCard">
-      <h3><span class="num">03</span>Longitudinal growth &amp; nutrition review</h3>
+      <h3><span class="num">02</span>Longitudinal growth &amp; nutrition review</h3>
       <p class="tt-note">A summary of recorded serial measurements and logged daily nutrition snapshots. This is a trend aid, not a substitute for reviewing the full growth chart and clinical context.</p>
       <div id="longitudinalDashboard" class="readout-grid" aria-live="polite"></div>
     </div>
     <div class="card">
-      <h3><span class="num">04</span>Nutrition optimization from current intake</h3>
+      <h3><span class="num">03</span>Nutrition optimization from current intake</h3>
       <p>Enter the current feeding regimen to calculate delivered calories and protein against evidence-based targets for the weight band, and get a suggested next lever if intake or growth velocity is off-target.</p>
 
       <div class="nut-calc">
