@@ -3310,7 +3310,6 @@
     if (wtRaw === '' || !Number.isFinite(wt) || wt < 300 || wt > 6000) { alert(wt > 0 && wt < 10 ? `Weight looks like kilograms (${wt}). Enter grams, e.g. ${Math.round(wt * 1000)} g.` : 'Enter a valid weight from 300 to 6000 g.'); return; }
     if (len !== null && (!Number.isFinite(len) || len < 20 || len > 60)) { alert(len > 200 && len < 600 ? `Length looks like millimetres (${len}). Enter centimetres, e.g. ${(len / 10).toFixed(1)} cm.` : 'Length must be between 20 and 60 cm, or left blank.'); return; }
     if (hc !== null && (!Number.isFinite(hc) || hc < 15 || hc > 45)) { alert(hc > 150 && hc < 450 ? `Head circumference looks like millimetres (${hc}). Enter centimetres, e.g. ${(hc / 10).toFixed(1)} cm.` : 'Head circumference must be between 15 and 45 cm, or left blank.'); return; }
-    if (entries.some(e => Number(e.dol) === dol)) { alert('A measurement is already recorded for this postnatal day. Review or remove the existing entry before adding another, to avoid duplicate-day velocity calculations.'); return; }
     const dateRaw = document.getElementById('eDate').value;
     const dob = getDOB();
     let derivedDol = dol;
@@ -3320,6 +3319,7 @@
       derivedDol = Math.round((Date.UTC(yy,mm-1,dd)-Date.UTC(dob.getFullYear(),dob.getMonth(),dob.getDate()))/86400000);
       if (!Number.isInteger(derivedDol) || derivedDol < 0 || derivedDol > 250) { alert('Measurement date must be on or after the date of birth and within 250 days.'); return; }
     }
+    if (entries.some(e => Number(e.dol) === derivedDol)) { alert('A measurement is already recorded for this postnatal day. Review or remove the existing entry before adding another, to avoid duplicate-day velocity calculations.'); return; }
     const candidate = { _id: Date.now() + Math.random(), dol: derivedDol, date: dateRaw || '', wt, len, hc };
     // Hold back values that look like typing errors until they are corrected or confirmed
     const beforeKeys = new Set(growthDataChecks().items.map(i => issueKey(i.id, i.msg)));
