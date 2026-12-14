@@ -1431,14 +1431,6 @@
         <label for="latestWt">Current weight (g)</label>
         <input type="number" id="latestWt" min="300" max="6000" step="5" placeholder="latest weight">
       </div>
-      <div class="field">
-        <label for="bLen">Birth length (cm)</label>
-        <input type="number" id="bLen" min="20" max="60" step="0.1" placeholder="optional">
-      </div>
-      <div class="field">
-        <label for="bOfc">Birth OFC (cm)</label>
-        <input type="number" id="bOfc" min="15" max="45" step="0.1" placeholder="optional">
-      </div>
       <div class="field" id="dayField">
         <label for="day">Day of life <span style="text-transform:none; letter-spacing:0;">(no birth date)</span></label>
         <input type="number" id="day" value="1" min="0" max="250" step="1">
@@ -1463,21 +1455,7 @@
       </div>
     </div>
 
-    <div class="section-divider" id="secMeasure" data-step="baby">
-      <span class="section-label">CURRENT LENGTH &amp; OFC</span>
-      <div class="calc-inputs">
-        <div class="field">
-          <label for="latestLen">Latest length (cm)</label>
-          <input type="number" id="latestLen" min="20" max="60" step="0.1" placeholder="optional">
-        </div>
-        <div class="field">
-          <label for="latestOfc">Latest OFC (cm)</label>
-          <input type="number" id="latestOfc" min="15" max="45" step="0.1" placeholder="optional">
-        </div>
-      </div>
-      <p style="position:relative; z-index:1; font-size:12.5px; color:#8FB3AC; margin-top:12px;">Used for calculations and plotted on the Growth screen.</p>
-      <div class="readout-grid" id="scheduleReadouts" style="margin-top:10px;"></div>
-    </div>
+    <div class="readout-grid" id="scheduleReadouts" style="margin-top:10px;"></div>
 
     <div class="section-divider" id="secFeeds" data-step="feeds">
       <span class="section-label">FEEDS</span>
@@ -1827,8 +1805,35 @@
     <h2>Growth</h2>
     <p>Plot serial measurements, review the trend and print the growth report. Birth details and feeds come from the Calculator.</p>
   </div>
-  <div class="panel active" id="growthPanel">    <div class="card">
-      <h3><span class="num">01</span>Patient growth trajectory</h3>
+  <div class="panel active" id="growthPanel">
+    <div class="card">
+      <h3><span class="num">01</span>Birth &amp; current measurements</h3>
+      <p>Enter birth length and OFC, then update the latest measurements here. These values are included in the growth chart, patient record and exported growth report.</p>
+      <h4 style="margin:14px 0 8px;">Birth measurements</h4>
+      <div class="calc-inputs">
+        <div class="field">
+          <label for="bLen">Birth length (cm)</label>
+          <input type="number" id="bLen" min="20" max="60" step="0.1" placeholder="optional">
+        </div>
+        <div class="field">
+          <label for="bOfc">Birth OFC (cm)</label>
+          <input type="number" id="bOfc" min="15" max="45" step="0.1" placeholder="optional">
+        </div>
+      </div>
+      <h4 style="margin:16px 0 8px;">Current measurements</h4>
+      <div class="calc-inputs">
+        <div class="field">
+          <label for="latestLen">Current length (cm)</label>
+          <input type="number" id="latestLen" min="20" max="60" step="0.1" placeholder="optional">
+        </div>
+        <div class="field">
+          <label for="latestOfc">Current OFC (cm)</label>
+          <input type="number" id="latestOfc" min="15" max="45" step="0.1" placeholder="optional">
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3><span class="num">02</span>Patient growth trajectory</h3>
       <p>Birth measurements are plotted automatically as day 0. Log serial measurements to view the baby's trajectory by postmenstrual age. Official Fenton 2025 centiles and Z-scores are obtained separately using the CSV export and official Plotter.</p>
       <div class="opt-note warn"><b>Official reference workflow:</b> This app does not calculate Fenton centiles or Z-scores. It exports measurements in a format for the official Fenton 2025 Plotter. Import the CSV there, choose Growth monitoring for preterm longitudinal growth or BirthSize for term birth-size evaluation, then calculate the official results. No estimated centiles are shown here.</div>
 
@@ -1882,12 +1887,12 @@
 
     </div>
     <div class="card" id="longitudinalCard">
-      <h3><span class="num">02</span>Longitudinal growth &amp; nutrition review</h3>
+      <h3><span class="num">03</span>Longitudinal growth &amp; nutrition review</h3>
       <p class="tt-note">A summary of recorded serial measurements and logged daily nutrition snapshots. This is a trend aid, not a substitute for reviewing the full growth chart and clinical context.</p>
       <div id="longitudinalDashboard" class="readout-grid" aria-live="polite"></div>
     </div>
     <div class="card">
-      <h3><span class="num">03</span>Nutrition optimization from current intake</h3>
+      <h3><span class="num">04</span>Nutrition optimization from current intake</h3>
       <p>Enter the current feeding regimen to calculate delivered calories and protein against evidence-based targets for the weight band, and get a suggested next lever if intake or growth velocity is off-target.</p>
 
       <div class="nut-calc">
@@ -1945,7 +1950,7 @@
       <p style="margin-top:14px; font-size:12.5px;">Feed-type kcal/protein values are representative averages — adjust with Custom, or against your unit's actual fortifier/formula label (see Malaysian TPN and Local Supplements tabs for SGH-specific products).</p>
     </div>
     <div class="card">
-      <h3><span class="num">04</span>Download &amp; print growth report</h3>
+      <h3><span class="num">05</span>Download &amp; print growth report</h3>
       <p>Generates a print-ready page with patient identifier, birth/SGA summary, weight/length/OFC charts, and the measurement log — for the notes or handover.</p>
       <div style="display:flex; gap:12px; flex-wrap:wrap;">
         <button class="btn-add" id="printReportBtn" type="button">🖨️ Print growth report</button>
@@ -2609,7 +2614,7 @@
 <div id="printArea"></div>
 
 <script>
-  const APP_VERSION = '2026.12.14-a';
+  const APP_VERSION = '2026.12.14-b';
 
   // ---- Shared patient / growth state (declared first so every module can use it) ----
   let GSEX = 'boy', GMETRIC = 'w';
