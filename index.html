@@ -1347,33 +1347,33 @@
     <section class="workflow-guide" id="workflowGuide" aria-labelledby="workflowTitle">
       <div class="wf-head">
         <span class="wf-kicker">New nutrition review</span>
-        <h2 id="workflowTitle">Choose a clinical pathway</h2>
-        <p>One calculation engine, three pathways. Or start with baby details — the app suggests the pathway from birth data.</p>
+        <h2 id="workflowTitle">New nutrition review</h2>
+        <p>Enter baby details first. The app will suggest the relevant pathway.</p>
       </div>
       <div class="wf-paths" role="group" aria-label="Clinical pathways">
-        <button type="button" class="wf-path" data-pick-pathway="elbw"><span class="wf-pico" aria-hidden="true">1</span><span><b>ELBW / Preterm nutrition</b><small>PN, fluid, GIR, amino acids, lipid, minerals and enteral transition</small></span></button>
-        <button type="button" class="wf-path" data-pick-pathway="refeed"><span class="wf-pico" aria-hidden="true">2</span><span><b>SGA / Refeeding safety</b><small>Risk tier, serial phosphate, K, Mg, Ca monitoring and electrolyte delivery</small></span></button>
-        <button type="button" class="wf-path" data-pick-pathway="hypo"><span class="wf-pico" aria-hidden="true">3</span><span><b>Term / LGA hypoglycaemia</b><small>Glucose treatment, GIR escalation, glucose monitoring and persistent hypoglycaemia work-up</small></span></button>
+        <button type="button" class="wf-path" data-pick-pathway="elbw"><span class="wf-pico" aria-hidden="true">1</span><span><b>Preterm / ELBW</b><small>Nutrition and PN</small></span></button>
+        <button type="button" class="wf-path" data-pick-pathway="refeed"><span class="wf-pico" aria-hidden="true">2</span><span><b>SGA / Refeeding</b><small>Electrolyte monitoring</small></span></button>
+        <button type="button" class="wf-path" data-pick-pathway="hypo"><span class="wf-pico" aria-hidden="true">3</span><span><b>Hypoglycaemia</b><small>Glucose treatment and monitoring</small></span></button>
       </div>
       <div class="wf-list">
         <button type="button" class="wf-row workflow-card" data-workflow-step="baby" aria-label="Step 1: Baby — Birth details, gestation and weight">
           <span class="wf-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20c1-4 3.5-6 7-6s6 2 7 6"/></svg><i>1</i></span>
-          <span class="wf-txt"><b>Baby</b><small>Birth details, gestation and weight</small></span>
+          <span class="wf-txt"><b>Baby</b><small>Birth details and weight</small></span>
           <span class="wf-go" aria-hidden="true">›</span>
         </button>
         <button type="button" class="wf-row workflow-card" data-workflow-step="feeds" aria-label="Step 2: Feeds — Milk type, volume and fortifier">
           <span class="wf-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v3l-2 3v10a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V9l-2-3V3"/><path d="M8 13h8"/></svg><i>2</i></span>
-          <span class="wf-txt"><b>Feeds</b><small>Milk type, volume and fortifier</small></span>
+          <span class="wf-txt"><b>Feeds</b><small>Milk and volume</small></span>
           <span class="wf-go" aria-hidden="true">›</span>
         </button>
         <button type="button" class="wf-row workflow-card" data-workflow-step="iv" aria-label="Step 3: IV / PN — Fluids, TPN and lipid — only if used">
           <span class="wf-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3h8v9a4 4 0 0 1-8 0z"/><path d="M12 16v5M8 8h8"/></svg><i>3</i></span>
-          <span class="wf-txt"><b>IV / PN</b><small>Fluids, TPN and lipid — only if used</small></span>
+          <span class="wf-txt"><b>IV / PN</b><small>Only if required</small></span>
           <span class="wf-go" aria-hidden="true">›</span>
         </button>
         <button type="button" class="wf-row workflow-card" data-workflow-step="results" aria-label="Step 4: Review — Intake vs targets, flags and handover">
           <span class="wf-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><i>4</i></span>
-          <span class="wf-txt"><b>Review</b><small>Intake vs targets, flags and handover</small></span>
+          <span class="wf-txt"><b>Review</b><small>Targets, alerts and handover</small></span>
           <span class="wf-go" aria-hidden="true">›</span>
         </button>
       </div>
@@ -1460,7 +1460,7 @@
     </div>
 
     <div class="section-divider" id="secMeasure" data-step="baby">
-      <span class="section-label">LATEST MEASUREMENTS &amp; MONITORING</span>
+      <span class="section-label">CURRENT MEASUREMENTS</span>
       <div class="calc-inputs">
         <div class="field">
           <label for="latestWt">Latest weight (g)</label>
@@ -1475,7 +1475,7 @@
           <input type="number" id="latestOfc" min="15" max="45" step="0.1" placeholder="optional">
         </div>
       </div>
-      <p style="position:relative; z-index:1; font-size:12.5px; color:#8FB3AC; margin-top:12px;">Plotted on the Growth screen. The higher of birth and latest weight is used as the reference weight.</p>
+      <p style="position:relative; z-index:1; font-size:12.5px; color:#8FB3AC; margin-top:12px;">Used for calculations and plotted on the Growth screen.</p>
       <div class="readout-grid" id="scheduleReadouts" style="margin-top:10px;"></div>
     </div>
 
@@ -1483,8 +1483,8 @@
       <span class="section-label">FEEDS</span>
       <div class="mode-wrap">
         <div class="seg mode-seg" id="modeSeg" role="tablist" aria-label="Nutrition route">
-          <button type="button" data-mode="enteral">Feeds only<small>enteral</small></button>
-          <button type="button" data-mode="tpn" class="active">Feeds + IV / TPN<small>parenteral support</small></button>
+          <button type="button" data-mode="enteral">Feeds only</button>
+          <button type="button" data-mode="tpn" class="active">Feeds + IV / TPN</button>
         </div>
         <div class="mode-hint" id="modeHint"></div>
       </div>
@@ -1605,7 +1605,7 @@
       </div>
       <div class="readout-grid" id="suppReadouts"></div>
       <details class="more-box" style="margin-top:16px; margin-bottom:0;">
-        <summary>Product values used — edit to match your tin/label</summary>
+        <summary>Product settings</summary>
         <div class="calc-inputs" style="margin:12px 0 6px; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));">
           <div class="field"><label for="pvMyoSachet">Myotein protein per sachet (g)</label><input type="number" id="pvMyoSachet" step="0.1" min="0" max="20" value="5"></div>
           <div class="field"><label for="pvCarbScoopG">Carborie scoop weight (g)</label><input type="number" id="pvCarbScoopG" step="0.1" min="0" max="10" value="2"></div>
@@ -1660,7 +1660,7 @@
       <div id="fluidReadouts" style="position:relative; z-index:1;"></div>
       <div id="tpnAdvisory" style="margin:12px 0 4px;"></div>
       <details class="more-box" id="kvoBox" style="margin-top:12px; margin-bottom:10px;">
-        <summary>Other / KVO line</summary>
+        <summary>Other IV line / KVO</summary>
         <div class="calc-inputs" style="margin:12px 0 4px;">
         <div class="field">
           <label for="kvoType">Other / KVO fluid</label>
@@ -1680,11 +1680,11 @@
         </div>
       </details>
       <details class="more-box" style="margin-bottom:10px;">
-        <summary>PN targets by day (D1–D5+)</summary>
+        <summary>PN targets by day</summary>
         <div id="pnDayTable" style="position:relative; z-index:1; margin-top:12px;"></div>
       </details>
       <details class="more-box" style="margin-bottom:0;">
-        <summary>Fluid calculation options</summary>
+        <summary>Fluid options</summary>
         <div style="margin-top:12px;">
           <label class="pn-check"><input type="checkbox" id="includeEnteralToggle" checked> Count enteral feeds in the fluid total <span style="color:#7FBDB3;">(auto-off when ≤20 mL/kg/d trophic)</span></label>
           <label class="pn-check"><input type="checkbox" id="includeLipidToggle" checked> Count lipid in the fluid total <span style="color:#7FBDB3;">(auto-off when &lt;10 mL/kg/d)</span></label>
@@ -1740,7 +1740,7 @@
     </div>
 
     <div class="section-divider" id="secNutrition" data-step="results">
-      <span class="section-label">TODAY'S INTAKE VS TARGET</span>
+      <span class="section-label">NUTRITION SUMMARY</span>
       <div id="nutDashboard" style="margin-bottom:16px;"></div>
       <section class="handover-card" aria-labelledby="handoverTitle">
         <div class="handover-head">
@@ -1753,7 +1753,7 @@
       </section>
       <div id="clinicalFlags" style="margin-bottom:18px;"></div>
       <details class="more-box">
-        <summary>Detailed breakdown — calories by source, osmolarity, velocity, reference targets</summary>
+        <summary>Detailed results and reference values</summary>
       <div class="readout-grid" id="nutSummaryReadouts" style="margin:14px 0;"></div>
       <p style="position:relative; z-index:1; font-size:12.5px; color:#8FB3AC; margin:0 0 18px;">TPN composition per SGH standard bags (Sept 2024); glucose 3.9 kcal/g in SGH bags (3.4 kcal/g in plain dextrose), protein 4 kcal/g, lipid 20% emulsion assumed at 10 kcal/g (2 kcal/mL). Feed-type kcal/protein/electrolyte values are representative averages — verify against the actual fortifier/formula label. K/Cl/Mg are PN-only; enteral contributions to these three are not tracked.</p>
         <div class="readout-grid" id="readouts"></div>
@@ -1805,7 +1805,7 @@
       <div id="elbwPanel"></div>
     </div>
 
-    <div class="section-divider" id="secSave" data-step="results">
+    <div class="section-divider" id="secSave" data-step="results" data-default-collapsed="true">
       <span class="section-label">SAVE &amp; EXPORT</span>
       <div style="display:flex; gap:10px; flex-wrap:wrap; position:relative; z-index:1; margin-bottom:10px;">
         <button class="btn-add" id="savePatientBtn" type="button" style="background:var(--teal-deep);">💾 Save current</button>
@@ -5568,6 +5568,30 @@
   td, th{border:1px solid #999; padding:6px 10px; text-align:left; font-size:10.5pt; vertical-align:top;}
   th{background:#EEEEEE;}
   .meta{font-size:10pt; color:#4A5A68;}
+
+  /* ---------- SIMPLIFIED BEDSIDE WORKFLOW ---------- */
+  .workflow-guide .wf-head p{max-width:34rem; margin:6px 0 12px; font-size:13px; line-height:1.4;}
+  .workflow-guide .wf-paths{gap:8px;}
+  .workflow-guide .wf-path{padding:10px 12px; min-height:54px;}
+  .workflow-guide .wf-path small{display:none;}
+  .workflow-guide .wf-list{display:none;}
+  .workflow-guide .wf-kicker{display:none;}
+  .workflow-guide .wf-head h2{font-size:20px; margin:0;}
+  .workflow-guide .wf-actions{margin-top:12px;}
+  .calc-panel .section-label{letter-spacing:.055em;}
+  .calc-panel .section-divider{padding-top:18px; margin-top:16px;}
+  .calc-panel .field label{line-height:1.3;}
+  .calc-panel .mode-hint:empty{display:none;}
+  .step-nav{margin-top:14px;}
+  #secSave .collapsible-content{padding-top:8px;}
+  @media(max-width:720px){
+    .calc-panel{padding:16px 14px;}
+    .workflow-guide{padding:16px;}
+    .workflow-guide .wf-path{min-height:48px;}
+    .patient-bar{gap:6px;}
+    .patient-bar .pb-btn{padding:0 10px;}
+    .jump-row.steps .jump-chip{font-size:12px;}
+  }
 </style></head>
 <body>
   <h1>Neonatal Nutrition Record</h1>
