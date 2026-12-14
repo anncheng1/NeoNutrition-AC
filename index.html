@@ -1328,6 +1328,48 @@
   .action-box em{display:block;margin-top:6px;padding-top:6px;border-top:1px solid #D5E4DF;color:#145B50!important;font-size:12.5px;font-style:normal;font-weight:750;line-height:1.45;}
   @media(max-width:640px){.action-box{padding:12px;grid-template-columns:30px minmax(0,1fr);gap:9px;}.action-number{width:28px;height:28px;}}
 
+
+  /* Clinical pathway readability — live app stylesheet, not print template.
+     The pathway chooser and the ELBW/refeeding/hypoglycaemia panels are separate
+     DOM sections. Remove visual overlays and enforce black text on white cards. */
+  #pathwayPanel,#secElbw,#secRefeed,#secHypo{
+    background:#FFFFFF !important;color:#000000 !important;opacity:1 !important;
+    filter:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+    text-shadow:none !important;mix-blend-mode:normal !important;
+  }
+  #pathwayPanel *,#secElbw *,#secRefeed *,#secHypo *{
+    color:#000000 !important;-webkit-text-fill-color:#000000 !important;opacity:1 !important;
+    filter:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+    text-shadow:none !important;mix-blend-mode:normal !important;
+  }
+  #pathwayPanel .path-chip,#pathwayPanel .pw-card,
+  #secElbw .pw-card,#secRefeed .pw-card,#secHypo .pw-card,
+  #secElbw .card,#secRefeed .card,#secHypo .card,
+  #secElbw .field,#secRefeed .field,#secHypo .field,
+  #secElbw .pw-scroll,#secRefeed .pw-scroll,#secHypo .pw-scroll{
+    background:#FFFFFF !important;border:1px solid #C7D1D0 !important;box-shadow:none !important;
+  }
+  #pathwayPanel .path-chip{border:1px solid #9EADAA !important;}
+  #pathwayPanel .path-chip.on{background:#EAF4F1 !important;border:2px solid #176B60 !important;}
+  #pathwayPanel .path-chip.suggested:not(.on){background:#FFF8E8 !important;border:2px dashed #9A6410 !important;}
+  #secElbw input,#secElbw select,#secElbw textarea,
+  #secRefeed input,#secRefeed select,#secRefeed textarea,
+  #secHypo input,#secHypo select,#secHypo textarea{
+    background:#FFFFFF !important;color:#000000 !important;-webkit-text-fill-color:#000000 !important;
+    border-color:#8C9996 !important;opacity:1 !important;
+  }
+  #secElbw button,#secRefeed button,#secHypo button{
+    color:#000000 !important;-webkit-text-fill-color:#000000 !important;
+    background:#F1F5F4 !important;border:1px solid #AAB8B5 !important;
+  }
+  #secElbw table,#secRefeed table,#secHypo table,
+  #secElbw th,#secElbw td,#secRefeed th,#secRefeed td,#secHypo th,#secHypo td{
+    background:#FFFFFF !important;color:#000000 !important;border-color:#CBD4D2 !important;
+  }
+  #pathwayPanel::before,#pathwayPanel::after,#secElbw::before,#secElbw::after,
+  #secRefeed::before,#secRefeed::after,#secHypo::before,#secHypo::after{
+    content:none !important;display:none !important;
+  }
 </style>
 </head>
 <body>
@@ -5809,27 +5851,6 @@
   #growthChecks .opt-note.coral strong,#entryPending .opt-note.coral strong{color:#6A2A1D!important;}
   @media(max-width:640px){.flow-branches{grid-template-columns:1fr;gap:10px;}.flow-arrow{height:30px;}}
 
-  /* Clinical pathway selection: force readable black text on light cards before selection. */
-  #pathwayPanel,
-  #pathwayPanel *{
-    color:#000000 !important;
-    opacity:1 !important;
-    -webkit-text-fill-color:#000000 !important;
-  }
-  #pathwayPanel .path-chip,
-  #pathwayPanel .path-chip *,
-  #pathwayPanel .pw-card,
-  #pathwayPanel .path-note,
-  #pathwayPanel .path-option,
-  #pathwayPanel button{
-    background-color:#FFFFFF !important;
-  }
-  #pathwayPanel .path-chip,
-  #pathwayPanel .pw-card,
-  #pathwayPanel .path-option,
-  #pathwayPanel button{
-    border-color:#C8D2D0 !important;
-  }
 </style></head>
 <body>
   <h1>Neonatal Nutrition Record</h1>
