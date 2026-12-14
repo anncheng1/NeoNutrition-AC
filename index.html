@@ -1397,6 +1397,16 @@
 .sft-entry .sft-more{grid-column:1/-1;}
 .sft-timer-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;}
 @media(max-width:560px){.sft-entry{grid-template-columns:1fr!important;}.sft-entry>label:first-child,.sft-entry .sft-more{grid-column:1;}.sft-timer-grid{grid-template-columns:1fr!important;}}
+
+/* Safety Fast required-field visual guidance */
+.sft-entry-guide{display:flex;flex-direction:column;gap:3px;margin:12px 0 10px;padding:11px 13px;border:1px solid #D79A32;border-left:5px solid #C47B16;border-radius:9px;background:#FFF7E8;color:#633D08;}
+.sft-entry-guide b{font-size:13px;color:#633D08;}
+.sft-entry-guide span{font-size:12px;color:#704D1C;}
+.sft-warning .sft-grid label.sft-required{position:relative;padding:9px 10px 10px;border:1.5px solid #D49A3A;border-radius:9px;background:#FFF8E9;color:#50370F;}
+.sft-warning .sft-grid label.sft-required:after{content:"REQUIRED";display:inline-block;align-self:flex-start;order:3;margin-top:3px;padding:2px 6px;border-radius:4px;background:#F4D9A8;color:#613B08;font-size:9px;font-weight:850;letter-spacing:.06em;}
+.sft-warning .sft-grid label.sft-required input,.sft-warning .sft-grid label.sft-required select{border:1.5px solid #C58A2C;background:#FFFFFF;color:#183C37;}
+.sft-warning .sft-grid label.sft-required input:focus,.sft-warning .sft-grid label.sft-required select:focus{outline:3px solid #E8C47D;outline-offset:1px;}
+.sft-warning .sft-check{background:#F1F7F4;border-color:#B9D1C7;}
 </style>
 </head>
 <body>
@@ -2671,34 +2681,21 @@
   </div>
 
   <div class="panel" id="panel-safetyfast">
-<div class="card flow-card" id="flow-safetyfast">
-  <h3><span class="num">00</span>Safety Fast Test — action sequence</h3>
-  <p class="flow-intro">A supervised pre-discharge safety assessment only. This is not a diagnostic prolonged fast and must not be used to investigate suspected congenital hyperinsulinism or an inborn error of metabolism.</p>
-  <div class="action-sequence">
-    <div class="action-box"><span class="action-number">1</span><div><b>CONFIRM THE INDICATION</b><p>Review previous hypoglycaemia, IV glucose requirement, feeding pattern and suspected cause.</p><em>If persistent/congenital hypoglycaemia is suspected, obtain specialist direction; do not use this routine pathway as a diagnostic fast.</em></div></div>
-    <div class="action-box"><span class="action-number">2</span><div><b>CHECK SAFETY & SUITABILITY</b><p>Infant must be clinically stable, feeding normally, without acute illness, and have immediate access to glucose testing, feeds and rescue treatment.</p><em>Do not start if any safety condition is unmet. Defer and discuss with the responsible clinician.</em></div></div>
-    <div class="action-box"><span class="action-number">3</span><div><b>AGREE & DOCUMENT THE PLAN</b><p>Set the individual target glucose, duration, monitoring interval, stop criteria, escalation plan and responsible clinician.</p><em>Obtain approval and confirm rescue readiness before starting. Do not independently withhold prescribed feeds or IV glucose.</em></div></div>
-    <div class="action-box"><span class="action-number">4</span><div><b>COMMENCE & MONITOR</b><p>Record last feed and start time. Check glucose and clinical status at the prescribed interval; record actual times and results.</p><em>Confirm low/near-threshold point-of-care results with laboratory plasma glucose where appropriate. Never delay treatment to obtain a critical sample.</em></div></div>
-    <div class="action-box"><span class="action-number">5</span><div><b>STOP IF UNSAFE</b><p>Stop immediately for symptoms, deterioration, glucose below the prescribed threshold or clinician concern.</p><em>Obtain plasma glucose/critical sample if indicated and feasible, without delaying feeding or urgent treatment. Notify the responsible clinician.</em></div></div>
-    <div class="action-box"><span class="action-number">6</span><div><b>DOCUMENT THE OUTCOME</b><p>Pass only if the planned duration is completed and the target is maintained throughout without rescue intervention. Otherwise record fail or aborted.</p><em>Save the chart, export it to the approved medical record and document follow-up/discharge plan.</em></div></div>
-  </div>
-  <p class="flow-caution">Targets and duration are individualized. PES recommendations guide this safety fast; the responsible clinician must individualize the plan and monitoring.</p>
-</div>
-
-    <div class="card sft-warning">
+<div class="card sft-warning">
       <h3><span class="num">01</span>Eligibility and pre-fast safety gate</h3>
       <p><b>For clinician-supervised pre-discharge assessment only.</b> This workflow is not a diagnostic prolonged fast. Do not use it to investigate suspected congenital hyperinsulinism or metabolic disease; seek paediatric endocrine/metabolic advice.</p>
+      <div class="sft-entry-guide"><b>Complete the highlighted fields</b><span>Required before the test can start. Then tick all five safety confirmations below.</span></div>
       <div class="sft-grid">
-        <label>Infant name / hospital ID<input id="sftPatient" type="text" autocomplete="off" placeholder="Enter identifier"></label>
-        <label>Current weight (kg)<input id="sftWeight" type="number" min="0.1" max="15" step="0.01" inputmode="decimal" placeholder="e.g. 2.45"></label>
-        <label>Postnatal age (hours)<input id="sftAge" type="number" min="0" max="2000" step="1" placeholder="Must be at least 48 hours"></label>
-        <label>Responsible clinician<input id="sftClinician" type="text" autocomplete="off" placeholder="Name"></label>
-        <label class="sft-wide">Indication<select id="sftIndication"><option value="">Select indication</option><option>Resolved transitional hypoglycaemia / high-risk infant</option><option>Previous IV dextrose requirement, now weaned</option><option>Suspected or confirmed persistent hypoglycaemia — specialist-directed only</option><option>Other — clinician-directed</option></select></label>
+        <label class="sft-required">Infant name / hospital ID<input id="sftPatient" type="text" autocomplete="off" placeholder="Enter identifier"></label>
+        <label class="sft-required">Current weight (kg)<input id="sftWeight" type="number" min="0.1" max="15" step="0.01" inputmode="decimal" placeholder="e.g. 2.45"></label>
+        <label class="sft-required">Postnatal age (hours)<input id="sftAge" type="number" min="0" max="2000" step="1" placeholder="Must be at least 48 hours"></label>
+        <label class="sft-required">Responsible clinician<input id="sftClinician" type="text" autocomplete="off" placeholder="Name"></label>
+        <label class="sft-required sft-wide">Indication<select id="sftIndication"><option value="">Select indication</option><option>Resolved transitional hypoglycaemia / high-risk infant</option><option>Previous IV dextrose requirement, now weaned</option><option>Suspected or confirmed persistent hypoglycaemia — specialist-directed only</option><option>Other — clinician-directed</option></select></label>
         <label>Planned duration<select id="sftDuration"><option value="6">6 hours</option><option value="8">8 hours</option></select></label>
         <label>Glucose target<select id="sftTarget"><option value="3.3">Above 3.3 mmol/L (60 mg/dL) — high-risk, no suspected persistent disorder</option><option value="3.9">Above 3.9 mmol/L (70 mg/dL) — suspected/confirmed persistent disorder, specialist-directed</option></select></label>
         <label>Monitoring schedule<select id="sftInterval"><option value="Baseline, 3-hourly then hourly">Baseline, 3-hourly then hourly</option><option value="Hourly">Hourly</option><option value="2-hourly">2-hourly</option><option value="As prescribed">Other — as prescribed</option></select></label>
-        <label>Last full feed date/time<input id="sftLastFeed" type="datetime-local"></label>
-        <label>Test start date/time<input id="sftStart" type="datetime-local"></label>
+        <label class="sft-required">Last full feed date/time<input id="sftLastFeed" type="datetime-local"></label>
+        <label class="sft-required">Test start date/time<input id="sftStart" type="datetime-local"></label>
       </div>
       <div class="sft-subhead">All safety checks must be confirmed before starting</div>
       <label class="sft-check"><input type="checkbox" id="sftGate1"><span><b>Eligible:</b> age ≥48 h; no IV dextrose, PN or glucagon in the last 24 h.</span></label>
@@ -2805,7 +2802,7 @@
 <div id="printArea"></div>
 
 <script>
-  const APP_VERSION = '2026.12.14-t';
+  const APP_VERSION = '2026.12.14-u';
 
   // ---- Shared patient / growth state (declared first so every module can use it) ----
   let GSEX = 'boy', GMETRIC = 'w';
