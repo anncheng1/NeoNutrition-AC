@@ -2725,7 +2725,7 @@
         <label>Outcome<select id="sftOutcome"><option value="">Not yet assessed</option><option value="Pass">Pass — clinician confirms planned duration and target achieved</option><option value="Fail">Fail — target not maintained / rescue intervention required</option><option value="Aborted">Aborted — symptoms, instability or clinician decision</option></select></label>
         <label class="sft-wide">Plan after test / follow-up<textarea id="sftFollowup" rows="3" placeholder="Feeding plan, investigations, endocrine/metabolic review, discharge plan…"></textarea></label>
       </div>
-      <div class="sft-actions"><button type="button" class="btn-add" id="sftSaveOutcome">Save outcome</button><button type="button" class="btn-ghost" id="sftExport">Download Word chart (.doc)</button><button type="button" class="btn-ghost" id="sftExportCSV">Download CSV</button></div>
+      <label class="sft-check"><input type="checkbox" id="sftIntervention"> Rescue feed, IV glucose, glucagon or other intervention occurred during the test</label>\n      <div class="sft-actions"><button type="button" class="btn-add" id="sftSaveOutcome">Save outcome</button><button type="button" class="btn-ghost" id="sftExport">Download Word chart (.doc)</button><button type="button" class="btn-ghost" id="sftExportCSV">Download CSV</button></div>
       <p class="sft-small" id="sftOutcomeStatus" aria-live="polite">Outcome not recorded.</p>
       <div class="callout coral"><b>Critical result / symptoms:</b> stop the fast and assess immediately. Obtain confirmatory laboratory plasma glucose and a critical sample when indicated and feasible, but never delay urgent feeding or treatment to obtain samples. The critical sample and rescue plan must follow the local neonatal hypoglycaemia protocol and specialist advice.</div>
       <p class="sft-small">The app provides prompts and records only; it does not prescribe treatment or replace direct clinical observation, the hospital alarm system or the approved medical record. Data are stored locally in this browser. Export and upload/print the chart according to unit policy.</p>
@@ -2786,7 +2786,7 @@
 <div id="printArea"></div>
 
 <script>
-  const APP_VERSION = '2026.12.14-q';
+  const APP_VERSION = '2026.12.14-r';
 
   // ---- Shared patient / growth state (declared first so every module can use it) ----
   let GSEX = 'boy', GMETRIC = 'w';
@@ -6729,7 +6729,7 @@
     const p=sftData.plan||{},o=sftData.outcome||{};
     ['sftPatient','sftWeight','sftAge','sftClinician','sftIndication','sftDuration','sftTarget','sftInterval','sftLastFeed','sftStart'].forEach(k=>sftSet(k,p[k]));
     ['sftGate1','sftGate2','sftGate3','sftGate4','sftApproved'].forEach((k,i)=>{const e=document.getElementById(k);if(e)e.checked=!!(p.gates&&p.gates[i]);});
-    sftSet('sftStop',o.stop);sftSet('sftOutcome',o.result);sftSet('sftFollowup',o.followup);
+    sftSet('sftStop',o.stop);sftSet('sftOutcome',o.result);sftSet('sftFollowup',o.followup);const intervention=document.getElementById('sftIntervention');if(intervention)intervention.checked=!!o.intervention;
     const body=document.getElementById('sftRows');
     if(body)body.innerHTML=sftData.readings.length?sftData.readings.map((r,i)=>'<tr><td>'+(i+1)+' / '+sftEsc(r.checkpoint||'Manual')+'</td><td>'+sftEsc(r.time)+'</td><td>'+sftEsc(r.elapsed||'—')+'</td><td class="'+(r.flag?'sft-low':'')+'">'+sftEsc(r.glucose)+' mmol/L</td><td>'+sftEsc(r.lab||'—')+'</td><td>'+sftEsc(r.ketones||'—')+'</td><td>'+sftEsc([r.hr,r.rr,r.temp].filter(Boolean).join(' / ')||'—')+'</td><td>'+sftEsc(r.symptoms||'—')+'</td><td>'+sftEsc(r.action||r.decision||'—')+'</td></tr>').join(''):'<tr><td colspan="9">No observations recorded.</td></tr>';
     const elapsed=document.getElementById('sftElapsedLive');if(elapsed)elapsed.textContent=p.started?sftFmtElapsed(sftElapsedMs()):'Not started';
@@ -6795,7 +6795,7 @@
   }
   function sftBegin(){
     if(!sftPlanValid()){showToast('Safety gate incomplete');return;}
-    if(!sftData.plan.saved&&!sftSavePlan())return;
+    if(!sftSavePlan())return;
     const start=sftDate(sftData.plan.start),last=sftDate(sftData.plan.lastFeed);
     if(!start||isNaN(start)||!last||isNaN(last)||start<last){showToast('Check last feed and test start date/time');return;}
     sftData.plan.started=true;sftData.plan.startedAt=new Date().toISOString();sftData.outcome={};sftData.readings=[];sftNextAlertAt=null;sftPersist();
@@ -6805,14 +6805,14 @@
     if(sftTimer)clearInterval(sftTimer);sftTimer=setInterval(sftTick,1000);sftTick();
   }
   function sftSaveOutcome(){
-    const stop=sftVal('sftStop')||sftNow(),result=sftVal('sftOutcome');
+    const stop=sftVal('sftStop')||sftNow(),result=sftVal('sftOutcome'),intervention=!!document.getElementById('sftIntervention').checked;
     if(!result){showToast('Select an outcome');return;}
     const elapsed=(new Date(stop)-new Date(sftData.plan.start))/3600000;
     const target=Number(sftData.plan.target||3.3),rows=sftData.readings;
-    if(result==='Pass'&&(elapsed<Number(sftData.plan.duration||6)||!rows.length||rows.some(r=>Number(r.glucose)<=target||r.symptoms!=='Asymptomatic')||sftData.plan.intervention)){
+    if(result==='Pass'&&(elapsed<Number(sftData.plan.duration||6)||!rows.length||rows.some(r=>Number(r.glucose)<=target||r.symptoms!=='Asymptomatic')||intervention)){
       showToast('Pass not supported by chart: confirm full duration, target maintained at every recorded check, no symptoms or rescue intervention.');return;
     }
-    sftData.outcome={stop,result,followup:sftVal('sftFollowup')};sftNextAlertAt=null;sftPersist();if(sftTimer)clearInterval(sftTimer);sftRender();showToast('Outcome saved locally');
+    sftData.outcome={stop,result,followup:sftVal('sftFollowup'),intervention};sftNextAlertAt=null;sftPersist();if(sftTimer)clearInterval(sftTimer);sftRender();showToast('Outcome saved locally');
   }
   function sftExport(){
     const p=sftData.plan||{},o=sftData.outcome||{};
