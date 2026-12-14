@@ -1407,6 +1407,36 @@
 .sft-warning .sft-grid label.sft-required input,.sft-warning .sft-grid label.sft-required select{border:1.5px solid #C58A2C;background:#FFFFFF;color:#183C37;}
 .sft-warning .sft-grid label.sft-required input:focus,.sft-warning .sft-grid label.sft-required select:focus{outline:3px solid #E8C47D;outline-offset:1px;}
 .sft-warning .sft-check{background:#F1F7F4;border-color:#B9D1C7;}
+
+  /* Calculator: keep the app identity and section/results strip accessible while scrolling. */
+  @media (min-width:721px){
+    .hero{position:sticky!important;top:0;z-index:80;}
+    .calc-section .jump-nav{top:76px;z-index:70;}
+  }
+  @media (max-width:720px){
+    .hero{position:sticky!important;top:0;z-index:80;}
+    .calc-section .jump-nav{top:64px;z-index:70;}
+  }
+
+  /* Safety Fast: consistent, aligned entry fields. */
+  #panel-safetyfast .sft-warning>.sft-grid{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    align-items:end;
+    gap:10px 12px!important;
+  }
+  #panel-safetyfast .sft-warning>.sft-grid>label{
+    display:flex;flex-direction:column;align-items:stretch;min-width:0;
+    min-height:100%;gap:6px;
+  }
+  #panel-safetyfast .sft-warning>.sft-grid>label.sft-wide{grid-column:1/-1;}
+  #panel-safetyfast .sft-warning>.sft-grid>label input,
+  #panel-safetyfast .sft-warning>.sft-grid>label select{width:100%;min-width:0;box-sizing:border-box;}
+  @media(max-width:560px){
+    #panel-safetyfast .sft-warning>.sft-grid{grid-template-columns:1fr!important;}
+    #panel-safetyfast .sft-warning>.sft-grid>label.sft-wide{grid-column:1;}
+  }
+
 </style>
 </head>
 <body>
