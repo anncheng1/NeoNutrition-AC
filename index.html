@@ -7094,6 +7094,45 @@
     });
   }
 
+  // ---- Primary navigation safety net ----
+  // Bind view switching before the rest of startup so a failure in an optional
+  // module cannot leave Growth/Library unreachable. Capture phase prevents a
+  // second legacy handler from changing the view a second time.
+  document.addEventListener('click', function(e){
+    const viewBtn = e.target.closest('[data-view]');
+    const navBtn = e.target.closest('#bnav .bnav-btn');
+    if (viewBtn) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      showView(viewBtn.dataset.view);
+      return;
+    }
+    if (navBtn) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const nav = navBtn.dataset.nav;
+      if (nav === 'calc' || nav === 'growth' || nav === 'lib') showView(nav);
+      else if (nav === 'save') {
+        const save = document.getElementById('savePatientBtn');
+        if (save) save.click();
+        const status = document.getElementById('patientActionStatus');
+        if (status) showToast(status.textContent);
+      }
+    }
+  }, true);
+
+  // Always start the calculator in one explicit workflow step. If a later
+  // initialiser fails, the calculator must not degrade into a single long list.
+  try {
+    buildJumpRow();
+    let safeStep = 'baby';
+    try { safeStep = sessionStorage.getItem('neoNutritionStep') || 'baby'; } catch (e) {}
+    if (!visibleSteps().some(step => step.id === safeStep)) safeStep = 'baby';
+    goStep(safeStep, { scroll: false, force: true });
+  } catch (e) {
+    try { goStep('baby', { scroll: false, force: true }); } catch (_) {}
+  }
+
   // ---- Init ----
   initModeControl();
   onBirthDetailsChange();
