@@ -2786,7 +2786,7 @@
 <div id="printArea"></div>
 
 <script>
-  const APP_VERSION = '2026.12.14-o';
+  const APP_VERSION = '2026.12.14-p';
 
   // ---- Shared patient / growth state (declared first so every module can use it) ----
   let GSEX = 'boy', GMETRIC = 'w';
@@ -6693,7 +6693,7 @@
   // ---- PES-aligned supervised Safety Fast chart ----
   const SFT_KEY = 'neoSafetyFastChartV2';
   let sftData = { plan:{}, readings:[], outcome:{} };
-  let sftTimer = null, sftAlerted = '', sftAudio = null;
+  let sftTimer = null, sftAlerted = '', sftAudio = null, sftNextAlertAt = null;
   function sftLoad(){
     try { const raw=localStorage.getItem(SFT_KEY); if(raw){const v=JSON.parse(raw);if(v&&typeof v==='object')sftData={plan:v.plan||{},readings:Array.isArray(v.readings)?v.readings:[],outcome:v.outcome||{}};} } catch(e){}
   }
@@ -6749,11 +6749,11 @@
     const ms=sftElapsedMs(),total=sftDurationMs(),h=ms/3600000;
     document.getElementById('sftElapsedLive').textContent=sftFmtElapsed(ms);
     const next=sftCheckpoints().find(x=>x>h+0.001);
-    const due=next||Number(sftData.plan.duration||6);
-    document.getElementById('sftNextDue').textContent=due+' h checkpoint';
-    document.getElementById('sftCountdown').textContent=sftFmtElapsed(Math.max(0,due*3600000-ms));
+    const due=sftNextAlertAt!=null?sftNextAlertAt:(next?next*3600000:total);
+    document.getElementById('sftNextDue').textContent=sftNextAlertAt!=null?'Enhanced check':(next||Number(sftData.plan.duration||6))+' h checkpoint';
+    document.getElementById('sftCountdown').textContent=sftFmtElapsed(Math.max(0,due-ms));
     if(ms>=total&&sftAlerted!=='END'){sftAlerted='END';sftShowAlert('Planned endpoint reached','Complete the final glucose measurement and clinical review. The clinician must confirm whether the test is complete.');}
-    else if(next&&ms>=next*3600000&&sftAlerted!==String(next)){sftAlerted=String(next);sftShowAlert('Checkpoint due — '+next+' hours','Measure glucose and BOHB if ordered; complete and record a full clinical review now.');}
+    else if(ms>=due&&sftAlerted!=='DUE-'+Math.floor(due/60000)){sftAlerted='DUE-'+Math.floor(due/60000);sftShowAlert('Scheduled glucose check due','Measure glucose and complete clinical review now. Record actual sample time and results.');}
   }
   function sftShowAlert(title,msg){const a=document.getElementById('sftAlert');a.hidden=false;document.getElementById('sftAlertTitle').textContent=title;document.getElementById('sftAlertText').textContent=msg;sftBeep();}
   function sftHideAlert(){document.getElementById('sftAlert').hidden=true;}
@@ -6764,27 +6764,39 @@
     const n=Number(g),elapsed=Math.max(0,(new Date(time)-new Date(sftData.plan.start))/60000);
     const clinicalConcern=sym!=='Asymptomatic';
     const below=n<=target;
-    let decision='Continue only as prescribed by clinician';
-    if(clinicalConcern||below)decision='STOP / urgent clinician review — target breach or clinical concern';
-    if(n<=2.8)decision='CRITICAL LOW — stop fast; critical sample if feasible; immediate treatment per local protocol';
-    const r={time,elapsed:sftFmtElapsed(elapsed*60000),checkpoint:sftAlerted||'Manual',glucose:n.toFixed(1),lab:sftVal('sftLabGlucose'),ketones:sftVal('sftKetones'),hr:sftVal('sftHR'),rr:sftVal('sftRR'),temp:sftVal('sftTemp'),symptoms:sym,action:sftVal('sftAction'),decision,flag:below||clinicalConcern};
+    const previous=sftData.readings.length?Number(sftData.readings[sftData.readings.length-1].glucose):null;
+    const critical=n<=2.8, symptomaticLow=clinicalConcern&&n<3.3, yellow=!critical&&!symptomaticLow&&n<3.9;
+    let decision='Within selected target — continue only according to the approved monitoring plan';
+    if(yellow)decision='YELLOW ZONE — notify clinician; increase glucose checks to every 30 minutes (15 minutes if rapidly falling); do not document a pass';
+    if(critical||symptomaticLow)decision='STOP / ABORT — urgent clinical assessment; critical sample if feasible; immediate treatment per local protocol';
+    const fallingRapidly=previous!=null&&(previous-n)>=0.3;
+    const r={time,elapsed:sftFmtElapsed(elapsed*60000),checkpoint:sftAlerted||'Manual',glucose:n.toFixed(1),lab:sftVal('sftLabGlucose'),ketones:sftVal('sftKetones'),hr:sftVal('sftHR'),rr:sftVal('sftRR'),temp:sftVal('sftTemp'),symptoms:sym,action:sftVal('sftAction'),decision,flag:yellow||critical||symptomaticLow};
     sftData.readings.push(r);sftData.readings.sort((a,b)=>new Date(a.time)-new Date(b.time));sftPersist();
     ['sftGlucose','sftLabGlucose','sftKetones','sftHR','sftRR','sftTemp','sftAction'].forEach(id=>sftSet(id,''));
     sftSet('sftReadTime',sftNow());sftHideAlert();sftRender();
-    if(n<=2.8||clinicalConcern||below){sftShowAlert(n<=2.8?'CRITICAL LOW GLUCOSE':'TARGET BREACH / CLINICAL CONCERN',decision+'. Stop the fast and obtain immediate responsible clinician review. Do not delay treatment for sampling.');}
-    else showToast('Observation saved');
+    if(critical||symptomaticLow){
+      sftData.outcome={...(sftData.outcome||{}),stop:sftNow(),result:'Aborted'};sftPersist();if(sftTimer)clearInterval(sftTimer);sftRender();
+      sftShowAlert('STOP TEST — CRITICAL / SYMPTOMATIC LOW',decision+'. Obtain plasma glucose/critical sample if indicated and feasible, but do not delay urgent treatment.');
+    } else if(yellow){
+      sftNextAlertAt=sftElapsedMs()+(fallingRapidly?15:30)*60000;
+      sftAlerted='YELLOW-'+Date.now();
+      sftShowAlert('YELLOW ZONE — intensified surveillance',decision+(fallingRapidly?' A fall of ≥0.3 mmol/L from the previous reading was detected; next check in 15 minutes.':' Next check in 30 minutes.'));
+    } else {
+      sftNextAlertAt=null;sftAlerted='';
+      showToast('Observation saved');
+    }
   }
   function sftStop(){
     if(!sftData.plan.started){showToast('No active test');return;}
     if(!confirm('Stop the Safety Fast now? Record the reason and clinical plan.'))return;
-    sftData.outcome={...(sftData.outcome||{}),stop:sftNow(),result:'Aborted',followup:sftVal('sftFollowup')};sftPersist();sftHideAlert();sftRender();showToast('Test stopped. Complete outcome and follow-up.');
+    sftData.outcome={...(sftData.outcome||{}),stop:sftNow(),result:'Aborted',followup:sftVal('sftFollowup')};sftNextAlertAt=null;sftPersist();sftHideAlert();sftRender();showToast('Test stopped. Complete outcome and follow-up.');
   }
   function sftBegin(){
     if(!sftPlanValid()){showToast('Safety gate incomplete');return;}
     if(!sftData.plan.saved&&!sftSavePlan())return;
     const start=sftDate(sftData.plan.start),last=sftDate(sftData.plan.lastFeed);
     if(!start||isNaN(start)||!last||isNaN(last)||start<last){showToast('Check last feed and test start date/time');return;}
-    sftData.plan.started=true;sftData.plan.startedAt=new Date().toISOString();sftData.outcome={};sftData.readings=[];sftPersist();
+    sftData.plan.started=true;sftData.plan.startedAt=new Date().toISOString();sftData.outcome={};sftData.readings=[];sftNextAlertAt=null;sftPersist();
     sftSet('sftReadTime',sftNow());sftSet('sftGlucose','');sftAlerted='';sftRender();
     document.getElementById('sftReadingStatus').textContent='Test started. Record the baseline glucose, vitals and clinical review immediately.';
     sftShowAlert('BASELINE — T=0','Record baseline POC glucose, laboratory glucose if indicated, BOHB if ordered, vital signs and clinical review.');
@@ -6798,7 +6810,7 @@
     if(result==='Pass'&&(elapsed<Number(sftData.plan.duration||6)||!rows.length||rows.some(r=>Number(r.glucose)<=target||r.symptoms!=='Asymptomatic')||sftData.plan.intervention)){
       showToast('Pass not supported by chart: confirm full duration, target maintained at every recorded check, no symptoms or rescue intervention.');return;
     }
-    sftData.outcome={stop,result,followup:sftVal('sftFollowup')};sftPersist();if(sftTimer)clearInterval(sftTimer);sftRender();showToast('Outcome saved locally');
+    sftData.outcome={stop,result,followup:sftVal('sftFollowup')};sftNextAlertAt=null;sftPersist();if(sftTimer)clearInterval(sftTimer);sftRender();showToast('Outcome saved locally');
   }
   function sftExport(){
     const p=sftData.plan||{},o=sftData.outcome||{};
