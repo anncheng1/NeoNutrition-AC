@@ -2786,7 +2786,7 @@
 <div id="printArea"></div>
 
 <script>
-  const APP_VERSION = '2026.12.14-r';
+  const APP_VERSION = '2026.12.14-s';
 
   // ---- Shared patient / growth state (declared first so every module can use it) ----
   let GSEX = 'boy', GMETRIC = 'w';
@@ -6776,7 +6776,8 @@
     sftSet('sftReadTime',sftNow());sftHideAlert();sftRender();
     if(critical||symptomaticLow){
       sftData.outcome={...(sftData.outcome||{}),stop:sftNow(),result:'Aborted'};sftPersist();if(sftTimer)clearInterval(sftTimer);sftRender();
-      sftShowAlert('STOP TEST — CRITICAL / SYMPTOMATIC LOW',decision+'. Obtain plasma glucose/critical sample if indicated and feasible, but do not delay urgent treatment.');
+      const wt=Number(sftData.plan.sftWeight||0),dose=wt>0?(wt*2).toFixed(2)+' mL':'calculate from current weight';
+      sftShowAlert('STOP TEST — CRITICAL / SYMPTOMATIC LOW',decision+'. Notify the responsible clinician. Obtain plasma glucose, insulin/C-peptide, BOHB, FFA, cortisol, GH, lactate, ammonia and other indicated samples if feasible; do not delay rescue. Reference D10W 2 mL/kg volume: '+dose+'. Confirm treatment and recheck schedule against local protocol.');
     } else if(yellow){
       sftNextAlertAt=sftElapsedMs()+(fallingRapidly?15:30)*60000;
       sftAlerted='YELLOW-'+Date.now();
