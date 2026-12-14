@@ -2614,7 +2614,7 @@
 <div id="printArea"></div>
 
 <script>
-  const APP_VERSION = '2026.12.14-c';
+  const APP_VERSION = '2026.12.14-d';
 
   // ---- Shared patient / growth state (declared first so every module can use it) ----
   let GSEX = 'boy', GMETRIC = 'w';
@@ -3286,6 +3286,10 @@
     if (typeof renderSgaBanner === 'function') renderSgaBanner();
   }
   function renderEntryIssues(){
+    // Live recalculation calls this function while the clinician is typing.
+    // Defer all warning updates until focus leaves the active input.
+    if (document.activeElement && document.activeElement.matches
+        && document.activeElement.matches('.calc-panel input, .calc-panel select, .calc-panel textarea')) return;
     document.querySelectorAll('.entry-issue').forEach(n => n.remove());
     document.querySelectorAll('.field-flag, .field-confirmed').forEach(n => n.classList.remove('field-flag', 'field-confirmed'));
     const byField = {};
@@ -3307,12 +3311,32 @@
       host.appendChild(note);
     });
   }
-  // Validate flagged values after the user finishes editing and leaves the field.
-  // Do not display warnings on every keystroke.
+  // Hide the edited field's existing warning while it is being changed.
+  // Live calculations are allowed to run, but renderEntryIssues() is guarded above.
   let __issueT = null;
+  document.addEventListener('focusin', e => {
+    const input = e.target;
+    if (!input || !input.matches || !input.matches('.calc-panel input, .calc-panel select, .calc-panel textarea')) return;
+    const host = input.closest('.field');
+    if (host) host.querySelectorAll('.entry-issue').forEach(n => n.remove());
+    input.classList.remove('field-flag', 'field-confirmed');
+  });
+  // Recheck once editing is complete and focus has moved away.
+  document.addEventListener('focusout', e => {
+    if (!e.target || !e.target.matches || !e.target.matches('.calc-panel input, .calc-panel select, .calc-panel textarea')) return;
+    clearTimeout(__issueT);
+    __issueT = setTimeout(() => {
+      if (!document.activeElement || !document.activeElement.matches
+          || !document.activeElement.matches('.calc-panel input, .calc-panel select, .calc-panel textarea')) renderEntryIssues();
+    }, 80);
+  });
   document.addEventListener('change', e => {
     if (!e.target || !e.target.closest || !e.target.closest('.calc-panel')) return;
-    clearTimeout(__issueT); __issueT = setTimeout(renderEntryIssues, 60);
+    clearTimeout(__issueT);
+    __issueT = setTimeout(() => {
+      if (!document.activeElement || !document.activeElement.matches
+          || !document.activeElement.matches('.calc-panel input, .calc-panel select, .calc-panel textarea')) renderEntryIssues();
+    }, 80);
   });
   // Returns true when nothing is left to confirm; otherwise takes the user to it.
   function requireConfirmedEntries(scope){
@@ -5604,24 +5628,27 @@
   #secPathway .collapsible-content{padding-top:12px;}
   @media(max-width:520px){.pathway-header-hint{max-width:58%;font-size:9.5px;}}
 
-  /* High-contrast entry fields for gestation and patient weights */
-  .calc-panel #gGaWk,
-  .calc-panel #gGaDy,
-  .calc-panel #bWt,
-  .calc-panel #latestWt{
-    background:#FFFFFF !important;
+  /* High-contrast entry fields for gestation and patient weights.
+     Global ID selectors deliberately outrank the generic calculator field rules. */
+  body input#gGaWk,
+  body input#gGaDy,
+  body input#bWt,
+  body input#latestWt{
+    background-color:#FFFFFF !important;
     color:#172B36 !important;
     -webkit-text-fill-color:#172B36 !important;
     caret-color:#172B36 !important;
     font-weight:700 !important;
+    color-scheme:light;
+    opacity:1 !important;
   }
-  .calc-panel #gGaWk::placeholder,
-  .calc-panel #gGaDy::placeholder,
-  .calc-panel #bWt::placeholder,
-  .calc-panel #latestWt::placeholder{
+  body input#gGaWk::placeholder,
+  body input#gGaDy::placeholder,
+  body input#bWt::placeholder,
+  body input#latestWt::placeholder{
     color:#667782 !important;
     -webkit-text-fill-color:#667782 !important;
-    opacity:1;
+    opacity:1 !important;
   }
 </style></head>
 <body>
