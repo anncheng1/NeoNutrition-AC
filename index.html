@@ -1099,6 +1099,218 @@
     html{scroll-behavior:auto;}
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
   }
+
+  /* =========================================================
+     NeoNutrition UI redesign — bedside workspace refresh
+     Presentation-only overrides. No clinical logic or storage
+     behaviour is changed by this layer.
+     ========================================================= */
+  :root{
+    --bg:#F2F6F5;--paper:#FFFFFF;--ink:#183431;--ink-soft:#526965;
+    --line:#DCE7E4;--teal:#168477;--teal-deep:#12675E;
+    --amber:#D99A32;--coral:#C85D4A;--muted:#71827E;--mono-bg:#143B38;
+    --safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);
+  }
+  html{scroll-behavior:smooth;scroll-padding-top:150px;background:var(--bg);}
+  body{background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55;}
+  button,input,select,textarea{font:inherit;}
+  button{ -webkit-tap-highlight-color:transparent; }
+  :focus-visible{outline:3px solid #D99A32!important;outline-offset:3px!important;}
+
+  /* Compact application header */
+  .hero{
+    max-width:none;width:100%;margin:0;padding:calc(18px + var(--safe-top)) max(20px,calc((100vw - 1160px)/2)) 18px;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+    color:#F4FAF8;background:linear-gradient(112deg,#123B37 0%,#1B5B53 62%,#23756A 100%);
+    border:0;box-shadow:0 8px 24px rgba(18,59,55,.12);
+  }
+  .hero .brand{gap:13px;margin:0;}
+  .brand-logo{width:48px;height:48px;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.18);}
+  .app-title{font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;font-size:22px;font-weight:800;letter-spacing:-.045em;color:#fff;}
+  .hero .eyebrow{margin:4px 0 0;color:#C5DED8;font-family:Inter,-apple-system,sans-serif;font-size:10px;letter-spacing:.13em;}
+  .hero-right{gap:14px;}
+  .view-tabs{padding:3px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.10);border-radius:12px;}
+  .view-tabs button{min-height:36px;padding:8px 14px;color:#D7E9E5;font-size:12.5px;border-radius:9px;}
+  .view-tabs button.active{background:#fff;color:#14564F;box-shadow:0 2px 7px rgba(0,0,0,.12);}
+  .net-badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#E5F3EF;font-size:10px;}
+  .net-badge.off{background:rgba(217,154,50,.18);color:#FFE4B0;border-color:rgba(255,228,176,.3);}
+
+  /* Main workspace and sticky live summary */
+  .calc-section{max-width:1200px;padding:24px 22px 60px;margin:0 auto;}
+  .jump-nav{top:0;margin:-24px -22px 18px;padding:10px 22px 12px;background:rgba(242,246,245,.96);
+    border-bottom:1px solid #DCE7E4;box-shadow:0 5px 16px rgba(24,52,49,.05);}
+  .jump-chip{background:#fff;border-color:#D9E5E1;color:#47615C;min-height:38px;padding:8px 14px;}
+  .jump-chip.active{background:#175E55;border-color:#175E55;color:#fff;}
+  .live-sum{gap:8px;margin-top:9px;}
+  .ls-item{background:#173F3B;border:1px solid rgba(255,255,255,.08);border-radius:11px;padding:8px 11px;min-height:48px;}
+  .ls-val{font-size:16px;color:#fff;}.ls-lbl{font-size:9px;color:#B8D5CE;letter-spacing:.07em;}
+  .calc-panel{padding:0;background:transparent;color:var(--ink);border-radius:0;overflow:visible;box-shadow:none;}
+  .calc-panel::before{display:none;}
+
+  /* Pathway chooser becomes the dashboard landing card */
+  .workflow-guide{margin:0 0 16px;padding:22px;border:1px solid #DCE7E4;border-radius:20px;
+    background:linear-gradient(145deg,#FFFFFF 0%,#F7FBF9 100%);color:var(--ink);
+    box-shadow:0 8px 28px rgba(24,52,49,.055);}
+  .wf-head{margin-bottom:16px;}
+  .wf-head .wf-kicker{display:inline-flex;align-items:center;gap:7px;margin-bottom:7px;color:#168477;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;}
+  .wf-head h2{font-family:Inter,-apple-system,sans-serif;color:#173D38;font-size:clamp(22px,3vw,29px);font-weight:800;letter-spacing:-.045em;line-height:1.18;}
+  .wf-head p{max-width:680px;margin:8px 0 0;color:#617570;font-size:13.5px;}
+  .wf-paths{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0;}
+  .wf-path{align-items:flex-start;min-height:112px;padding:15px;border:1px solid #DCE7E4;border-radius:15px;background:#fff;box-shadow:0 2px 8px rgba(24,52,49,.025);transition:border-color .16s,transform .16s,box-shadow .16s;}
+  .wf-path:hover{border-color:#75B8AC;box-shadow:0 7px 18px rgba(24,100,89,.08);transform:translateY(-1px);}
+  .wf-path .wf-pico{flex-basis:34px;height:34px;border-radius:11px;background:#E2F2EE;color:#17675D;font-size:14px;}
+  .wf-path b{font-size:13px;line-height:1.35;color:#173D38;}
+  .wf-path small{margin-top:5px;font-size:11.5px;line-height:1.4;color:#647873;}
+  .wf-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:transparent;border:0;overflow:visible;margin-top:12px;}
+  .wf-row{min-height:76px;padding:11px;border:1px solid #E0E9E6;border-radius:13px;background:#fff;gap:9px;}
+  .wf-ico{flex-basis:36px;width:36px;height:36px;border-radius:11px;}
+  .wf-txt b{font-size:12.5px;color:#21433E;}.wf-txt small{font-size:10.5px;color:#71827E;line-height:1.35;}
+  .wf-go{color:#168477;}
+  .wf-primary,.wf-secondary{min-height:46px;border-radius:12px;font-size:13.5px;}
+  .wf-primary{background:#176B61;box-shadow:0 4px 12px rgba(23,107,97,.18);}
+  .wf-secondary{border-color:#CFE0DC;color:#176B61;}
+  .workflow-guide .workflow-safety{border-top-color:#E5EEEB;}
+  .workflow-guide .workflow-safety summary{color:#687B76!important;}
+  .workflow-guide .guide-note{color:#657873!important;}
+
+  /* Patient record controls */
+  .patient-bar{padding:13px;margin:0 0 18px;border:1px solid #DCE7E4;border-radius:16px;background:#fff;
+    box-shadow:0 3px 12px rgba(24,52,49,.035);border-bottom:1px solid #DCE7E4;}
+  .patient-bar select{background:#F8FBFA;color:#183431;border:1px solid #D6E3DF;border-radius:11px;font-size:14px;}
+  .pb-btn{min-height:42px;border:1px solid #CFE0DC;background:#EAF4F1;color:#17675D;border-radius:10px;font-size:12.5px;}
+  .pb-btn.danger{background:#FFF2EF;border-color:#F0D2CA;color:#A94B3A;}
+  .pb-status{color:#17675D;}
+
+  /* Inputs are grouped into calm, clearly separated cards */
+  .calc-panel .section-divider{
+    margin:14px 0;padding:20px;border:1px solid #DCE7E4;border-radius:17px;background:#fff;
+    box-shadow:0 3px 14px rgba(24,52,49,.035);border-top:1px solid #DCE7E4;
+  }
+  .calc-panel .section-divider.step-first{margin-top:14px;padding-top:20px;}
+  .calc-panel .section-label{display:flex;align-items:center;gap:8px;margin:0 0 16px;color:#176D62;
+    font-family:Inter,-apple-system,sans-serif;font-size:10px;font-weight:800;letter-spacing:.12em;}
+  .calc-panel .section-label:before{content:"";display:block;width:4px;height:15px;border-radius:4px;background:#36A18F;}
+  .calc-panel .section-divider p{color:#617570!important;}
+  .calc-panel .section-divider .path-note{color:#617570!important;}
+  .calc-inputs{gap:13px;margin-bottom:20px;}
+  .field label{color:#536C66;font-family:Inter,-apple-system,sans-serif;font-size:10px;font-weight:750;letter-spacing:.065em;}
+  .field input,.field select,.field textarea{
+    min-height:46px;padding:11px 12px;border:1px solid #D6E3DF;border-radius:10px;
+    background:#F9FBFA;color:#183431;font-family:Inter,-apple-system,sans-serif;font-size:15px;
+    box-shadow:inset 0 1px 2px rgba(24,52,49,.025);
+  }
+  .field input::placeholder,.field textarea::placeholder{color:#9AA9A5;}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:3px solid rgba(22,132,119,.16);border-color:#168477;}
+  .calc-panel .section-divider :is(.tt-note,.path-note,.mode-hint,.supp-fixed,.supp-name small){color:#6D807A!important;}
+  .calc-panel .section-divider .pn-check{color:#425B55;}
+  .calc-panel .section-divider .seg{background:#EDF4F1;border:1px solid #DCE7E4;border-radius:12px;}
+  .calc-panel .section-divider .seg button{color:#536C66;}
+  .calc-panel .section-divider .seg button.active{background:#176B61;color:#fff;border-radius:9px;}
+  .calc-panel .section-divider .more-box{background:#F7FAF9;border:1px solid #E0E9E6;border-radius:12px;color:#405A54;}
+  .calc-panel .section-divider .more-box summary{color:#315D55;}
+  .calc-panel .section-divider .supp-row{border-bottom-color:#E6EEEB;}
+  .calc-panel .section-divider .supp-name{color:#284A44;}
+  .calc-panel .section-divider .supp-row select,.calc-panel .section-divider .supp-row input{background:#fff;color:#183431;border-color:#D6E3DF;}
+  .calc-panel .section-divider table td,.calc-panel .section-divider table th{color:#344F49;border-bottom-color:#E1EAE7;}
+  .calc-panel .section-divider table th{color:#6B817B;}
+  .calc-panel .section-divider .today-tbl td.num{color:#183431;}
+  .calc-panel .section-divider .today-tbl small,.calc-panel .section-divider .pn-day small{color:#6B817B;}
+  .calc-panel .section-divider .pn-day .today{background:#E2F2EE;color:#145E54;}
+  .calc-panel .section-divider .pn-day th.today small{color:#176B61;}
+  .calc-panel .section-divider .pw-card{background:#F7FAF9;border:1px solid #DFEAE6;border-radius:13px;color:#183431;}
+  .calc-panel .section-divider .pw-card h4{color:#214A43;}
+  .calc-panel .section-divider .pw-card :is(label,small,p){color:#536C66;}
+  .calc-panel .section-divider .pw-card input,.calc-panel .section-divider .pw-card select{background:#fff;color:#183431;border-color:#D6E3DF;}
+  .calc-panel .readout{background:#F6FAF8;border:1px solid #DCE7E4;border-radius:13px;padding:15px;}
+  .calc-panel .readout .rlabel{color:#58716B;font-family:Inter,-apple-system,sans-serif;font-size:10px;font-weight:800;}
+  .calc-panel .readout .rvalue{color:#173D38;font-size:22px;}
+  .calc-panel .readout .rsub{color:#687D77;}
+  .calc-panel .tt-head{color:#536C66;}
+  .calc-panel .tt-head b{color:#214A43;}
+  .calc-panel .tt-head span{color:#68827B;}
+  .calc-panel .calc-head h2{color:#173D38;}
+  .calc-panel .calc-head span{color:#168477;}
+  .calc-panel .chips-live{color:#36554E;}
+  .calc-panel .sga-banner{color:#214A43;}
+  .calc-panel .sga-banner p{color:#617570!important;}
+  .calc-panel .btn-ghost{color:#176B61!important;border-color:#CFE0DC!important;}
+  .calc-panel .btn-add{background:#176B61;border-radius:10px;min-height:44px;}
+  .calc-panel .flag.ok{background:#E3F4EB;color:#24734E;}
+  .calc-panel .flag.warn{background:#FFF3D9;color:#8A6119;}
+  .calc-panel .flag.danger{background:#FCEAE6;color:#A8452E;}
+
+  /* Growth and reference library */
+  .growth-section,.lib-section{max-width:1200px;padding-left:22px;padding-right:22px;}
+  .gv-head h2,.lib-topicbar h2{color:#173D38;}
+  .card{border-color:#DCE7E4;border-radius:16px;box-shadow:0 3px 14px rgba(24,52,49,.035);}
+  .tab-btn{border-radius:11px;background:#fff;border-color:#DCE7E4;}
+  .tab-btn.active{background:#175E55;border-color:#175E55;}
+  .lib-search{border-color:#DCE7E4;border-radius:13px;box-shadow:0 3px 12px rgba(24,52,49,.035);}
+  .lib-item{min-height:66px;}
+  footer{max-width:1200px;}
+
+  /* Bottom navigation: bright, high-contrast and thumb friendly */
+  @media(max-width:720px){
+    body{padding-bottom:calc(76px + var(--safe-bottom));}
+    .hero{padding:calc(12px + var(--safe-top)) 16px 13px;align-items:center;}
+    .hero .brand{gap:9px;}
+    .brand-logo{width:40px;height:40px;border-radius:12px;}
+    .app-title{font-size:18px;}
+    .hero .eyebrow{font-size:9px;letter-spacing:.09em;}
+    .hero-right{gap:6px;}
+    .net-badge{font-size:9px;padding:4px 7px;}
+    .calc-section{padding:14px 12px 42px;}
+    .jump-nav{margin:-14px -12px 13px;padding:8px 12px 10px;}
+    .jump-row{gap:6px;}
+    .jump-chip{font-size:11.5px;padding:7px 11px;min-height:36px;}
+    .live-sum{gap:5px;}
+    .ls-item{padding:7px 7px;border-radius:9px;min-height:46px;}
+    .ls-val{font-size:14px;}.ls-lbl{font-size:8px;letter-spacing:.02em;}
+    .workflow-guide{padding:16px;border-radius:16px;margin-bottom:12px;}
+    .wf-head h2{font-size:22px;}
+    .wf-head p{font-size:12.5px;}
+    .wf-paths{grid-template-columns:1fr;gap:7px;margin:13px 0;}
+    .wf-path{min-height:0;padding:11px 12px;align-items:center;}
+    .wf-path small{font-size:11px;}
+    .wf-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+    .wf-row{min-height:68px;padding:9px;gap:7px;}
+    .wf-ico{flex-basis:31px;width:31px;height:31px;}
+    .wf-ico svg{width:18px;height:18px;}
+    .wf-txt b{font-size:11.5px;}.wf-txt small{font-size:9.5px;}
+    .wf-actions{margin-top:13px;}
+    .wf-primary,.wf-secondary{min-height:44px;font-size:12.5px;}
+    .patient-bar{gap:7px;padding:10px;margin-bottom:12px;border-radius:13px;}
+    .patient-bar select{flex:1 1 100%;min-height:44px;}
+    .pb-btn{font-size:11.5px;padding:0 10px;min-height:40px;}
+    .calc-panel .section-divider{padding:15px 13px;margin:10px 0;border-radius:14px;}
+    .calc-panel .section-divider.step-first{padding-top:15px;margin-top:10px;}
+    .calc-panel .section-label{font-size:9.5px;margin-bottom:12px;}
+    .calc-inputs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px;}
+    .calc-inputs .field.full{grid-column:1/-1;}
+    .field label{font-size:9px;margin-bottom:6px;}
+    .field input,.field select,.field textarea{min-height:44px;padding:9px 10px;font-size:16px!important;}
+    .calc-panel .readout-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+    .calc-panel .readout{padding:11px;border-radius:11px;}
+    .calc-panel .readout .rvalue{font-size:18px;}
+    .calc-panel .readout .rlabel{font-size:9px;}
+    .growth-section,.lib-section{padding-left:12px;padding-right:12px;}
+    .card{padding:16px;border-radius:13px;}
+    .bnav{background:rgba(255,255,255,.96);border-top:1px solid #DCE7E4;box-shadow:0 -6px 22px rgba(24,52,49,.08);
+      -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);padding:6px max(6px,env(safe-area-inset-left,0px)) calc(6px + var(--safe-bottom));}
+    .bnav-btn{color:#71827E;min-height:54px;border-radius:11px;font-size:10px;}
+    .bnav-btn.active{color:#176B61;background:#EAF4F1;}
+    .bnav-btn.active svg{stroke:#176B61;}
+    .toast{bottom:calc(82px + var(--safe-bottom));}
+  }
+  @media(min-width:721px){
+    .calc-panel .section-divider{padding:22px 24px;}
+    .wf-list{grid-template-columns:repeat(4,minmax(0,1fr));}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
+  }
+
 </style>
 </head>
 <body>
