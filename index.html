@@ -2706,7 +2706,7 @@
         <label>Symptoms / clinical status<select id="sftSymptoms"><option>No symptoms</option><option>Jitteriness / tremor</option><option>Poor feeding / lethargy</option><option>Apnoea / cyanosis</option><option>Seizure / altered consciousness</option><option>Other concern</option></select></label>
         <label class="sft-wide">Action / comments<input id="sftAction" type="text" placeholder="POC or laboratory sample, intervention, clinician notified…"></label>
       </div>
-      <div class="sft-actions"><button type="button" class="btn-add" id="sftAddReading">Add reading</button><button type="button" class="btn-ghost" id="sftStopNow">Record stop time</button></div>
+      <div class="sft-actions"><button type="button" class="btn-add" id="sftAddReading">Add this reading to chart</button><button type="button" class="btn-ghost" id="sftStopNow">Finish test / record stop time</button></div>
       <div class="table-scroll"><table class="sft-table"><thead><tr><th>Date/time</th><th>Glucose</th><th>Ketones</th><th>Clinical status</th><th>Action / comments</th><th></th></tr></thead><tbody id="sftRows"><tr><td colspan="6">No readings recorded.</td></tr></tbody></table></div>
       <p class="sft-small" id="sftElapsed" aria-live="polite">Elapsed time: not started.</p>
     </div>
@@ -2773,7 +2773,7 @@
 <div id="printArea"></div>
 
 <script>
-  const APP_VERSION = '2026.12.14-m';
+  const APP_VERSION = '2026.12.14-n';
 
   // ---- Shared patient / growth state (declared first so every module can use it) ----
   let GSEX = 'boy', GMETRIC = 'w';
@@ -6686,7 +6686,7 @@
     if(!sftData.readings.length) body.innerHTML='<tr><td colspan="6">No readings recorded.</td></tr>';
     else body.innerHTML=sftData.readings.map((r,i)=>'<tr><td>'+sftEsc(r.time)+'</td><td class="'+(Number(r.glucose)<Number(p.target||3.3)?'sft-low':'')+'">'+sftEsc(r.glucose)+'</td><td>'+sftEsc(r.ketones||'—')+'</td><td>'+sftEsc(r.symptoms)+'</td><td>'+sftEsc(r.action||'—')+'</td><td><button type="button" data-sft-remove="'+i+'" aria-label="Remove reading">Remove</button></td></tr>').join('');
     body.querySelectorAll('[data-sft-remove]').forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.sftRemove);if(Number.isInteger(i)&&confirm('Remove this Safety Fast reading?')){sftData.readings.splice(i,1);sftPersist();sftRender();}}));
-    const start=p.start?new Date(p.start):null, stop=o.stop?new Date(o.stop):null, end=stop||new Date();
+    const start=p.sftStart?new Date(p.sftStart):null, stop=o.stop?new Date(o.stop):null, end=stop||new Date();
     const elapsed=start&&!isNaN(start)?Math.max(0,Math.round((end-start)/60000)):null;
     document.getElementById('sftElapsed').textContent=elapsed==null?'Elapsed time: not started.':'Elapsed time: '+Math.floor(elapsed/60)+' h '+(elapsed%60)+' min'+(stop?' (stopped)':' (running estimate)');
   }
