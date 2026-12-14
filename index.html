@@ -2614,7 +2614,7 @@
 <div id="printArea"></div>
 
 <script>
-  const APP_VERSION = '2026.12.14-b';
+  const APP_VERSION = '2026.12.14-c';
 
   // ---- Shared patient / growth state (declared first so every module can use it) ----
   let GSEX = 'boy', GMETRIC = 'w';
@@ -3307,12 +3307,13 @@
       host.appendChild(note);
     });
   }
-  // Re-check highlighted values after every edit, even when the nutrition calculation is incomplete
+  // Validate flagged values after the user finishes editing and leaves the field.
+  // Do not display warnings on every keystroke.
   let __issueT = null;
-  ['input', 'change'].forEach(ev => document.addEventListener(ev, e => {
+  document.addEventListener('change', e => {
     if (!e.target || !e.target.closest || !e.target.closest('.calc-panel')) return;
     clearTimeout(__issueT); __issueT = setTimeout(renderEntryIssues, 60);
-  }));
+  });
   // Returns true when nothing is left to confirm; otherwise takes the user to it.
   function requireConfirmedEntries(scope){
     const calc = scope !== 'growth' ? unconfirmedCalcIssues() : [];
@@ -5602,6 +5603,26 @@
   #secPathway.collapsed .section-label{margin-bottom:0;}
   #secPathway .collapsible-content{padding-top:12px;}
   @media(max-width:520px){.pathway-header-hint{max-width:58%;font-size:9.5px;}}
+
+  /* High-contrast entry fields for gestation and patient weights */
+  .calc-panel #gGaWk,
+  .calc-panel #gGaDy,
+  .calc-panel #bWt,
+  .calc-panel #latestWt{
+    background:#FFFFFF !important;
+    color:#172B36 !important;
+    -webkit-text-fill-color:#172B36 !important;
+    caret-color:#172B36 !important;
+    font-weight:700 !important;
+  }
+  .calc-panel #gGaWk::placeholder,
+  .calc-panel #gGaDy::placeholder,
+  .calc-panel #bWt::placeholder,
+  .calc-panel #latestWt::placeholder{
+    color:#667782 !important;
+    -webkit-text-fill-color:#667782 !important;
+    opacity:1;
+  }
 </style></head>
 <body>
   <h1>Neonatal Nutrition Record</h1>
