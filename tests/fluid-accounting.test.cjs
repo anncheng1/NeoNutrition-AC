@@ -32,6 +32,9 @@ const context = {
   IV_FLUID_LABELS: { none: 'None', D10: 'D10', tpnPreterm: 'Preterm PN' },
   KVO_FLUID_LABELS: { none: 'None', NS: 'Normal saline', heparinSaline: 'Heparin saline' },
   tpnMode: () => context.window.__nutMode !== 'enteral',
+  activePathways: ['elbw'],
+  TPN_TYPES: ['tpnStarter','tpnPreterm','tpnD75','tpnHighNa','tpnPeripheral','tpnTerm','tpnPeriphTerm','tpnFluidRestr'],
+  pathwayOn: id => context.activePathways.includes(id),
   getRefWeight: () => Number(els.bWt.value),
   totalFluidTarget: () => ({ lo: 150, hi: 170 }),
   fmt: (n, d = 0) => Number(n).toFixed(d),
@@ -40,6 +43,11 @@ const context = {
   isNaN,
 };
 vm.createContext(context);
+vm.runInContext(`
+  ${extractFunction('pnPathwayEligible')}
+  ${extractFunction('effectiveIvType')}
+  ${extractFunction('effectiveLipidRate')}
+`, context);
 vm.runInContext(extractFunction('renderFluids'), context);
 
 function setCase({ weightG, feeds, ivType = 'D10', ivRate = 0, lipidRate = 0, kvoType = 'none', kvoRate = 0, day = 3 }) {
@@ -93,6 +101,25 @@ test('KVO is added to the total and opens its detail panel', () => {
   assert.match(out, /137 mL\/day/);
   assert.match(out, />91\.2</);
   assert.equal(els.kvoBox.open, true);
+});
+
+
+test('hypoglycaemia-only pathway excludes TPN and lipid from active IV calculations', () => {
+  context.activePathways = ['hypo'];
+  els.ivType.value = 'tpnPreterm';
+  els.lipidRate.value = '0.25';
+  assert.equal(context.effectiveIvType(), 'none');
+  assert.equal(context.effectiveLipidRate(), 0);
+});
+
+test('preterm or SGA/refeeding pathway enables TPN and lipid calculations', () => {
+  context.activePathways = ['refeed'];
+  els.ivType.value = 'tpnPreterm';
+  els.lipidRate.value = '0.25';
+  assert.equal(context.effectiveIvType(), 'tpnPreterm');
+  assert.equal(context.effectiveLipidRate(), 0.25);
+  context.activePathways = ['elbw'];
+  assert.equal(context.effectiveIvType(), 'tpnPreterm');
 });
 
 test('enteral-only mode clears the IV fluid readout', () => {

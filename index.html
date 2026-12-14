@@ -1605,19 +1605,19 @@
         <div class="field full">
           <label for="ivType">Fluid running</label>
           <select id="ivType">
-            <option value="none">None running</option>
+            <option value="none" selected>None running</option>
             <option value="D10">D10%</option>
             <option value="D12.5">D12.5%</option>
             <option value="D15">D15%</option>
             <option value="15NSD10">1/5 NS + D10%</option>
-            <option value="tpnStarter">TPN (starter)</option>
-            <option value="tpnPreterm" selected>TPN (preterm)</option>
-            <option value="tpnD75">TPN (D7.5%)</option>
-            <option value="tpnHighNa">TPN (high sodium)</option>
-            <option value="tpnPeripheral">TPN (peripheral)</option>
-            <option value="tpnTerm">TPN (standard term)</option>
-            <option value="tpnPeriphTerm">TPN (peripheral term)</option>
-            <option value="tpnFluidRestr">TPN (fluid-restricted preterm)</option>
+            <option value="tpnStarter" data-pn-only-option>TPN (starter)</option>
+            <option value="tpnPreterm" data-pn-only-option>TPN (preterm)</option>
+            <option value="tpnD75" data-pn-only-option>TPN (D7.5%)</option>
+            <option value="tpnHighNa" data-pn-only-option>TPN (high sodium)</option>
+            <option value="tpnPeripheral" data-pn-only-option>TPN (peripheral)</option>
+            <option value="tpnTerm" data-pn-only-option>TPN (standard term)</option>
+            <option value="tpnPeriphTerm" data-pn-only-option>TPN (peripheral term)</option>
+            <option value="tpnFluidRestr" data-pn-only-option>TPN (fluid-restricted preterm)</option>
           </select>
         </div>
         <div class="field">
@@ -1625,7 +1625,7 @@
           <input type="number" id="ivRate" min="0" max="20" step="0.01" value="0">
           <div style="margin-top:4px;"><span class="btn-ghost" id="ivResetAutoBtn" style="border-color:rgba(127,189,179,.3); color:#7FBDB3;">↺ reset to auto</span></div>
         </div>
-        <div class="field">
+        <div class="field" id="pnLipidField" data-pn-only>
           <label for="lipidRate">Lipid 20% (mL/h) <span id="lipidAutoTag" style="text-transform:none; letter-spacing:0; color:#7FBDB3;">(auto)</span></label>
           <input type="number" id="lipidRate" min="0" max="10" step="0.01" value="0">
           <div style="margin-top:4px;"><span class="btn-ghost" id="lipidResetAutoBtn" style="border-color:rgba(127,189,179,.3); color:#7FBDB3;">↺ reset to auto</span></div>
@@ -1657,7 +1657,7 @@
         </div>
         </div>
       </details>
-      <details class="more-box" style="margin-bottom:10px;">
+      <details class="more-box" id="pnTargetsBox" data-pn-only style="margin-bottom:10px;">
         <summary>PN targets by day</summary>
         <div id="pnDayTable" style="position:relative; z-index:1; margin-top:12px;"></div>
       </details>
@@ -1665,8 +1665,8 @@
         <summary>Fluid options</summary>
         <div style="margin-top:12px;">
           <label class="pn-check"><input type="checkbox" id="includeEnteralToggle" checked> Count enteral feeds in the fluid total <span style="color:#7FBDB3;">(auto-off when ≤20 mL/kg/d trophic)</span></label>
-          <label class="pn-check"><input type="checkbox" id="includeLipidToggle" checked> Count lipid in the fluid total <span style="color:#7FBDB3;">(auto-off when &lt;10 mL/kg/d)</span></label>
-          <p class="tt-note" style="margin:0;">Max TPN 135 mL/kg/d; max lipid 15 mL/kg/d (≈3 g/kg/d at 20%) — flagged if exceeded. Heparin saline counted as 0.9% NS. GIR and nutrients from all IV lines appear in Results.</p>
+          <label class="pn-check" id="pnLipidToggleLabel" data-pn-only><input type="checkbox" id="includeLipidToggle" checked> Count lipid in the fluid total <span style="color:#7FBDB3;">(auto-off when &lt;10 mL/kg/d)</span></label>
+          <p class="tt-note" style="margin:0;"><span data-pn-only>Max TPN 135 mL/kg/d; max lipid 15 mL/kg/d (≈3 g/kg/d at 20%) — flagged if exceeded. </span>Heparin saline counted as 0.9% NS. GIR and nutrients from all IV lines appear in Results.</p>
         </div>
       </details>
     </div>
@@ -2614,7 +2614,7 @@
 <div id="printArea"></div>
 
 <script>
-  const APP_VERSION = '2026.12.14-d';
+  const APP_VERSION = '2026.12.14-e';
 
   // ---- Shared patient / growth state (declared first so every module can use it) ----
   let GSEX = 'boy', GMETRIC = 'w';
@@ -2755,7 +2755,7 @@
 
   [bwEl,gaEl,dayEl,volEl].forEach(el=>el.addEventListener('input', render));
   dayEl.addEventListener('input', function(){
-    if (typeof TPN_TYPES !== 'undefined' && TPN_TYPES.includes(document.getElementById('ivType').value)) {
+    if (typeof TPN_TYPES !== 'undefined' && pnPathwayEligible() && TPN_TYPES.includes(document.getElementById('ivType').value)) {
       if (typeof autoStartLipid === 'function') autoStartLipid();
     }
     if (typeof renderFluidTarget === 'function') renderFluidTarget();
@@ -3434,7 +3434,7 @@
     document.getElementById('dayField').style.display = dolNow ? 'none' : '';
     if (dolNow && String(dolNow.dayOfLife) !== document.getElementById('day').value) {
       document.getElementById('day').value = dolNow.dayOfLife;
-      if (typeof TPN_TYPES !== 'undefined' && TPN_TYPES.includes(document.getElementById('ivType').value)) autoStartLipid();
+      if (typeof TPN_TYPES !== 'undefined' && pnPathwayEligible() && TPN_TYPES.includes(document.getElementById('ivType').value)) autoStartLipid();
     }
     upsertBirthEntry();
     renderDolChips();
@@ -3586,13 +3586,13 @@
   function todayTargets(refWeight, dayNum){
     const en = nutritionTargetForWeight(refWeight);
     const vol = parseFloat(document.getElementById('vol').value) || 0;
-    const ivType = document.getElementById('ivType').value;
+    const ivType = effectiveIvType();
     const ivMlKg = tpnMode() && ivType !== 'none' ? ((parseFloat(document.getElementById('ivRate').value) || 0) * 24) / (refWeight / 1000) : 0;
-    const lipidMlKg = tpnMode() ? ((parseFloat(document.getElementById('lipidRate').value) || 0) * 24) / (refWeight / 1000) : 0;
+    const lipidMlKg = tpnMode() ? (effectiveLipidRate() * 24) / (refWeight / 1000) : 0;
     // Volume share is a pragmatic phase-estimation heuristic, not an evidence-based
     // individualized nutrient target. KVO is excluded because it carries no nutrition.
     const f = tpnMode() ? enteralVolumeFraction(vol, ivMlKg, lipidMlKg) : 1;
-    if (!tpnMode()) return Object.assign({}, en, { f: 1, phase: 'Full enteral targets' });
+    if (!tpnMode() || !pnPathwayEligible()) return Object.assign({}, en, { f: 1, phase: 'Full enteral targets' });
     const pn = pnTargetsForDay(dayIndex(dayNum), refWeight);
     const mix = (a, b) => a * (1 - f) + b * f;
     return {
@@ -3620,7 +3620,7 @@
   function renderPnDayTable(refWeight, dayNum){
     const el = document.getElementById('pnDayTable');
     if (!el) return;
-    if (!tpnMode() || !refWeight) { el.innerHTML = ''; return; }
+    if (!tpnMode() || !pnPathwayEligible() || !refWeight) { el.innerHTML = ''; return; }
     const cur = dayIndex(dayNum);
     const days = [1,2,3,4,5].map(d => pnTargetsForDay(d, refWeight));
     const fl = [1,2,3,4,5].map(d => totalFluidTarget(refWeight, d));
@@ -3768,7 +3768,7 @@
   const TPN_TYPES = ['tpnStarter', 'tpnPreterm', 'tpnD75', 'tpnHighNa', 'tpnPeripheral', 'tpnTerm', 'tpnPeriphTerm', 'tpnFluidRestr'];
 
   function autoStartLipid(){
-    if (lipidRateUserOverridden) return;
+    if (!pnPathwayEligible() || lipidRateUserOverridden) return;
     const refWeight = getRefWeight();
     if (isNaN(refWeight) || !refWeight) return;
     const refKg = refWeight / 1000;
@@ -3782,7 +3782,8 @@
   }
 
   document.getElementById('ivType').addEventListener('change', function(){
-    if (TPN_TYPES.includes(this.value)) autoStartLipid();
+    if (!pnPathwayEligible() && !TPN_TYPES.includes(this.value)) delete this.dataset.suspendedPnType;
+    if (pnPathwayEligible() && TPN_TYPES.includes(this.value)) autoStartLipid();
     if (typeof renderFluidTarget === 'function') renderFluidTarget();
     renderFluids();
   });
@@ -3839,8 +3840,8 @@
     const enteralMlKgDay = parseFloat(document.getElementById('vol').value) || 0;
     // Keep the staged lipid plan current (day/weight changes) while a TPN bag is running
     // and the user has not entered a manual lipid rate.
-    if (!lipidRateUserOverridden && TPN_TYPES.includes(document.getElementById('ivType').value)) autoStartLipid();
-    const lipidRateVal = parseFloat(document.getElementById('lipidRate').value) || 0;
+    if (pnPathwayEligible() && !lipidRateUserOverridden && TPN_TYPES.includes(document.getElementById('ivType').value)) autoStartLipid();
+    const lipidRateVal = effectiveLipidRate();
     const lipidMlKgDay = (lipidRateVal * 24) / refKg;
     const kvoRateVal = parseFloat(document.getElementById('kvoRate').value) || 0;
     const kvoMlKgDay = (kvoRateVal * 24) / refKg;
@@ -3873,10 +3874,13 @@
     }
 
     const tgtTxt = fluidRangeTxt(target);
-    el.innerHTML = `<div class="fluid-line">Fluid target <b>${tgtTxt} mL/kg/d</b> (day ${dayNum <= 1 ? 1 : dayNum}) → suggested IV/TPN <b>${fmtRate(suggestedIvMlHour)} mL/h</b>
-      <small>${target.src}. Suggested rate uses ${fmt(targetMid,0)} mL/kg/d: ${fmt(suggestedIvMlKgDay,0)} mL/kg/d = ${fmt(targetMid,0)} − feeds ${fmtRate(effectiveEnteral)} − lipid ${fmtRate(effectiveLipid)} − KVO ${fmtRate(kvoMlKgDay)}${!enteralToggle.checked && enteralMlKgDay > 0 ? ` · trophic feeds (${fmtRate(enteralMlKgDay)}) not counted` : ''}${!lipidToggle.checked && lipidMlKgDay > 0 ? ` · lipid (${fmtRate(lipidMlKgDay)}) not counted` : ''}${kvoMlKgDay > 0 ? ' · KVO included' : ''}${ivRateUserOverridden ? ' · IV rate set manually' : ''}</small></div>`;
+    const lipidBreakdown = pnPathwayEligible() ? ` − lipid ${fmtRate(effectiveLipid)}` : '';
+    const routeLabel = pnPathwayEligible() ? 'IV/TPN' : 'IV fluid';
+    el.innerHTML = `<div class="fluid-line">Fluid target <b>${tgtTxt} mL/kg/d</b> (day ${dayNum <= 1 ? 1 : dayNum}) → suggested ${routeLabel} <b>${fmtRate(suggestedIvMlHour)} mL/h</b>
+      <small>${target.src}. Suggested rate uses ${fmt(targetMid,0)} mL/kg/d: ${fmt(suggestedIvMlKgDay,0)} mL/kg/d = ${fmt(targetMid,0)} − feeds ${fmtRate(effectiveEnteral)}${lipidBreakdown} − KVO ${fmtRate(kvoMlKgDay)}${!enteralToggle.checked && enteralMlKgDay > 0 ? ` · trophic feeds (${fmtRate(enteralMlKgDay)}) not counted` : ''}${pnPathwayEligible() && !lipidToggle.checked && lipidMlKgDay > 0 ? ` · lipid (${fmtRate(lipidMlKgDay)}) not counted` : ''}${kvoMlKgDay > 0 ? ' · KVO included' : ''}${ivRateUserOverridden ? ' · IV rate set manually' : ''}</small></div>`;
 
-    renderTpnAdvisory(refWeight, dayNum, enteralMlKgDay);
+    if (pnPathwayEligible()) renderTpnAdvisory(refWeight, dayNum, enteralMlKgDay);
+    else document.getElementById('tpnAdvisory').innerHTML = '';
   }
 
   document.getElementById('includeEnteralToggle').addEventListener('change', function(){
@@ -3901,6 +3905,7 @@
 
   function renderTpnAdvisory(refWeight, dayNum, enteralMlKgDay){
     const el = document.getElementById('tpnAdvisory');
+    if (!pnPathwayEligible()) { el.innerHTML = ''; return; }
     const d = dayNum <= 1 ? 1 : dayNum;
     const weanThreshold = 120;
     const notes = [];
@@ -3944,9 +3949,9 @@
     if (isNaN(refWeight) || !refWeight) { el.innerHTML = ''; if (typeof renderNutritionSummary === 'function') renderNutritionSummary(); return; }
     const refKg = refWeight / 1000;
 
-    const ivType = tpnMode() ? document.getElementById('ivType').value : 'none';
+    const ivType = tpnMode() ? effectiveIvType() : 'none';
     const ivRate = tpnMode() ? (parseFloat(document.getElementById('ivRate').value) || 0) : 0;
-    const lipidRate = tpnMode() ? (parseFloat(document.getElementById('lipidRate').value) || 0) : 0;
+    const lipidRate = tpnMode() ? effectiveLipidRate() : 0;
     const kvoType = tpnMode() ? document.getElementById('kvoType').value : 'none';
     const kvoRate = tpnMode() ? (parseFloat(document.getElementById('kvoRate').value) || 0) : 0;
 
@@ -4189,7 +4194,7 @@
     const enteralGir = (enteralCarbKg * 1000) / 1440; // enteral carbohydrate expressed as an mg/kg/min rate, for reference against parenteral GIR
 
     // Parenteral (TPN/dextrose fluid)
-    const ivType = tpnMode() ? document.getElementById('ivType').value : 'none';
+    const ivType = tpnMode() ? effectiveIvType() : 'none';
     const ivRate = tpnMode() ? (parseFloat(document.getElementById('ivRate').value) || 0) : 0;
     const ivMlDay = ivRate * 24;
     const comp = IV_FLUID_COMPOSITION[ivType];
@@ -4227,7 +4232,7 @@
     const pnPKg = pnPMgDay / refKg;
 
     // Lipid (20% emulsion, independent of IV/TPN selection) — 0.2 g fat/mL × 9 kcal/g = 1.8 kcal/mL (SGH sheet)
-    const lipidRate = tpnMode() ? (parseFloat(document.getElementById('lipidRate').value) || 0) : 0;
+    const lipidRate = tpnMode() ? effectiveLipidRate() : 0;
     const lipidMlDay = lipidRate * 24;
     const lipidGDay = lipidMlDay * 0.2;
     const lipidKcalDay = lipidMlDay * 1.8;
@@ -4466,7 +4471,7 @@
     `;
 
     if (!tpnMode()) el.querySelectorAll('[data-pn]').forEach(n => n.remove());
-    if (plainIv) el.querySelectorAll('[data-pnonly]').forEach(n => n.remove());
+    if (plainIv || !pnPathwayEligible()) el.querySelectorAll('[data-pnonly]').forEach(n => n.remove());
 
     // ---- Actionable clinical flags ----
     const flagsEl = document.getElementById('clinicalFlags');
@@ -5458,7 +5463,7 @@
     document.getElementById('latestLen').value = '';
     document.getElementById('latestOfc').value = '';
     document.getElementById('fMlPerFeed').value = '';
-    document.getElementById('ivType').value = 'tpnPreterm';
+    document.getElementById('ivType').value = 'none';
     document.getElementById('ivRate').value = '0';
     document.getElementById('lipidRate').value = '0';
     document.getElementById('kvoRate').value = '0';
@@ -5650,6 +5655,30 @@
     -webkit-text-fill-color:#667782 !important;
     opacity:1 !important;
   }
+  /* Clinical pathway cards and pathway panels: high-contrast text on dark surfaces. */
+  #pathwayPanel .path-chip,
+  #pathwayPanel .path-chip b,
+  #pathwayPanel .path-chip small,
+  #pathwayPanel .path-chip .pc-tag,
+  #pathwayPanel .path-note,
+  #secElbw .path-note, #secRefeed .path-note, #secHypo .path-note,
+  #secElbw .pw-card p, #secElbw .pw-card li,
+  #secRefeed .pw-card p, #secRefeed .pw-card li,
+  #secHypo .pw-card p, #secHypo .pw-card li{
+    color:#E5EFEC !important;
+    opacity:1 !important;
+  }
+  #pathwayPanel .path-chip b,
+  #secElbw .pw-card h4, #secRefeed .pw-card h4, #secHypo .pw-card h4{color:#FFFFFF !important;}
+  #pathwayPanel .path-chip small{color:#D0E0DB !important;}
+  #pathwayPanel .path-chip .pc-tag{color:#A6E8DC !important;}
+  #pathwayPanel .path-chip.suggested:not(.on) .pc-tag{color:#FFE09A !important;}
+  #pathwayPanel .path-note b{color:#FFFFFF !important;}
+  #secElbw .pw-card, #secRefeed .pw-card, #secHypo .pw-card{color:#E5EFEC !important;}
+  #secElbw .pw-table td, #secElbw .pw-table th,
+  #secRefeed .pw-table td, #secRefeed .pw-table th,
+  #secHypo .pw-table td, #secHypo .pw-table th{color:#E5EFEC !important;}
+  #secElbw .pw-card small, #secRefeed .pw-card small, #secHypo .pw-card small{color:#D0E0DB !important;}
 </style></head>
 <body>
   <h1>Neonatal Nutrition Record</h1>
@@ -5732,6 +5761,39 @@
     hypo:   { label: 'Term / LGA hypoglycaemia', tag: 'Pathway 3', desc: 'Glucose treatment, GIR escalation, monitoring, persistent hypoglycaemia' }
   };
   function pathwayOn(id){ return !!(typeof pathwayState !== 'undefined' && pathwayState.active.includes(id)); }
+  // PN and lipid controls belong to the preterm/ELBW or SGA/refeeding pathways.
+  function pnPathwayEligible(){ return pathwayOn('elbw') || pathwayOn('refeed'); }
+  function effectiveIvType(){
+    const value = document.getElementById('ivType').value;
+    return !pnPathwayEligible() && TPN_TYPES.includes(value) ? 'none' : value;
+  }
+  function effectiveLipidRate(){
+    return pnPathwayEligible() ? (parseFloat(document.getElementById('lipidRate').value) || 0) : 0;
+  }
+  function updatePnControls(){
+    const eligible = pnPathwayEligible();
+    const select = document.getElementById('ivType');
+    if (select) {
+      if (!eligible && TPN_TYPES.includes(select.value)) {
+        select.dataset.suspendedPnType = select.value;
+        select.value = 'none';
+      } else if (eligible && select.dataset.suspendedPnType && TPN_TYPES.includes(select.dataset.suspendedPnType)) {
+        select.value = select.dataset.suspendedPnType;
+        delete select.dataset.suspendedPnType;
+      }
+      select.querySelectorAll('[data-pn-only-option]').forEach(option => {
+        option.hidden = !eligible;
+        option.disabled = !eligible;
+      });
+    }
+    document.querySelectorAll('[data-pn-only]').forEach(el => { el.style.display = eligible ? '' : 'none'; });
+    const sectionLabel = document.querySelector('#secFluids > .section-label');
+    if (sectionLabel) sectionLabel.textContent = eligible ? 'IV FLUIDS / TPN' : 'IV FLUIDS';
+    const modeButton = document.querySelector('#modeSeg [data-mode="tpn"]');
+    if (modeButton) modeButton.textContent = eligible ? 'Feeds + IV / TPN' : 'Feeds + IV fluids';
+    const ivStep = STEPS.find(step => step.id === 'iv');
+    if (ivStep) ivStep.label = eligible ? 'IV / TPN' : 'IV fluids';
+  }
 
   // Three-tier refeeding risk (BWH: VLBW + ≥1 of IUGR, maternal pre-eclampsia, SGA; ELBW added as high)
   function refeedRiskTier(bwG, sizeCls, rf){
@@ -5942,6 +6004,7 @@
     show('secRefeed', pathwayOn('refeed'));
     show('secHypo', pathwayOn('hypo'));
     show('secElbw', pathwayOn('elbw'));
+    updatePnControls();
     const ht = document.getElementById('hypoToggle');
     if (ht) {
       if (pathwayOn('hypo')) { ht.checked = true; ht.disabled = true; ht.dataset.auto = '1'; }
@@ -6556,7 +6619,7 @@
     if (!el) return;
     const s = sg || suggestedMode();
     const cur = tpnMode() ? 'tpn' : 'enteral';
-    const label = s.mode === 'tpn' ? 'Feeds + IV / TPN' : 'Feeds only';
+    const label = s.mode === 'tpn' ? (pnPathwayEligible() ? 'Feeds + IV / TPN' : 'Feeds + IV fluids') : 'Feeds only';
     let html = `<span class="mode-tag ${modeUserSet ? 'manual' : ''}">${modeUserSet ? 'MANUAL' : 'AUTO'}</span>`;
     if (!modeUserSet) html += `${s.why}`;
     else if (s.mode !== cur) html += `Suggested: <b>${label}</b> — ${s.why} <button type="button" class="link-btn" onclick="useSuggestedMode()">Use suggestion</button>`;
@@ -6569,12 +6632,13 @@
     const changed = (tpnMode() ? 'tpn' : 'enteral') !== mode;
     window.__nutMode = mode;
     const tpn = mode === 'tpn';
+    updatePnControls();
     document.querySelectorAll('#modeSeg button').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
     document.getElementById('secFluids').style.display = tpn ? '' : 'none';
     const chip = document.querySelector('.jump-chip[data-target="secFluids"]');
     if (chip) chip.style.display = tpn ? '' : 'none';
     if (window.__step) { if (!tpn && window.__step === 'iv') goStep('feeds', { scroll: false }); else renderStepNav(); }
-    if (changed && tpn && TPN_TYPES.includes(document.getElementById('ivType').value)) autoStartLipid();
+    if (changed && tpn && pnPathwayEligible() && TPN_TYPES.includes(document.getElementById('ivType').value)) autoStartLipid();
     if (changed || byUser) {
       renderFeedCalc();
       renderFluidTarget();
@@ -6765,7 +6829,7 @@
   // ---- Init ----
   initModeControl();
   onBirthDetailsChange();
-  if (TPN_TYPES.includes(document.getElementById('ivType').value)) autoStartLipid();
+  if (pnPathwayEligible() && TPN_TYPES.includes(document.getElementById('ivType').value)) autoStartLipid();
   renderFeedCalc();
   renderSchedule();
   renderFortificationCalc();
