@@ -1348,7 +1348,7 @@
       <div class="wf-head">
         <span class="wf-kicker">New nutrition review</span>
         <h2 id="workflowTitle">New nutrition review</h2>
-        <p>Enter baby details first. The app will suggest the relevant pathway.</p>
+        <p>Enter patient details. Relevant pathways are suggested automatically.</p>
       </div>
       <div class="wf-paths" role="group" aria-label="Clinical pathways">
         <button type="button" class="wf-path" data-pick-pathway="elbw"><span class="wf-pico" aria-hidden="true">1</span><span><b>Preterm / ELBW</b><small>Nutrition and PN</small></span></button>
@@ -1428,6 +1428,10 @@
         <input type="number" id="bWt" min="300" max="6000" step="10" placeholder="e.g. 900">
       </div>
       <div class="field">
+        <label for="latestWt">Current weight (g)</label>
+        <input type="number" id="latestWt" min="300" max="6000" step="5" placeholder="latest weight">
+      </div>
+      <div class="field">
         <label for="bLen">Birth length (cm)</label>
         <input type="number" id="bLen" min="20" max="60" step="0.1" placeholder="optional">
       </div>
@@ -1446,8 +1450,8 @@
     <div id="sgaBanner"></div>
     </div>
 
-    <div class="section-divider" id="secPathway" data-step="baby">
-      <span class="section-label">CLINICAL PATHWAY</span>
+    <div class="section-divider" id="secPathway" data-step="baby" data-default-collapsed="true">
+      <span class="section-label">CLINICAL PATHWAY <span id="pathwayHeaderHint" class="pathway-header-hint">Auto-suggested</span></span>
       <div id="pathwayPanel"></div>
       <p class="path-note" style="margin:14px 0 6px;"><b>Risk factors</b> refine the suggestion (size for gestation comes from the Fenton 2025 birth-size table):</p>
       <div class="rf-grid">
@@ -1460,12 +1464,8 @@
     </div>
 
     <div class="section-divider" id="secMeasure" data-step="baby">
-      <span class="section-label">CURRENT MEASUREMENTS</span>
+      <span class="section-label">CURRENT LENGTH &amp; OFC</span>
       <div class="calc-inputs">
-        <div class="field">
-          <label for="latestWt">Latest weight (g)</label>
-          <input type="number" id="latestWt" min="300" max="6000" step="5" placeholder="e.g. 1050">
-        </div>
         <div class="field">
           <label for="latestLen">Latest length (cm)</label>
           <input type="number" id="latestLen" min="20" max="60" step="0.1" placeholder="optional">
@@ -1896,10 +1896,6 @@
           <span>USES LATEST PLOTTED WEIGHT · UPDATES LIVE</span>
         </div>
         <div class="nut-grid">
-          <div class="field">
-            <label for="nWt">Current weight (g)</label>
-            <input type="number" id="nWt" min="300" max="6000" step="5" placeholder="auto from chart">
-          </div>
           <div class="field">
             <label for="nVol">Enteral volume (mL/kg/d)</label>
             <input type="number" id="nVol" min="0" max="220" value="150" step="5">
@@ -3180,7 +3176,7 @@
     document.getElementById('eDol').value = candidate.dol + 1;
     renderEntriesTable();
     buildChart();
-    document.getElementById('nWt').value = candidate.wt;
+    document.getElementById('latestWt').value = candidate.wt;
     computeNutrition();
     renderFeedCalc();
     renderSchedule();
@@ -4927,12 +4923,12 @@
     document.getElementById('pnFields').style.display = this.checked ? '' : 'none';
     computeNutrition();
   });
-  ['nWt', 'nVol', 'nKcal100', 'nProt100', 'nAA', 'nLipid', 'nGIR'].forEach(id => {
+  ['nVol', 'nKcal100', 'nProt100', 'nAA', 'nLipid', 'nGIR'].forEach(id => {
     document.getElementById(id).addEventListener('input', computeNutrition);
   });
 
   function computeNutrition(){
-    const wtG = parseFloat(document.getElementById('nWt').value) || (entries.length ? entries.slice().sort((a,b)=>a.dol-b.dol).slice(-1)[0].wt : 0);
+    const wtG = parseFloat(document.getElementById('latestWt').value) || (entries.length ? entries.slice().sort((a,b)=>a.dol-b.dol).slice(-1)[0].wt : 0);
     if (!wtG) { document.getElementById('nutReadouts').innerHTML = ''; document.getElementById('optNote').innerHTML = ''; return; }
     const vol = parseFloat(document.getElementById('nVol').value) || 0;
     const feedKey = document.getElementById('nFeed').value;
@@ -5592,6 +5588,15 @@
     .patient-bar .pb-btn{padding:0 10px;}
     .jump-row.steps .jump-chip{font-size:12px;}
   }
+
+  /* Patient details own the single current-weight entry. */
+  .workflow-guide .wf-paths{display:none !important;}
+  .workflow-guide .wf-head p{max-width:36rem;}
+  .pathway-header-hint{margin-left:auto;padding:3px 8px;border-radius:999px;background:#E7F2EF;color:#176B61;font-size:10px;font-weight:700;letter-spacing:0;text-transform:none;white-space:normal;text-align:right;}
+  #secPathway .section-label{gap:8px;}
+  #secPathway.collapsed .section-label{margin-bottom:0;}
+  #secPathway .collapsible-content{padding-top:12px;}
+  @media(max-width:520px){.pathway-header-hint{max-width:58%;font-size:9.5px;}}
 </style></head>
 <body>
   <h1>Neonatal Nutrition Record</h1>
@@ -5858,6 +5863,8 @@
     if (panel) {
       const differs = pathwayState.userSet && sug.list.join() !== pathwayState.active.slice().sort((a, b) => ['elbw', 'refeed', 'hypo'].indexOf(a) - ['elbw', 'refeed', 'hypo'].indexOf(b)).join();
       const missing = sug.list.filter(k => !pathwayState.active.includes(k));
+      const headerHint = document.getElementById('pathwayHeaderHint');
+      if (headerHint) headerHint.textContent = sug.list.length ? 'Suggested: ' + sug.list.map(k => PATHWAY_META[k].label).join(' + ') : 'No pathway suggested';
       panel.innerHTML = `
         <div class="path-chips">${Object.keys(PATHWAY_META).map(k => {
           const on = pathwayOn(k), sg = sug.list.includes(k);
