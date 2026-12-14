@@ -2665,10 +2665,10 @@
     <div class="action-box"><span class="action-number">5</span><div><b>STOP IF UNSAFE</b><p>Stop immediately for symptoms, deterioration, glucose below the prescribed threshold or clinician concern.</p><em>Obtain plasma glucose/critical sample if indicated and feasible, without delaying feeding or urgent treatment. Notify the responsible clinician.</em></div></div>
     <div class="action-box"><span class="action-number">6</span><div><b>DOCUMENT THE OUTCOME</b><p>Pass only if the planned duration is completed and the target is maintained throughout without rescue intervention. Otherwise record fail or aborted.</p><em>Save the chart, export it to the approved medical record and document follow-up/discharge plan.</em></div></div>
   </div>
-  <p class="flow-caution">Targets and duration are individualized. PES/CPS values below are guideline context, not automatic orders; local policy and specialist advice take precedence.</p>
+  <p class="flow-caution">Targets and duration are individualized. PES recommendations guide this safety fast; the responsible clinician must individualize the plan and monitoring.</p>
 </div>
     <div class="card sft-warning">
-      <h3><span class="num">01</span>Purpose and safety</h3>
+      <h3><span class="num">01</span>Before you start — safety check</h3>
       <p><b>A supervised pre-discharge assessment</b> of an infant's ability to maintain safe blood glucose when a feed is missed. This is not a diagnostic prolonged fast and must not be used to investigate suspected congenital hyperinsulinism or an inborn error of metabolism.</p>
       <ul>
         <li>Only proceed when clinically stable, feeding normally and judged suitable by the responsible neonatologist/paediatric endocrinology team.</li>
@@ -2679,14 +2679,14 @@
       <div class="callout coral"><b>Stop immediately</b> for symptoms/signs concerning for hypoglycaemia, clinical deterioration, glucose below the prescribed stop threshold, or any clinician concern. Obtain a laboratory plasma glucose/critical sample if indicated and feasible, but never delay urgent treatment. Feed and/or treat according to the clinical plan.</div>
     </div>
     <div class="card">
-      <h3><span class="num">02</span>Protocol — complete before starting</h3>
-      <p>Guideline context: PES suggests a 6–8 hour safety fast before discharge, maintaining plasma glucose &gt;3.3 mmol/L (&gt;60 mg/dL) in high-risk infants without a suspected persistent disorder, and &gt;3.9 mmol/L (&gt;70 mg/dL) when a persistent/congenital hypoglycaemia disorder is suspected. CPS describes a 5–6 hour fast maintaining ≥3.3 mmol/L. Select the target and duration for the individual infant; local policy takes precedence.</p>
+      <h3><span class="num">02</span>Step 1 — Set up the approved test</h3>
+      <p>PES guidance: consider a supervised 6–8 hour safety fast before discharge. For high-risk infants without a suspected persistent hypoglycaemia disorder, assess whether plasma glucose can be maintained above 3.3 mmol/L (60 mg/dL). If a persistent/congenital disorder is suspected, seek specialist direction; a higher target above 3.9 mmol/L (70 mg/dL) and a specialist-directed assessment may be required. This bedside pathway is not a diagnostic prolonged fast.</p>
       <div class="sft-grid">
         <label>Infant name / hospital ID<input id="sftPatient" type="text" autocomplete="off" placeholder="Enter identifier"></label>
         <label>Responsible clinician<input id="sftClinician" type="text" autocomplete="off" placeholder="Name"></label>
         <label>Indication<select id="sftIndication"><option value="">Select indication</option><option>Resolved transitional hypoglycaemia</option><option>Previous IV dextrose requirement</option><option>Suspected persistent hypoglycaemia</option><option>Other / clinician-directed</option></select></label>
         <label>Glucose target<select id="sftTarget"><option value="3.3">≥3.3 mmol/L (60 mg/dL) — high-risk, no suspected persistent disorder</option><option value="3.9">≥3.9 mmol/L (70 mg/dL) — suspected/confirmed persistent disorder</option></select></label>
-        <label>Planned duration<select id="sftDuration"><option value="6">6 hours</option><option value="8">8 hours</option><option value="5">5 hours (CPS pathway, if locally adopted)</option></select></label>
+        <label>Planned duration<select id="sftDuration"><option value="6">6 hours</option><option value="8">8 hours</option></select></label>
         <label>Monitoring interval / plan<input id="sftInterval" type="text" placeholder="e.g. as prescribed by consultant"></label>
         <label>Last feed date/time<input id="sftLastFeed" type="datetime-local"></label>
         <label>Test start date/time<input id="sftStart" type="datetime-local"></label>
@@ -2697,8 +2697,8 @@
       <p class="sft-small" id="sftPlanStatus" aria-live="polite">Plan not yet saved.</p>
     </div>
     <div class="card">
-      <h3><span class="num">03</span>Bedside charting</h3>
-      <p>Record each measurement with its actual time. Use the monitoring frequency specified in the individual plan; increase monitoring and stop/escalate according to the clinical plan if glucose is falling or the infant becomes symptomatic. Point-of-care results near/below the target should be confirmed with laboratory plasma glucose where appropriate.</p>
+      <h3><span class="num">03</span>Step 2 — Record bedside readings</h3>
+      <p>Step 2 — Add each scheduled bedside reading in time order. Record the actual sample time, glucose, optional ketones, clinical status and any action. The app flags readings below the selected target; follow the prescribed monitoring and escalation plan. Confirm low/near-threshold point-of-care values with laboratory plasma glucose where appropriate.</p>
       <div class="sft-grid sft-entry">
         <label>Reading date/time<input id="sftReadTime" type="datetime-local"></label>
         <label>Blood glucose (mmol/L)<input id="sftGlucose" type="number" min="0" max="40" step="0.1" inputmode="decimal" placeholder="e.g. 3.8"></label>
@@ -2706,18 +2706,18 @@
         <label>Symptoms / clinical status<select id="sftSymptoms"><option>No symptoms</option><option>Jitteriness / tremor</option><option>Poor feeding / lethargy</option><option>Apnoea / cyanosis</option><option>Seizure / altered consciousness</option><option>Other concern</option></select></label>
         <label class="sft-wide">Action / comments<input id="sftAction" type="text" placeholder="POC or laboratory sample, intervention, clinician notified…"></label>
       </div>
-      <div class="sft-actions"><button type="button" class="btn-add" id="sftAddReading">Add reading</button><button type="button" class="btn-ghost" id="sftStopNow">Record stop time</button></div>
+      <div class="sft-actions"><button type="button" class="btn-add" id="sftAddReading">Add this reading to chart</button><button type="button" class="btn-ghost" id="sftStopNow">Finish test / record stop time</button></div>
       <div class="table-scroll"><table class="sft-table"><thead><tr><th>Date/time</th><th>Glucose</th><th>Ketones</th><th>Clinical status</th><th>Action / comments</th><th></th></tr></thead><tbody id="sftRows"><tr><td colspan="6">No readings recorded.</td></tr></tbody></table></div>
       <p class="sft-small" id="sftElapsed" aria-live="polite">Elapsed time: not started.</p>
     </div>
     <div class="card">
-      <h3><span class="num">04</span>Completion and outcome</h3>
+      <h3><span class="num">04</span>Step 3 — Finish and export</h3>
       <div class="sft-grid">
         <label>Test stop / completion date-time<input id="sftStop" type="datetime-local"></label>
         <label>Clinical outcome<select id="sftOutcome"><option value="">Not assessed</option><option value="Pass">Pass — target maintained for planned duration</option><option value="Fail">Fail — target not maintained / intervention required</option><option value="Aborted">Aborted — symptoms, clinical concern or clinician decision</option></select></label>
         <label class="sft-wide">Plan after test / follow-up<textarea id="sftFollowup" rows="3" placeholder="Feeding plan, further investigations, endocrine review, discharge plan…"></textarea></label>
       </div>
-      <div class="sft-actions"><button type="button" class="btn-add" id="sftSaveOutcome">Save outcome</button><button type="button" class="btn-ghost" id="sftExport">Export chart (CSV)</button></div>
+      <div class="sft-actions"><button type="button" class="btn-add" id="sftSaveOutcome">Save completion</button><button type="button" class="btn-ghost" id="sftExport">Download Word chart (.doc)</button></div>
       <p class="sft-small" id="sftOutcomeStatus" aria-live="polite">Outcome not recorded.</p>
       <div class="callout"><b>Interpretation:</b> A “pass” should only be documented by the responsible clinician after confirming the planned duration was completed, the prescribed glucose target was maintained throughout, and no rescue feeding/glucose or other intervention invalidated the test. A failed or aborted test requires clinical review and an individualized plan before discharge.</div>
       <p class="sft-small">Chart data are stored locally in this browser under a separate Safety Fast key. They are not included in the app's existing patient-record backup/restore. Export the CSV and transfer it to the approved medical record; do not rely on this browser as the legal medical record.</p>
@@ -2726,7 +2726,7 @@
       <h3><span class="num">05</span>References</h3>
       <ul>
         <li>Thornton PS, et al. Recommendations from the Pediatric Endocrine Society for Evaluation and Management of Persistent Hypoglycemia in Neonates, Infants, and Children. J Pediatr. 2015;167:238–245. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11891912/" target="_blank" rel="noopener">Full guideline</a>.</li>
-        <li>Canadian Paediatric Society. The screening and management of newborns at risk for low blood glucose. <a href="https://cps.ca/en/documents/position/newborns-at-risk-for-low-blood-glucose" target="_blank" rel="noopener">Position statement</a>.</li>
+        
         <li>Ministry of Health Malaysia. Paediatric Protocols for Malaysian Hospitals, 5th Edition — neonatal hypoglycaemia. <a href="https://www.moh.gov.my/images/04-penerbitan/penerbitan-klinikal/perkhidmatan-OG-dan-pediatrik/FA%20-%20Paediatric%20Protocols%20For%20Malaysian%20Hospitals%20-%205th%20Edition%20-%20MOH%20PDF.pdf" target="_blank" rel="noopener">MOH protocol</a>.</li>
       </ul>
     </div>
@@ -2773,7 +2773,7 @@
 <div id="printArea"></div>
 
 <script>
-  const APP_VERSION = '2026.12.14-m';
+  const APP_VERSION = '2026.12.14-n';
 
   // ---- Shared patient / growth state (declared first so every module can use it) ----
   let GSEX = 'boy', GMETRIC = 'w';
@@ -6686,7 +6686,7 @@
     if(!sftData.readings.length) body.innerHTML='<tr><td colspan="6">No readings recorded.</td></tr>';
     else body.innerHTML=sftData.readings.map((r,i)=>'<tr><td>'+sftEsc(r.time)+'</td><td class="'+(Number(r.glucose)<Number(p.target||3.3)?'sft-low':'')+'">'+sftEsc(r.glucose)+'</td><td>'+sftEsc(r.ketones||'—')+'</td><td>'+sftEsc(r.symptoms)+'</td><td>'+sftEsc(r.action||'—')+'</td><td><button type="button" data-sft-remove="'+i+'" aria-label="Remove reading">Remove</button></td></tr>').join('');
     body.querySelectorAll('[data-sft-remove]').forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.sftRemove);if(Number.isInteger(i)&&confirm('Remove this Safety Fast reading?')){sftData.readings.splice(i,1);sftPersist();sftRender();}}));
-    const start=p.start?new Date(p.start):null, stop=o.stop?new Date(o.stop):null, end=stop||new Date();
+    const start=p.sftStart?new Date(p.sftStart):null, stop=o.stop?new Date(o.stop):null, end=stop||new Date();
     const elapsed=start&&!isNaN(start)?Math.max(0,Math.round((end-start)/60000)):null;
     document.getElementById('sftElapsed').textContent=elapsed==null?'Elapsed time: not started.':'Elapsed time: '+Math.floor(elapsed/60)+' h '+(elapsed%60)+' min'+(stop?' (stopped)':' (running estimate)');
   }
@@ -6706,13 +6706,14 @@
     sftPersist();sftSet('sftGlucose','');sftSet('sftKetones','');sftSet('sftAction','');sftRender();showToast('Reading added');
   }
   function sftExport(){
-    const rows=[['Infant ID','Clinician','Indication','Target mmol/L','Planned hours','Last feed','Start','Reading time','Glucose mmol/L','Ketones mmol/L','Symptoms','Action/comments','Stop','Outcome','Follow-up']];
     const p=sftData.plan||{},o=sftData.outcome||{};
-    if(!sftData.readings.length)rows.push([p.sftPatient,p.sftClinician,p.sftIndication,p.sftTarget,p.sftDuration,p.sftLastFeed,p.sftStart,'','','','','',o.stop,o.result,o.followup]);
-    else sftData.readings.forEach(r=>rows.push([p.sftPatient,p.sftClinician,p.sftIndication,p.sftTarget,p.sftDuration,p.sftLastFeed,p.sftStart,r.time,r.glucose,r.ketones,r.symptoms,r.action,o.stop,o.result,o.followup]));
-    const csv=rows.map(row=>row.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
-    const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
-    a.href=url;a.download='safety-fast-'+(p.sftPatient||'chart').replace(/[^a-z0-9_-]/gi,'_')+'.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+    if(!p.saved){showToast('Save the approved test plan before exporting');return;}
+    if(!o.result){showToast('Record and save the test outcome before exporting');return;}
+    const esc=sftEsc, fmt=v=>v?new Date(v).toLocaleString():'—';
+    const readings=sftData.readings.length?sftData.readings.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(fmt(r.time))+'</td><td>'+esc(r.glucose)+' mmol/L</td><td>'+esc(r.ketones||'—')+'</td><td>'+esc(r.symptoms||'—')+'</td><td>'+esc(r.action||'—')+'</td></tr>').join(''):'<tr><td colspan="6">No readings recorded</td></tr>';
+    const html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>Safety Fast Chart</title><style>body{font:11pt Arial,sans-serif;color:#172c2a}h1{font-size:20pt;color:#145f55;margin-bottom:4px}h2{font-size:13pt;color:#145f55;margin:18px 0 6px}p{margin:5px 0}table{width:100%;border-collapse:collapse;margin-top:8px}th,td{border:1px solid #8b9c98;padding:7px;text-align:left;vertical-align:top}th{background:#e8f1ee}.meta{width:100%}.meta td{width:50%}.sign{margin-top:38px;display:flex;justify-content:space-between}.sign span{display:inline-block;border-top:1px solid #333;width:42%;padding-top:5px}@page{size:A4 landscape;margin:14mm}</style></head><body><h1>Neonatal Safety Fast — Bedside Chart</h1><p>Supervised pre-discharge assessment. This document records observations and does not replace the approved clinical record.</p><h2>Infant and test plan</h2><table class="meta"><tr><td><b>Infant / hospital ID:</b> '+esc(p.sftPatient)+'</td><td><b>Responsible clinician:</b> '+esc(p.sftClinician)+'</td></tr><tr><td><b>Indication:</b> '+esc(p.sftIndication)+'</td><td><b>Glucose target:</b> '+esc(p.sftTarget)+' mmol/L</td></tr><tr><td><b>Planned duration:</b> '+esc(p.sftDuration)+' hours</td><td><b>Monitoring plan:</b> '+esc(p.sftInterval)+'</td></tr><tr><td><b>Last feed:</b> '+esc(fmt(p.sftLastFeed))+'</td><td><b>Test start:</b> '+esc(fmt(p.sftStart))+'</td></tr><tr><td><b>Test stop:</b> '+esc(fmt(o.stop))+'</td><td><b>Outcome:</b> '+esc(o.result)+'</td></tr></table><h2>Bedside observations</h2><table><thead><tr><th>No.</th><th>Actual date / time</th><th>Glucose</th><th>Ketones</th><th>Clinical status</th><th>Action / comments</th></tr></thead><tbody>'+readings+'</tbody></table><h2>Plan after test / follow-up</h2><p>'+esc(o.followup||'—').replace(/\n/g,'<br>')+'</p><div class="sign"><span>Responsible clinician signature</span><span>Date / time</span></div></body></html>';
+    const blob=new Blob(['\ufeff',html],{type:'application/msword;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download='safety-fast-'+(p.sftPatient||'chart').replace(/[^a-z0-9_-]/gi,'_')+'.doc';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
   }
   function initSafetyFast(){
     sftLoad();sftRender();
@@ -6742,10 +6743,17 @@
     if (v === 'growth' && typeof buildChart === 'function') {
       try { buildChart(); } catch (e) { console.error('Growth chart could not render', e); }
     }
-    if (v === 'lib' && !opts.keepTopic) {
-      const topic = currentTab();
-      if (document.getElementById('panel-' + topic)) activateTab(topic);
-      else setLibMode('topic', 'pn');
+    if (v === 'lib') {
+      // The Library navigation tab is a home action: always return to the searchable topic index.
+      setLibMode('index');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.lib-section .panel').forEach(p => p.classList.remove('active'));
+      try { window.localStorage.removeItem('neoNutritionTab'); } catch (e) {}
+      const search = document.getElementById('libSearch');
+      if (search) search.value = '';
+      document.querySelectorAll('#libList .lib-item').forEach(b => b.hidden = false);
+      const empty = document.getElementById('libEmpty');
+      if (empty) empty.hidden = true;
     }
     const ft = document.querySelector('body > footer');
     if (ft) ft.style.display = v === 'lib' ? '' : 'none';
