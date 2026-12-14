@@ -28,7 +28,7 @@ function extractFunction(name) {
 const presetMatch = /const FEED_PRESETS = (\{[\s\S]*?\n  \});/.exec(html);
 assert.ok(presetMatch, 'Could not locate feed presets in application');
 const elements = {};
-for (const id of ['nWt','nVol','nFeed','nKcal100','nProt100','nAA','nLipid','nGIR','pnToggle','nutReadouts','optNote']) {
+for (const id of ['latestWt','nVol','nFeed','nKcal100','nProt100','nAA','nLipid','nGIR','pnToggle','nutReadouts','optNote']) {
   elements[id] = { value: '', checked: false, innerHTML: '' };
 }
 
@@ -46,7 +46,7 @@ vm.createContext(context);
 vm.runInContext('FEED_PRESETS = ' + presetMatch[1] + ';\n' + extractFunction('proteinEnergyRatioStatus') + '\n' + extractFunction('computeNutrition'), context);
 
 function runCase(input) {
-  Object.assign(elements.nWt, { value: String(input.weightG) });
+  Object.assign(elements.latestWt, { value: String(input.weightG) });
   Object.assign(elements.nVol, { value: String(input.feedVolume) });
   Object.assign(elements.nFeed, { value: input.feed });
   Object.assign(elements.nKcal100, { value: String(input.customKcal ?? 0) });
