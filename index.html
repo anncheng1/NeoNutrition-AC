@@ -2757,7 +2757,7 @@
 <div id="printArea"></div>
 
 <script>
-  const APP_VERSION = '2026.12.14-j';
+  const APP_VERSION = '2026.12.14-k';
 
   // ---- Shared patient / growth state (declared first so every module can use it) ----
   let GSEX = 'boy', GMETRIC = 'w';
@@ -2773,12 +2773,15 @@
   { const v = document.getElementById('appVersion'); if (v) v.textContent = 'v' + APP_VERSION; }
 
   // ---- Tabs ----
-  document.querySelectorAll('.tab-btn').forEach(btn=>{
+  // Library topic tabs must never deactivate the separate Growth panel.
+  // The later navigation handler owns topic switching within the Library only.
+  document.querySelectorAll('.lib-section .tab-btn').forEach(btn=>{
     btn.addEventListener('click', ()=>{
-      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-      document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+      document.querySelectorAll('.lib-section .tab-btn').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll('.lib-section .panel').forEach(p=>p.classList.remove('active'));
       btn.classList.add('active');
-      document.getElementById('panel-'+btn.dataset.tab).classList.add('active');
+      const panel = document.getElementById('panel-'+btn.dataset.tab);
+      if (panel) panel.classList.add('active');
     });
   });
 
@@ -6711,6 +6714,8 @@
     document.getElementById('calcTop').style.display = v === 'calc' ? '' : 'none';
     document.querySelector('.lib-section').style.display = v === 'lib' ? '' : 'none';
     document.getElementById('growthView').style.display = v === 'growth' ? '' : 'none';
+    // Keep Growth's own panel active independently of Library topic changes.
+    if (v === 'growth') document.getElementById('growthPanel').classList.add('active');
     if (v === 'growth' && typeof buildChart === 'function') buildChart();
     if (v === 'lib' && !opts.keepTopic) {
       const topic = currentTab();
