@@ -1380,6 +1380,23 @@
   #workflowGuide .wf-ico{background:#E4F1EE!important;color:#145B52!important;}
   #workflowGuide .wf-ico svg{stroke:#145B52!important;}
   #workflowGuide .wf-ico i{color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;}
+
+/* Safety Fast: compact, aligned data entry */
+.sft-check{display:grid!important;grid-template-columns:20px minmax(0,1fr);align-items:start;gap:9px;margin:8px 0!important;padding:9px 11px;background:#F4F8F7;border:1px solid #D5E2DE;border-radius:8px;color:#183C37!important;line-height:1.35;}
+.sft-check input{grid-column:1;grid-row:1;width:18px;height:18px;margin:1px 0 0!important;accent-color:#176B5B;}
+.sft-check span{grid-column:2;grid-row:1;}
+.sft-subhead{margin-top:14px!important;}
+.sft-grid{gap:9px!important;margin:10px 0!important;}
+.sft-grid label{font-size:12px!important;}
+.sft-grid input,.sft-grid select,.sft-grid textarea{min-height:40px!important;padding:8px 10px!important;}
+.sft-more{grid-column:1/-1;border:1px solid #D5E2DE;border-radius:8px;padding:9px 11px;background:#F7FAF9;color:#183C37;}
+.sft-more summary{font-weight:750;cursor:pointer;color:#174E45;}
+.sft-grid-nested{margin-bottom:0!important;}
+.sft-entry{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+.sft-entry>label:first-child{grid-column:1/-1;}
+.sft-entry .sft-more{grid-column:1/-1;}
+.sft-timer-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;}
+@media(max-width:560px){.sft-entry{grid-template-columns:1fr!important;}.sft-entry>label:first-child,.sft-entry .sft-more{grid-column:1;}.sft-timer-grid{grid-template-columns:1fr!important;}}
 </style>
 </head>
 <body>
@@ -2679,16 +2696,16 @@
         <label class="sft-wide">Indication<select id="sftIndication"><option value="">Select indication</option><option>Resolved transitional hypoglycaemia / high-risk infant</option><option>Previous IV dextrose requirement, now weaned</option><option>Suspected or confirmed persistent hypoglycaemia — specialist-directed only</option><option>Other — clinician-directed</option></select></label>
         <label>Planned duration<select id="sftDuration"><option value="6">6 hours</option><option value="8">8 hours</option></select></label>
         <label>Glucose target<select id="sftTarget"><option value="3.3">Above 3.3 mmol/L (60 mg/dL) — high-risk, no suspected persistent disorder</option><option value="3.9">Above 3.9 mmol/L (70 mg/dL) — suspected/confirmed persistent disorder, specialist-directed</option></select></label>
-        <label>Monitoring interval / individualized plan<input id="sftInterval" type="text" placeholder="e.g. 3-hour then hourly; as prescribed"></label>
+        <label>Monitoring schedule<select id="sftInterval"><option value="Baseline, 3-hourly then hourly">Baseline, 3-hourly then hourly</option><option value="Hourly">Hourly</option><option value="2-hourly">2-hourly</option><option value="As prescribed">Other — as prescribed</option></select></label>
         <label>Last full feed date/time<input id="sftLastFeed" type="datetime-local"></label>
         <label>Test start date/time<input id="sftStart" type="datetime-local"></label>
       </div>
       <div class="sft-subhead">All safety checks must be confirmed before starting</div>
-      <label class="sft-check"><input type="checkbox" id="sftGate1"> **Eligibility confirmed:** age ≥48 hours; no IV dextrose, PN or glucagon in the preceding 24 hours; indication and suitability reviewed. If any criterion is not met, do not start this routine pathway.</label>
-      <label class="sft-check"><input type="checkbox" id="sftGate2"> **Clinically stable:** no acute sepsis, respiratory distress, hypothermia, haemodynamic instability or other reason to defer.</label>
-      <label class="sft-check"><input type="checkbox" id="sftGate3"> **Patent IV access and rescue ready:** functioning IV access; D10W and prescribed feeding rescue immediately available.</label>
-      <label class="sft-check"><input type="checkbox" id="sftGate4"> **Critical sample preparation and caregiver briefing:** locally approved sample tubes/labels ready; parents and nursing staff understand the supervised test and stop criteria.</label>
-      <label class="sft-check"><input type="checkbox" id="sftApproved"> Responsible neonatologist / paediatric endocrinology clinician has approved the individualized plan.</label>
+      <label class="sft-check"><input type="checkbox" id="sftGate1"><span><b>Eligible:</b> age ≥48 h; no IV dextrose, PN or glucagon in the last 24 h.</span></label>
+      <label class="sft-check"><input type="checkbox" id="sftGate2"><span><b>Stable:</b> no sepsis, respiratory distress, hypothermia or haemodynamic instability.</span></label>
+      <label class="sft-check"><input type="checkbox" id="sftGate3"><span><b>Rescue ready:</b> patent IV; D10W and feed available.</span></label>
+      <label class="sft-check"><input type="checkbox" id="sftGate4"><span><b>Prepared:</b> sample tubes ready; parents and nurses briefed.</span></label>
+      <label class="sft-check"><input type="checkbox" id="sftApproved"><span><b>Approved:</b> responsible neonatologist / endocrinology clinician.</span></label>
       <div class="sft-calc" id="sftRescueCalc">Enter current weight to calculate the reference D10W 2 mL/kg volume. This is a preparation aid, not an independent treatment order.</div>
       <div class="sft-actions"><button type="button" class="btn-add" id="sftStartNow">Set start to now</button><button type="button" class="btn-ghost" id="sftSavePlan">Save plan</button><button type="button" class="btn-add" id="sftBegin" disabled>Start supervised test</button></div>
       <p class="sft-small" id="sftPlanStatus" aria-live="polite">Complete all eligibility and safety checks before starting.</p>
@@ -2704,15 +2721,17 @@
       <div id="sftAlert" class="sft-alert" role="status" aria-live="assertive" hidden><b id="sftAlertTitle">CHECKPOINT DUE</b><p id="sftAlertText">Perform glucose measurement and clinical review now.</p><button type="button" class="btn-add" id="sftAcknowledge">Acknowledge and record</button><button type="button" class="btn-ghost" id="sftChime">Replay alert</button></div>
       <p class="sft-small">Suggested checkpoint schedule: baseline, 3 hours, then hourly to the selected 6- or 8-hour endpoint. The responsible clinician may prescribe a different interval. Alerts require the app to remain open; do not rely on it as the sole monitoring or alarm system.</p>
       <div class="sft-grid sft-entry">
-        <label>Actual reading date/time<input id="sftReadTime" type="datetime-local"></label>
-        <label>POC glucose (mmol/L)<input id="sftGlucose" type="number" min="0" max="40" step="0.1" inputmode="decimal" placeholder="e.g. 3.8"></label>
-        <label>Laboratory plasma glucose (mmol/L)<input id="sftLabGlucose" type="number" min="0" max="40" step="0.1" inputmode="decimal" placeholder="If sent / available"></label>
-        <label>BOHB (mmol/L)<input id="sftKetones" type="number" min="0" max="20" step="0.1" inputmode="decimal" placeholder="If ordered / available"></label>
-        <label>Heart rate (bpm)<input id="sftHR" type="number" min="0" max="300" step="1"></label>
-        <label>Respiratory rate (/min)<input id="sftRR" type="number" min="0" max="200" step="1"></label>
-        <label>Temperature (°C)<input id="sftTemp" type="number" min="30" max="43" step="0.1"></label>
-        <label>Clinical status<select id="sftSymptoms"><option value="Asymptomatic">No concerning symptoms — alert, normal tone and perfusion</option><option value="Autonomic signs: jitteriness, sweating, pallor or tachycardia">Autonomic signs — jitteriness, sweating, pallor, tachycardia / tachypnoea</option><option value="Neuroglycopenic signs: lethargy, hypotonia, weak cry or poor responsiveness">Neuroglycopenic signs — lethargy, hypotonia, weak cry, poor responsiveness</option><option value="Apnoea / cyanosis / hypothermia">Apnoea / cyanosis / hypothermia</option><option value="Seizure / altered consciousness">Seizure / altered consciousness</option><option value="Other clinical concern">Other clinical concern</option></select></label>
-        <label class="sft-wide">Action / comments<input id="sftAction" type="text" placeholder="Sample sent, clinician notified, intervention or other comments"></label>
+        <label>Reading time<input id="sftReadTime" type="datetime-local"></label>
+        <label><b>POC glucose (mmol/L)</b><input id="sftGlucose" type="number" min="0" max="40" step="0.1" inputmode="decimal" placeholder="Enter glucose" required></label>
+        <label>Clinical status<select id="sftSymptoms"><option value="Asymptomatic">Well / no symptoms</option><option value="Autonomic signs: jitteriness, sweating, pallor or tachycardia">Jittery / sweating / pallor / tachycardia</option><option value="Neuroglycopenic signs: lethargy, hypotonia, weak cry or poor responsiveness">Lethargy / hypotonia / weak cry</option><option value="Apnoea / cyanosis / hypothermia">Apnoea / cyanosis / hypothermia</option><option value="Seizure / altered consciousness">Seizure / altered consciousness</option><option value="Other clinical concern">Other concern</option></select></label>
+        <details class="sft-more sft-wide"><summary>Optional observations and comments</summary><div class="sft-grid sft-grid-nested">
+          <label>Laboratory glucose<input id="sftLabGlucose" type="number" min="0" max="40" step="0.1" placeholder="mmol/L"></label>
+          <label>BOHB<input id="sftKetones" type="number" min="0" max="20" step="0.1" placeholder="mmol/L"></label>
+          <label>Heart rate<input id="sftHR" type="number" min="0" max="300" step="1" placeholder="bpm"></label>
+          <label>Respiratory rate<input id="sftRR" type="number" min="0" max="200" step="1" placeholder="/min"></label>
+          <label>Temperature<input id="sftTemp" type="number" min="30" max="43" step="0.1" placeholder="°C"></label>
+          <label>Action / comments<input id="sftAction" type="text" placeholder="Sample sent, clinician notified…"></label>
+        </div></details>
       </div>
       <div class="sft-actions"><button type="button" class="btn-add" id="sftAddReading">Save this observation</button><button type="button" class="btn-ghost" id="sftStopNow">Emergency stop / critical sample</button></div>
       <p class="sft-small" id="sftReadingStatus" aria-live="polite">No active test.</p>
@@ -2725,7 +2744,7 @@
         <label>Outcome<select id="sftOutcome"><option value="">Not yet assessed</option><option value="Pass">Pass — clinician confirms planned duration and target achieved</option><option value="Fail">Fail — target not maintained / rescue intervention required</option><option value="Aborted">Aborted — symptoms, instability or clinician decision</option></select></label>
         <label class="sft-wide">Plan after test / follow-up<textarea id="sftFollowup" rows="3" placeholder="Feeding plan, investigations, endocrine/metabolic review, discharge plan…"></textarea></label>
       </div>
-      <label class="sft-check"><input type="checkbox" id="sftIntervention"> Rescue feed, IV glucose, glucagon or other intervention occurred during the test</label>\n      <div class="sft-actions"><button type="button" class="btn-add" id="sftSaveOutcome">Save outcome</button><button type="button" class="btn-ghost" id="sftExport">Download Word chart (.doc)</button><button type="button" class="btn-ghost" id="sftExportCSV">Download CSV</button></div>
+      <label class="sft-check"><input type="checkbox" id="sftIntervention"><span>Rescue feed, IV glucose, glucagon or other intervention occurred</span></label>\n      <div class="sft-actions"><button type="button" class="btn-add" id="sftSaveOutcome">Save outcome</button><button type="button" class="btn-ghost" id="sftExport">Download Word chart (.doc)</button><button type="button" class="btn-ghost" id="sftExportCSV">Download CSV</button></div>
       <p class="sft-small" id="sftOutcomeStatus" aria-live="polite">Outcome not recorded.</p>
       <div class="callout coral"><b>Critical result / symptoms:</b> stop the fast and assess immediately. Obtain confirmatory laboratory plasma glucose and a critical sample when indicated and feasible, but never delay urgent feeding or treatment to obtain samples. The critical sample and rescue plan must follow the local neonatal hypoglycaemia protocol and specialist advice.</div>
       <p class="sft-small">The app provides prompts and records only; it does not prescribe treatment or replace direct clinical observation, the hospital alarm system or the approved medical record. Data are stored locally in this browser. Export and upload/print the chart according to unit policy.</p>
