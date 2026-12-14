@@ -2757,7 +2757,7 @@
 <div id="printArea"></div>
 
 <script>
-  const APP_VERSION = '2026.12.14-k';
+  const APP_VERSION = '2026.12.14-l';
 
   // ---- Shared patient / growth state (declared first so every module can use it) ----
   let GSEX = 'boy', GMETRIC = 'w';
@@ -6710,13 +6710,20 @@
 
   function showView(v, opts){
     opts = opts || {};
+    if (!['calc','growth','lib'].includes(v)) v = 'calc';
     window.__view = v;
-    document.getElementById('calcTop').style.display = v === 'calc' ? '' : 'none';
-    document.querySelector('.lib-section').style.display = v === 'lib' ? '' : 'none';
-    document.getElementById('growthView').style.display = v === 'growth' ? '' : 'none';
-    // Keep Growth's own panel active independently of Library topic changes.
-    if (v === 'growth') document.getElementById('growthPanel').classList.add('active');
-    if (v === 'growth' && typeof buildChart === 'function') buildChart();
+    const calc = document.getElementById('calcTop');
+    const lib = document.querySelector('.lib-section');
+    const growth = document.getElementById('growthView');
+    if (calc) calc.style.display = v === 'calc' ? '' : 'none';
+    if (lib) lib.style.display = v === 'lib' ? '' : 'none';
+    if (growth) growth.style.display = v === 'growth' ? '' : 'none';
+    // Keep Growth's panel active independently of Library topic changes.
+    const growthPanel = document.getElementById('growthPanel');
+    if (growthPanel && v === 'growth') growthPanel.classList.add('active');
+    if (v === 'growth' && typeof buildChart === 'function') {
+      try { buildChart(); } catch (e) { console.error('Growth chart could not render', e); }
+    }
     if (v === 'lib' && !opts.keepTopic) {
       const topic = currentTab();
       if (document.getElementById('panel-' + topic)) activateTab(topic);
@@ -6727,7 +6734,9 @@
     document.querySelectorAll('.view-tabs button').forEach(b => b.classList.toggle('active', b.dataset.view === v));
     if (opts.scroll !== false) window.scrollTo({ top: 0 });
     try { window.sessionStorage.setItem('neoNutritionView', v); } catch (e) {}
-    if (v === 'calc') updateJumpHeight();
+    if (v === 'calc' && typeof updateJumpHeight === 'function') {
+      try { updateJumpHeight(); } catch (e) {}
+    }
     updateBottomNav();
   }
 
@@ -6736,6 +6745,33 @@
     if (!bnav) return;
     const key = window.__view === 'growth' ? 'growth' : (window.__view === 'lib' ? 'lib' : 'calc');
     bnav.querySelectorAll('.bnav-btn').forEach(b => b.classList.toggle('active', b.dataset.nav === key));
+  }
+
+  function initViewNavigation(){
+    // Attach the primary navigation before optional calculators and library
+    // initialisers. A failure elsewhere must never leave Growth/Library inert.
+    document.querySelectorAll('.view-tabs button').forEach(b => {
+      b.addEventListener('click', () => showView(b.dataset.view));
+    });
+    document.querySelectorAll('#bnav .bnav-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        const nav = b.dataset.nav;
+        if (nav === 'calc' || nav === 'growth' || nav === 'lib') {
+          showView(nav);
+        } else if (nav === 'save') {
+          const save = document.getElementById('savePatientBtn');
+          if (save) save.click();
+          const status = document.getElementById('patientActionStatus');
+          if (status) showToast(status.textContent);
+        }
+      });
+    });
+    let startView = 'calc';
+    try {
+      const saved = window.sessionStorage.getItem('neoNutritionView');
+      if (['calc','growth','lib'].includes(saved)) startView = saved;
+    } catch (e) {}
+    showView(startView, { scroll: false });
   }
 
   function initIphoneNav(){
@@ -6808,26 +6844,7 @@
       else sel.value = currentTab();
     } catch (e) { sel.value = currentTab(); }
 
-    // Calculator / Reference views
-    document.querySelectorAll('.view-tabs button').forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
-    let startView = 'calc';
-    try { startView = window.sessionStorage.getItem('neoNutritionView') || 'calc'; } catch (e) {}
-    showView(startView, { scroll: false });
-
-    // Bottom tab bar
-    document.querySelectorAll('#bnav .bnav-btn').forEach(b => b.addEventListener('click', () => {
-      const nav = b.dataset.nav;
-      if (nav === 'calc') {
-        showView('calc');
-      } else if (nav === 'growth') {
-        showView('growth');
-      } else if (nav === 'lib') {
-        showView('lib');
-      } else if (nav === 'save') {
-        document.getElementById('savePatientBtn').click();
-        showToast(document.getElementById('patientActionStatus').textContent);
-      }
-    }));
+    // Primary view navigation is initialised separately and earlier.
 
     // iOS keypads: decimal pad where decimals are allowed, digit pad otherwise;
     // tapping a number selects it for quick overwrite; Return dismisses the keyboard.
@@ -7134,6 +7151,7 @@
   }
 
   // ---- Init ----
+  initViewNavigation();
   initModeControl();
   onBirthDetailsChange();
   if (pnPathwayEligible() && TPN_TYPES.includes(document.getElementById('ivType').value)) autoStartLipid();
