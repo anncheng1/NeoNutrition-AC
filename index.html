@@ -565,7 +565,7 @@
   .view-tabs button{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; font-weight:600; font-size:13.5px; padding:9px 18px;
     border:none; background:none; color:var(--ink-soft); cursor:pointer;}
   .view-tabs button.active{background:var(--ink); color:#fff;}
-  @media (max-width:720px){ .view-tabs{display:none;} }
+  @media (max-width:720px){ .view-tabs{display:inline-flex; flex-wrap:nowrap; max-width:100%;} .view-tabs button{white-space:nowrap;} }
   .pb-btn.on{background:var(--teal); color:#0E1B22; border-color:var(--teal);}
   .patient-list{flex-basis:100%; display:flex; flex-direction:column; gap:6px; margin-top:4px;}
   .patient-list[hidden]{display:none;}
@@ -2757,7 +2757,7 @@
 <div id="printArea"></div>
 
 <script>
-  const APP_VERSION = '2026.12.14-i';
+  const APP_VERSION = '2026.12.14-j';
 
   // ---- Shared patient / growth state (declared first so every module can use it) ----
   let GSEX = 'boy', GMETRIC = 'w';
@@ -6712,7 +6712,11 @@
     document.querySelector('.lib-section').style.display = v === 'lib' ? '' : 'none';
     document.getElementById('growthView').style.display = v === 'growth' ? '' : 'none';
     if (v === 'growth' && typeof buildChart === 'function') buildChart();
-    if (v === 'lib' && !opts.keepTopic) setLibMode('index');
+    if (v === 'lib' && !opts.keepTopic) {
+      const topic = currentTab();
+      if (document.getElementById('panel-' + topic)) activateTab(topic);
+      else setLibMode('topic', 'pn');
+    }
     const ft = document.querySelector('body > footer');
     if (ft) ft.style.display = v === 'lib' ? '' : 'none';
     document.querySelectorAll('.view-tabs button').forEach(b => b.classList.toggle('active', b.dataset.view === v));
