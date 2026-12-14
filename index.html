@@ -1419,8 +1419,8 @@
     <span class="section-label">BIRTH DETAILS</span>
     <div class="calc-inputs">
       <div class="field">
-        <label for="bPid">Patient ID / bed</label>
-        <input type="text" id="bPid" placeholder="e.g. initials / bed no.">
+        <label for="bPid">Patient ID</label>
+        <input type="text" id="bPid" placeholder="Enter patient ID">
       </div>
       <div class="field">
         <label>Sex</label>
@@ -1449,7 +1449,7 @@
         <input type="number" id="latestWt" min="300" max="6000" step="5" placeholder="latest weight">
       </div>
       <div class="field" id="dayField">
-        <label for="day">Day of life <span style="text-transform:none; letter-spacing:0;">(no birth date)</span></label>
+        <label for="day">Day of life <span style="text-transform:none; letter-spacing:0;">(DOL)</span></label>
         <input type="number" id="day" value="1" min="0" max="250" step="1">
       </div>
       <input type="hidden" id="vol" value="0">
@@ -5808,6 +5808,28 @@
   #growthChecks .opt-note.coral,#entryPending .opt-note.coral{background:#FCECE7!important;color:#6A2A1D!important;}
   #growthChecks .opt-note.coral strong,#entryPending .opt-note.coral strong{color:#6A2A1D!important;}
   @media(max-width:640px){.flow-branches{grid-template-columns:1fr;gap:10px;}.flow-arrow{height:30px;}}
+
+  /* Clinical pathway selection: force readable black text on light cards before selection. */
+  #pathwayPanel,
+  #pathwayPanel *{
+    color:#000000 !important;
+    opacity:1 !important;
+    -webkit-text-fill-color:#000000 !important;
+  }
+  #pathwayPanel .path-chip,
+  #pathwayPanel .path-chip *,
+  #pathwayPanel .pw-card,
+  #pathwayPanel .path-note,
+  #pathwayPanel .path-option,
+  #pathwayPanel button{
+    background-color:#FFFFFF !important;
+  }
+  #pathwayPanel .path-chip,
+  #pathwayPanel .pw-card,
+  #pathwayPanel .path-option,
+  #pathwayPanel button{
+    border-color:#C8D2D0 !important;
+  }
 </style></head>
 <body>
   <h1>Neonatal Nutrition Record</h1>
