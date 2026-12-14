@@ -1069,6 +1069,36 @@
   .pending-actions .btn-add{flex:1 1 140px; min-height:44px;}
   .btn-secondary{background:#fff !important; color:#1F6E65 !important; border:1px solid #CFE0DC !important;}
   .checks-done{font-size:12.5px; color:#6B5113; margin:8px 0;}
+
+  /* NeoNutrition bedside UX refresh — presentation only; clinical logic unchanged */
+  :root{scroll-padding-top:118px;}
+  html{scroll-behavior:smooth;}
+  button, input, select, textarea{touch-action:manipulation;}
+  button, .tab-btn, .jump-nav button{min-height:42px;}
+  input, select, textarea{font-size:16px;}
+  :focus-visible{outline:3px solid #D99A32!important;outline-offset:3px!important;}
+  .jump-nav{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .jump-row{scrollbar-width:thin;overscroll-behavior-x:contain;}
+  .live-sum{overflow-x:auto;overscroll-behavior-x:contain;}
+  .live-sum .ls-item{flex:0 0 auto;min-width:94px;}
+  .card,.calc-panel,.readout{scroll-margin-top:124px;}
+  @media(max-width:760px){
+    .hero{padding:28px 16px 24px;}
+    .hero h1{font-size:clamp(28px,8vw,40px);}
+    .hero p{font-size:15px;}
+    .calc-section{padding:22px 12px;}
+    .calc-panel{padding:20px 14px;border-radius:12px;}
+    .lib-section{padding:8px 12px 48px;}
+    .card{padding:17px 14px;}
+    .tabs{gap:6px;padding-bottom:12px;margin-bottom:18px;}
+    .tab-btn{padding:10px 13px;font-size:13px;}
+    table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+    .readout-grid{grid-template-columns:repeat(auto-fit,minmax( min(100%, 190px),1fr));}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
+  }
 </style>
 </head>
 <body>
