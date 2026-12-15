@@ -1381,6 +1381,38 @@
   #workflowGuide .wf-ico svg{stroke:#145B52!important;}
   #workflowGuide .wf-ico i{color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;}
 
+  /* Safety Fast Test — isolated library module */
+  .sft-warning{border-left:4px solid #C47B35;}
+  .sft-subhead{font-weight:800;color:#174E45;margin:18px 0 8px;padding-bottom:6px;border-bottom:1px solid #C9D9D5;}
+  .sft-calc{background:#EAF4F1;border:1px solid #9FC8BE;color:#183C37;border-radius:9px;padding:10px 12px;font-weight:650;margin:12px 0;}
+  .sft-timer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0;}
+  .sft-timer-grid>div{background:#EAF2F8;border:1px solid #B8CCDC;border-radius:10px;padding:12px;color:#173B59;}
+  .sft-timer-grid small{display:block;font-size:11px;color:#38566B;font-weight:700;text-transform:uppercase;}
+  .sft-timer-grid strong{display:block;font-size:20px;margin-top:5px;color:#123D61;font-variant-numeric:tabular-nums;}
+  .sft-alert{background:#FFF1D6;border:2px solid #B45309;color:#663A08;padding:14px;border-radius:10px;margin:12px 0;}
+  .sft-alert[hidden]{display:none;}
+  .sft-alert p{color:#663A08;margin:6px 0 10px;}
+  .sft-table{min-width:1050px;}
+  .sft-table .sft-low{background:#FDE8E7;color:#9B2C24;font-weight:800;}
+  .sft-check{color:#244640!important;line-height:1.45;}
+  @media(max-width:640px){.sft-timer-grid{grid-template-columns:1fr;}.sft-timer-grid strong{font-size:18px;}}
+
+  .sft-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0;}
+  .sft-grid label{display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:700;color:#244640;}
+  .sft-grid input,.sft-grid select,.sft-grid textarea{width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1px solid #C9D9D5;border-radius:9px;background:#fff;color:#183C37;font:inherit;font-size:15px;}
+  .sft-grid textarea{min-height:80px;}
+  .sft-wide{grid-column:1/-1;}
+  .sft-check{display:flex;align-items:flex-start;gap:9px;margin:12px 0;font-size:13px;color:#244640;}
+  .sft-check input{width:18px;height:18px;flex:0 0 18px;margin-top:1px;}
+  .sft-actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;}
+  .sft-small{font-size:12px!important;color:#647873!important;line-height:1.5;}
+  .sft-table{width:100%;border-collapse:collapse;min-width:650px;font-size:12px;}
+  .sft-table th,.sft-table td{padding:9px 8px;border-bottom:1px solid #DCE7E4;text-align:left;vertical-align:top;color:#244640;}
+  .sft-table th{background:#F0F6F4;font-weight:800;}
+  .sft-table .sft-low{color:#A33B2E;font-weight:800;}
+  .sft-table button{border:1px solid #D6E1DE;background:#fff;border-radius:7px;padding:5px 8px;color:#A33B2E;}
+  @media(max-width:640px){.sft-grid{grid-template-columns:1fr;}.sft-wide{grid-column:auto;}.sft-actions>*{flex:1;}}
+
 /* Safety Fast: compact, aligned data entry */
 .sft-check{display:grid!important;grid-template-columns:20px minmax(0,1fr);align-items:start;gap:9px;margin:8px 0!important;padding:9px 11px;background:#F4F8F7;border:1px solid #D5E2DE;border-radius:8px;color:#183C37!important;line-height:1.35;}
 .sft-check input{grid-column:1;grid-row:1;width:18px;height:18px;margin:1px 0 0!important;accent-color:#176B5B;}
@@ -1408,33 +1440,94 @@
 .sft-warning .sft-grid label.sft-required input:focus,.sft-warning .sft-grid label.sft-required select:focus{outline:3px solid #E8C47D;outline-offset:1px;}
 .sft-warning .sft-check{background:#F1F7F4;border-color:#B9D1C7;}
 
-  /* Calculator: keep the app identity and section/results strip accessible while scrolling. */
-  @media (min-width:721px){
-    .hero{position:sticky!important;top:0;z-index:80;}
-    .calc-section .jump-nav{top:76px;z-index:70;}
+  /* ===== Sticky calculator header (Dec 2026) =====
+     overflow-x:hidden on <html>/<body> turned <body> into its own scroll box,
+     which silently disabled position:sticky. overflow-x:clip hides sideways
+     overflow without creating a scroll box, so sticky works again. */
+  @supports (overflow:clip){ html, body{overflow-x:clip!important;} }
+  body.view-calc .hero{
+    position:sticky!important; top:0; z-index:80;
+    padding-top:calc(10px + var(--safe-top))!important; padding-bottom:10px!important;
+    background:rgba(255,255,255,.97)!important;
+    -webkit-backdrop-filter:saturate(180%) blur(12px); backdrop-filter:saturate(180%) blur(12px);
+    box-shadow:0 1px 0 rgba(21,48,61,.08);
   }
-  @media (max-width:720px){
-    .hero{position:sticky!important;top:0;z-index:80;}
-    .calc-section .jump-nav{top:64px;z-index:70;}
+  .calc-section .jump-nav{
+    position:sticky!important; top:var(--hero-h,0px)!important; z-index:70;
+    padding-top:10px!important;
+  }
+  body.view-calc{scroll-padding-top:calc(var(--hero-h,0px) + var(--jump-h,96px) + 12px);}
+  html:has(body.view-calc){scroll-padding-top:calc(var(--hero-h,0px) + var(--jump-h,96px) + 12px);}
+  body.view-calc .calc-panel .section-divider,
+  body.view-calc .calc-panel .card,
+  body.view-calc .calc-panel .readout{scroll-margin-top:calc(var(--hero-h,0px) + var(--jump-h,96px) + 12px)!important;}
+  @media (max-width:760px){
+    body.view-calc .hero{padding-left:16px!important; padding-right:16px!important; align-items:center;}
+    body.view-calc .hero .brand-logo{width:32px; height:32px; border-radius:9px;}
+    body.view-calc .app-title{font-size:18px;}
+    body.view-calc .hero .eyebrow{font-size:9.5px; margin-top:1px;}
   }
 
-  /* Safety Fast: consistent, aligned entry fields. */
-  #panel-safetyfast .sft-warning>.sft-grid{
-    display:grid!important;
-    grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    align-items:end;
-    gap:10px 12px!important;
+  /* ===== Safety Fast: one straight entry column on phones (Dec 2026) ===== */
+  #panel-safetyfast .sft-grid{
+    display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    align-items:end; gap:14px 14px!important; margin:14px 0!important;
   }
-  #panel-safetyfast .sft-warning>.sft-grid>label{
-    display:flex;flex-direction:column;align-items:stretch;min-width:0;
-    min-height:100%;gap:6px;
+  #panel-safetyfast .sft-grid>label{
+    display:flex!important; flex-direction:column; align-items:stretch; gap:6px;
+    min-width:0; margin:0; padding:0!important; border:0!important; background:none!important;
+    font-size:12.5px!important; font-weight:700; color:#244640!important;
   }
-  #panel-safetyfast .sft-warning>.sft-grid>label.sft-wide{grid-column:1/-1;}
-  #panel-safetyfast .sft-warning>.sft-grid>label input,
-  #panel-safetyfast .sft-warning>.sft-grid>label select{width:100%;min-width:0;box-sizing:border-box;}
-  @media(max-width:560px){
-    #panel-safetyfast .sft-warning>.sft-grid{grid-template-columns:1fr!important;}
-    #panel-safetyfast .sft-warning>.sft-grid>label.sft-wide{grid-column:1;}
+  #panel-safetyfast .sft-grid>label.sft-wide,
+  #panel-safetyfast .sft-grid>.sft-more{grid-column:1/-1!important;}
+  #panel-safetyfast .sft-lbl{display:flex; align-items:center; justify-content:space-between; gap:8px; line-height:1.3; min-height:17px;}
+  #panel-safetyfast .sft-lbl b{font-weight:800;}
+  #panel-safetyfast label.sft-required .sft-lbl::after{
+    content:'Required'; flex:0 0 auto; font-size:10px; font-weight:800; letter-spacing:.04em; text-transform:uppercase;
+    color:#8A5A12; background:#FFF3DC; border:1px solid #EBC98A; border-radius:999px; padding:1px 7px;
+  }
+  #panel-safetyfast label.sft-required.is-filled .sft-lbl::after{content:'✓'; color:#176B43; background:#E8F5EE; border-color:#B7DCC6;}
+  #panel-safetyfast .sft-grid input,
+  #panel-safetyfast .sft-grid select,
+  #panel-safetyfast .sft-grid textarea{
+    -webkit-appearance:none; appearance:none; display:block; box-sizing:border-box;
+    width:100%!important; min-width:0; max-width:100%; height:48px; min-height:48px!important; margin:0;
+    padding:0 14px!important; border:1.5px solid #C9D9D5!important; border-radius:10px!important;
+    background-color:#FFFFFF!important; color:#183C37!important;
+    font:inherit; font-size:16px!important; font-weight:500; line-height:1.2; text-align:left;
+    box-shadow:none; outline-offset:1px;
+  }
+  #panel-safetyfast .sft-grid textarea{height:auto; min-height:96px!important; padding:12px 14px!important; resize:vertical; line-height:1.45;}
+  #panel-safetyfast .sft-grid select{
+    padding-right:40px!important; text-overflow:ellipsis; white-space:nowrap; overflow:hidden;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23176B5B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
+    background-repeat:no-repeat!important; background-position:right 14px center!important; background-size:12px 8px!important;
+  }
+  #panel-safetyfast .sft-grid input[type="datetime-local"]{line-height:48px;}
+  #panel-safetyfast .sft-grid input::-webkit-date-and-time-value{text-align:left; margin:0;}
+  #panel-safetyfast .sft-grid input::-webkit-datetime-edit{padding:0;}
+  #panel-safetyfast .sft-grid input::placeholder{color:#8EA19D; font-weight:400;}
+  #panel-safetyfast .sft-grid input:focus,
+  #panel-safetyfast .sft-grid select:focus,
+  #panel-safetyfast .sft-grid textarea:focus{border-color:#287C70!important; outline:3px solid #BFE3DA!important; outline-offset:0!important;}
+  #panel-safetyfast label.sft-required:not(.is-filled) input,
+  #panel-safetyfast label.sft-required:not(.is-filled) select{border-color:#D49A3A!important; background-color:#FFFCF5!important;}
+  #panel-safetyfast .sft-more{margin:0; padding:0 14px; border:1.5px solid #D5E2DE; border-radius:10px; background:#F7FAF9;}
+  #panel-safetyfast .sft-more summary{min-height:46px; display:flex; align-items:center;}
+  #panel-safetyfast .sft-more[open] summary{border-bottom:1px solid #D5E2DE;}
+  #panel-safetyfast .sft-grid-nested{margin:14px 0!important;}
+  #panel-safetyfast .sft-check{margin:8px 0!important; padding:11px 12px; min-height:44px; align-items:center;}
+  #panel-safetyfast .sft-check input{width:22px; height:22px; margin:0!important;}
+  #panel-safetyfast .sft-check{grid-template-columns:22px minmax(0,1fr)!important; gap:11px!important;}
+  #panel-safetyfast .sft-actions .btn-add,#panel-safetyfast .sft-actions .btn-ghost{min-height:46px;}
+  @media (max-width:640px){
+    #panel-safetyfast .sft-grid,
+    #panel-safetyfast .sft-entry{grid-template-columns:minmax(0,1fr)!important; gap:14px!important;}
+    #panel-safetyfast .sft-grid>label,
+    #panel-safetyfast .sft-grid>label.sft-wide,
+    #panel-safetyfast .sft-grid>.sft-more{grid-column:1!important;}
+    #panel-safetyfast .sft-actions{flex-direction:column;}
+    #panel-safetyfast .sft-actions>*{width:100%; flex:0 0 auto;}
   }
 
 </style>
@@ -2708,16 +2801,16 @@
       <h3><span class="num">01</span>Eligibility and pre-fast safety gate</h3>
       <p><b>For clinician-supervised pre-discharge assessment only.</b> This workflow is not a diagnostic prolonged fast. Do not use it to investigate suspected congenital hyperinsulinism or metabolic disease; seek paediatric endocrine/metabolic advice.</p>
       <div class="sft-grid">
-        <label class="sft-required">Infant name / hospital ID<input id="sftPatient" type="text" autocomplete="off" placeholder="Enter identifier"></label>
-        <label class="sft-required">Current weight (kg)<input id="sftWeight" type="number" min="0.1" max="15" step="0.01" inputmode="decimal" placeholder="e.g. 2.45"></label>
-        <label class="sft-required">Postnatal age (hours)<input id="sftAge" type="number" min="0" max="2000" step="1" placeholder="Must be at least 48 hours"></label>
-        <label class="sft-required">Responsible clinician<input id="sftClinician" type="text" autocomplete="off" placeholder="Name"></label>
-        <label class="sft-required sft-wide">Indication<select id="sftIndication"><option value="">Select indication</option><option>Resolved transitional hypoglycaemia / high-risk infant</option><option>Previous IV dextrose requirement, now weaned</option><option>Suspected or confirmed persistent hypoglycaemia — specialist-directed only</option><option>Other — clinician-directed</option></select></label>
-        <label>Planned duration<select id="sftDuration"><option value="6">6 hours</option><option value="8">8 hours</option></select></label>
-        <label>Glucose target<select id="sftTarget"><option value="3.3">Above 3.3 mmol/L (60 mg/dL) — high-risk, no suspected persistent disorder</option><option value="3.9">Above 3.9 mmol/L (70 mg/dL) — suspected/confirmed persistent disorder, specialist-directed</option></select></label>
-        <label>Monitoring schedule<select id="sftInterval"><option value="Baseline, 3-hourly then hourly">Baseline, 3-hourly then hourly</option><option value="Hourly">Hourly</option><option value="2-hourly">2-hourly</option><option value="As prescribed">Other — as prescribed</option></select></label>
-        <label class="sft-required">Last full feed date/time<input id="sftLastFeed" type="datetime-local"></label>
-        <label class="sft-required">Test start date/time<input id="sftStart" type="datetime-local"></label>
+        <label class="sft-required"><span class="sft-lbl">Infant name / hospital ID</span><input id="sftPatient" type="text" autocomplete="off" placeholder="Enter identifier"></label>
+        <label class="sft-required"><span class="sft-lbl">Current weight (kg)</span><input id="sftWeight" type="number" min="0.1" max="15" step="0.01" inputmode="decimal" placeholder="e.g. 2.45"></label>
+        <label class="sft-required"><span class="sft-lbl">Postnatal age (hours)</span><input id="sftAge" type="number" min="0" max="2000" step="1" placeholder="Must be at least 48 hours"></label>
+        <label class="sft-required"><span class="sft-lbl">Responsible clinician</span><input id="sftClinician" type="text" autocomplete="off" placeholder="Name"></label>
+        <label class="sft-required sft-wide"><span class="sft-lbl">Indication</span><select id="sftIndication"><option value="">Select indication</option><option>Resolved transitional hypoglycaemia / high-risk infant</option><option>Previous IV dextrose requirement, now weaned</option><option>Suspected or confirmed persistent hypoglycaemia — specialist-directed only</option><option>Other — clinician-directed</option></select></label>
+        <label><span class="sft-lbl">Planned duration</span><select id="sftDuration"><option value="6">6 hours</option><option value="8">8 hours</option></select></label>
+        <label><span class="sft-lbl">Glucose target</span><select id="sftTarget"><option value="3.3">Above 3.3 mmol/L (60 mg/dL) — high-risk, no suspected persistent disorder</option><option value="3.9">Above 3.9 mmol/L (70 mg/dL) — suspected/confirmed persistent disorder, specialist-directed</option></select></label>
+        <label><span class="sft-lbl">Monitoring schedule</span><select id="sftInterval"><option value="Baseline, 3-hourly then hourly">Baseline, 3-hourly then hourly</option><option value="Hourly">Hourly</option><option value="2-hourly">2-hourly</option><option value="As prescribed">Other — as prescribed</option></select></label>
+        <label class="sft-required"><span class="sft-lbl">Last full feed date/time</span><input id="sftLastFeed" type="datetime-local"></label>
+        <label class="sft-required"><span class="sft-lbl">Test start date/time</span><input id="sftStart" type="datetime-local"></label>
       </div>
       <div class="sft-subhead">All safety checks must be confirmed before starting</div>
       <label class="sft-check"><input type="checkbox" id="sftGate1"><span><b>Eligible:</b> age ≥48 h; no IV dextrose, PN or glucagon in the last 24 h.</span></label>
@@ -2740,16 +2833,16 @@
       <div id="sftAlert" class="sft-alert" role="status" aria-live="assertive" hidden><b id="sftAlertTitle">CHECKPOINT DUE</b><p id="sftAlertText">Perform glucose measurement and clinical review now.</p><button type="button" class="btn-add" id="sftAcknowledge">Acknowledge and record</button><button type="button" class="btn-ghost" id="sftChime">Replay alert</button></div>
       <p class="sft-small">Suggested checkpoint schedule: baseline, 3 hours, then hourly to the selected 6- or 8-hour endpoint. The responsible clinician may prescribe a different interval. Alerts require the app to remain open; do not rely on it as the sole monitoring or alarm system.</p>
       <div class="sft-grid sft-entry">
-        <label>Reading time<input id="sftReadTime" type="datetime-local"></label>
-        <label><b>POC glucose (mmol/L)</b><input id="sftGlucose" type="number" min="0" max="40" step="0.1" inputmode="decimal" placeholder="Enter glucose" required></label>
-        <label>Clinical status<select id="sftSymptoms"><option value="Asymptomatic">Well / no symptoms</option><option value="Autonomic signs: jitteriness, sweating, pallor or tachycardia">Jittery / sweating / pallor / tachycardia</option><option value="Neuroglycopenic signs: lethargy, hypotonia, weak cry or poor responsiveness">Lethargy / hypotonia / weak cry</option><option value="Apnoea / cyanosis / hypothermia">Apnoea / cyanosis / hypothermia</option><option value="Seizure / altered consciousness">Seizure / altered consciousness</option><option value="Other clinical concern">Other concern</option></select></label>
+        <label><span class="sft-lbl">Reading time</span><input id="sftReadTime" type="datetime-local"></label>
+        <label><span class="sft-lbl"><b>POC glucose (mmol/L)</b></span><input id="sftGlucose" type="number" min="0" max="40" step="0.1" inputmode="decimal" placeholder="Enter glucose" required></label>
+        <label><span class="sft-lbl">Clinical status</span><select id="sftSymptoms"><option value="Asymptomatic">Well / no symptoms</option><option value="Autonomic signs: jitteriness, sweating, pallor or tachycardia">Jittery / sweating / pallor / tachycardia</option><option value="Neuroglycopenic signs: lethargy, hypotonia, weak cry or poor responsiveness">Lethargy / hypotonia / weak cry</option><option value="Apnoea / cyanosis / hypothermia">Apnoea / cyanosis / hypothermia</option><option value="Seizure / altered consciousness">Seizure / altered consciousness</option><option value="Other clinical concern">Other concern</option></select></label>
         <details class="sft-more sft-wide"><summary>Optional observations and comments</summary><div class="sft-grid sft-grid-nested">
-          <label>Laboratory glucose<input id="sftLabGlucose" type="number" min="0" max="40" step="0.1" placeholder="mmol/L"></label>
-          <label>BOHB<input id="sftKetones" type="number" min="0" max="20" step="0.1" placeholder="mmol/L"></label>
-          <label>Heart rate<input id="sftHR" type="number" min="0" max="300" step="1" placeholder="bpm"></label>
-          <label>Respiratory rate<input id="sftRR" type="number" min="0" max="200" step="1" placeholder="/min"></label>
-          <label>Temperature<input id="sftTemp" type="number" min="30" max="43" step="0.1" placeholder="°C"></label>
-          <label>Action / comments<input id="sftAction" type="text" placeholder="Sample sent, clinician notified…"></label>
+          <label><span class="sft-lbl">Laboratory glucose</span><input id="sftLabGlucose" type="number" min="0" max="40" step="0.1" placeholder="mmol/L"></label>
+          <label><span class="sft-lbl">BOHB</span><input id="sftKetones" type="number" min="0" max="20" step="0.1" placeholder="mmol/L"></label>
+          <label><span class="sft-lbl">Heart rate</span><input id="sftHR" type="number" min="0" max="300" step="1" placeholder="bpm"></label>
+          <label><span class="sft-lbl">Respiratory rate</span><input id="sftRR" type="number" min="0" max="200" step="1" placeholder="/min"></label>
+          <label><span class="sft-lbl">Temperature</span><input id="sftTemp" type="number" min="30" max="43" step="0.1" placeholder="°C"></label>
+          <label><span class="sft-lbl">Action / comments</span><input id="sftAction" type="text" placeholder="Sample sent, clinician notified…"></label>
         </div></details>
       </div>
       <div class="sft-actions"><button type="button" class="btn-add" id="sftAddReading">Save this observation</button><button type="button" class="btn-ghost" id="sftStopNow">Emergency stop / critical sample</button></div>
@@ -2759,11 +2852,12 @@
     <div class="card">
       <h3><span class="num">03</span>Completion, outcome and printable report</h3>
       <div class="sft-grid">
-        <label>Test stop / completion date-time<input id="sftStop" type="datetime-local"></label>
-        <label>Outcome<select id="sftOutcome"><option value="">Not yet assessed</option><option value="Pass">Pass — clinician confirms planned duration and target achieved</option><option value="Fail">Fail — target not maintained / rescue intervention required</option><option value="Aborted">Aborted — symptoms, instability or clinician decision</option></select></label>
-        <label class="sft-wide">Plan after test / follow-up<textarea id="sftFollowup" rows="3" placeholder="Feeding plan, investigations, endocrine/metabolic review, discharge plan…"></textarea></label>
+        <label><span class="sft-lbl">Test stop / completion date-time</span><input id="sftStop" type="datetime-local"></label>
+        <label><span class="sft-lbl">Outcome</span><select id="sftOutcome"><option value="">Not yet assessed</option><option value="Pass">Pass — clinician confirms planned duration and target achieved</option><option value="Fail">Fail — target not maintained / rescue intervention required</option><option value="Aborted">Aborted — symptoms, instability or clinician decision</option></select></label>
+        <label class="sft-wide"><span class="sft-lbl">Plan after test / follow-up</span><textarea id="sftFollowup" rows="3" placeholder="Feeding plan, investigations, endocrine/metabolic review, discharge plan…"></textarea></label>
       </div>
-      <label class="sft-check"><input type="checkbox" id="sftIntervention"><span>Rescue feed, IV glucose, glucagon or other intervention occurred</span></label>\n      <div class="sft-actions"><button type="button" class="btn-add" id="sftSaveOutcome">Save outcome</button><button type="button" class="btn-ghost" id="sftExport">Download Word chart (.doc)</button><button type="button" class="btn-ghost" id="sftExportCSV">Download CSV</button></div>
+      <label class="sft-check"><input type="checkbox" id="sftIntervention"><span>Rescue feed, IV glucose, glucagon or other intervention occurred</span></label>
+      <div class="sft-actions"><button type="button" class="btn-add" id="sftSaveOutcome">Save outcome</button><button type="button" class="btn-ghost" id="sftExport">Download Word chart (.doc)</button><button type="button" class="btn-ghost" id="sftExportCSV">Download CSV</button></div>
       <p class="sft-small" id="sftOutcomeStatus" aria-live="polite">Outcome not recorded.</p>
       <div class="callout coral"><b>Critical result / symptoms:</b> stop the fast and assess immediately. Obtain confirmatory laboratory plasma glucose and a critical sample when indicated and feasible, but never delay urgent feeding or treatment to obtain samples. The critical sample and rescue plan must follow the local neonatal hypoglycaemia protocol and specialist advice.</div>
       <p class="sft-small">The app provides prompts and records only; it does not prescribe treatment or replace direct clinical observation, the hospital alarm system or the approved medical record. Data are stored locally in this browser. Export and upload/print the chart according to unit policy.</p>
@@ -5886,38 +5980,6 @@
   #secHypo .pw-table td, #secHypo .pw-table th{color:#E5EFEC !important;}
   #secElbw .pw-card small, #secRefeed .pw-card small, #secHypo .pw-card small{color:#D0E0DB !important;}
 
-  /* Safety Fast Test — isolated library module */
-  .sft-warning{border-left:4px solid #C47B35;}
-  .sft-subhead{font-weight:800;color:#174E45;margin:18px 0 8px;padding-bottom:6px;border-bottom:1px solid #C9D9D5;}
-  .sft-calc{background:#EAF4F1;border:1px solid #9FC8BE;color:#183C37;border-radius:9px;padding:10px 12px;font-weight:650;margin:12px 0;}
-  .sft-timer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0;}
-  .sft-timer-grid>div{background:#EAF2F8;border:1px solid #B8CCDC;border-radius:10px;padding:12px;color:#173B59;}
-  .sft-timer-grid small{display:block;font-size:11px;color:#38566B;font-weight:700;text-transform:uppercase;}
-  .sft-timer-grid strong{display:block;font-size:20px;margin-top:5px;color:#123D61;font-variant-numeric:tabular-nums;}
-  .sft-alert{background:#FFF1D6;border:2px solid #B45309;color:#663A08;padding:14px;border-radius:10px;margin:12px 0;}
-  .sft-alert[hidden]{display:none;}
-  .sft-alert p{color:#663A08;margin:6px 0 10px;}
-  .sft-table{min-width:1050px;}
-  .sft-table .sft-low{background:#FDE8E7;color:#9B2C24;font-weight:800;}
-  .sft-check{color:#244640!important;line-height:1.45;}
-  @media(max-width:640px){.sft-timer-grid{grid-template-columns:1fr;}.sft-timer-grid strong{font-size:18px;}}
-
-  .sft-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0;}
-  .sft-grid label{display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:700;color:#244640;}
-  .sft-grid input,.sft-grid select,.sft-grid textarea{width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1px solid #C9D9D5;border-radius:9px;background:#fff;color:#183C37;font:inherit;font-size:15px;}
-  .sft-grid textarea{min-height:80px;}
-  .sft-wide{grid-column:1/-1;}
-  .sft-check{display:flex;align-items:flex-start;gap:9px;margin:12px 0;font-size:13px;color:#244640;}
-  .sft-check input{width:18px;height:18px;flex:0 0 18px;margin-top:1px;}
-  .sft-actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;}
-  .sft-small{font-size:12px!important;color:#647873!important;line-height:1.5;}
-  .sft-table{width:100%;border-collapse:collapse;min-width:650px;font-size:12px;}
-  .sft-table th,.sft-table td{padding:9px 8px;border-bottom:1px solid #DCE7E4;text-align:left;vertical-align:top;color:#244640;}
-  .sft-table th{background:#F0F6F4;font-weight:800;}
-  .sft-table .sft-low{color:#A33B2E;font-weight:800;}
-  .sft-table button{border:1px solid #D6E1DE;background:#fff;border-radius:7px;padding:5px 8px;color:#A33B2E;}
-  @media(max-width:640px){.sft-grid{grid-template-columns:1fr;}.sft-wide{grid-column:auto;}.sft-actions>*{flex:1;}}
-
   /* Flowcharts: consistent high-contrast light surfaces and readable action points. */
   .flow-card{border:1px solid #D8E5E1;background:#FFFFFF;}
   .flow-intro{color:#405B55!important;font-weight:600;}
@@ -6628,8 +6690,18 @@
     }
   }
 
+  (function watchStickyHeader(){
+    const go = () => { try { updateJumpHeight(); } catch (e) {} };
+    document.body.classList.toggle('view-calc', (window.__view || 'calc') === 'calc');
+    if ('ResizeObserver' in window) { const ro = new ResizeObserver(go); ['.hero', '#jumpNav'].forEach(q => { const el = document.querySelector(q); if (el) ro.observe(el); }); }
+    window.addEventListener('resize', go); window.addEventListener('orientationchange', go);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
+    go();
+  })();
   function updateJumpHeight(){
     const nav = document.getElementById('jumpNav');
+    const hero = document.querySelector('.hero');
+    if (hero) document.documentElement.style.setProperty('--hero-h', hero.offsetHeight + 'px');
     if (nav) document.documentElement.style.setProperty('--jump-h', nav.offsetHeight + 'px');
   }
 
@@ -6745,7 +6817,9 @@
   function sftFmtElapsed(ms){const m=Math.floor(ms/60000),h=Math.floor(m/60);return h+'h '+String(m%60).padStart(2,'0')+'m';}
   function sftDurationMs(){return Number(sftData.plan.duration||6)*3600000;}
   function sftCheckpoints(){const total=Number(sftData.plan.duration||6),a=[3];for(let h=4;h<=total;h++)a.push(h);return a.filter(h=>h<=total);}
+  function sftMarkFilled(){document.querySelectorAll('#panel-safetyfast label.sft-required').forEach(l=>{const f=l.querySelector('input,select,textarea');l.classList.toggle('is-filled',!!(f&&String(f.value).trim()));});}
   function sftPlanValid(){
+    try{sftMarkFilled();}catch(e){}
     const age=Number(sftVal('sftAge')),wt=Number(sftVal('sftWeight'));
     const gates=['sftGate1','sftGate2','sftGate3','sftGate4','sftApproved'].every(id=>document.getElementById(id)?.checked);
     const valid=!!sftVal('sftPatient').trim()&&!!sftVal('sftClinician').trim()&&!!sftVal('sftIndication')&&age>=48&&wt>0&&!!sftVal('sftLastFeed')&&!!sftVal('sftStart')&&gates;
@@ -6887,6 +6961,7 @@
     opts = opts || {};
     if (!['calc','growth','lib'].includes(v)) v = 'calc';
     window.__view = v;
+    document.body.classList.toggle('view-calc', v === 'calc');
     const calc = document.getElementById('calcTop');
     const lib = document.querySelector('.lib-section');
     const growth = document.getElementById('growthView');
