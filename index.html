@@ -1467,60 +1467,82 @@
   }
 
 
-  /* ===== Metabolic bone disease: step-by-step layout (Dec 2026) ===== */
-  #panel-mbd .card{scroll-margin-top:12px;}
-  body #panel-mbd .mbd-lead{margin:0 0 14px;font-size:14px;color:#344A54!important;}
-  #panel-mbd .mbd-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 12px;}
-  #panel-mbd .mbd-step{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:76px;padding:10px 11px;border:1px solid #CADBD6;border-radius:12px;background:#F4F8F7;text-align:left;cursor:pointer;font:inherit;color:#153B35;}
-  #panel-mbd .mbd-step:active{background:#E6F1EE;}
-  #panel-mbd .mbd-step-n{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#176B60;color:#fff;font-weight:800;font-size:12.5px;}
-  #panel-mbd .mbd-step-t{font-weight:800;font-size:14px;color:#153B35;margin-top:4px;}
-  #panel-mbd .mbd-step-s{font-size:11.5px;color:#52616B;line-height:1.3;}
-  @media(max-width:520px){#panel-mbd .mbd-steps{grid-template-columns:repeat(2,minmax(0,1fr));}}
-  body #panel-mbd .mbd-caution{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#FDF6E8;border:1px solid #EED7A8;color:#5A4114!important;font-size:12.5px;line-height:1.45;}
-  #panel-mbd .mbd-phase > h3 .num{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 6px;border-radius:50%;background:#176B60;color:#fff!important;font-size:12.5px;font-weight:800;margin-right:10px;vertical-align:middle;}
-  #panel-mbd .mbd-block{margin:12px 0;}
-  body #panel-mbd .mbd-label{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1F6E65!important;margin-bottom:5px;}
-  #panel-mbd .mbd-block ul{margin:0;padding-left:20px;}
-  #panel-mbd .mbd-block li{margin:3px 0;}
-  #panel-mbd .mbd-block p{margin:0;}
-  #panel-mbd .mbd-decide{margin:14px 0 6px;padding:12px 14px;border:1.5px solid #E2C27F;border-radius:12px;background:#FFFBF2;}
-  body #panel-mbd .mbd-q{font-weight:800;font-size:14.5px;color:#5A4114!important;margin-bottom:6px;}
-  #panel-mbd .mbd-triggers{margin:0 0 10px;padding-left:20px;}
-  #panel-mbd .mbd-triggers li{margin:3px 0;}
-  #panel-mbd .mbd-branches{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-  #panel-mbd .mbd-branch{padding:9px 11px;border-radius:10px;border:1px solid;}
-  #panel-mbd .mbd-branch p{margin:2px 0 0;font-size:13px;}
-  #panel-mbd .mbd-yes{background:#FCEFD8;border-color:#E2B967;}
-  body #panel-mbd .mbd-yes b{color:#6B4710!important;}
-  #panel-mbd .mbd-no{background:#EEF5F3;border-color:#C6DAD4;}
-  body #panel-mbd .mbd-no b{color:#1F5A52!important;}
-  #panel-mbd .mbd-more{margin-top:10px;border:1px solid #DCE7E4;border-radius:10px;padding:0 12px;background:#FAFCFB;}
-  #panel-mbd .mbd-more summary{cursor:pointer;font-size:13px;font-weight:700;color:#1F6E65;min-height:42px;display:flex;align-items:center;}
-  #panel-mbd .mbd-more p{margin:0 0 10px;font-size:13px;}
-  #panel-mbd .mbd-checklist{margin:6px 0 0;padding:0;list-style:none;counter-reset:mbdc;}
-  #panel-mbd .mbd-checklist li{position:relative;padding:9px 10px 9px 40px;margin:6px 0;border:1px solid #DCE7E4;border-radius:10px;background:#F8FBFA;counter-increment:mbdc;}
-  #panel-mbd .mbd-checklist li::before{content:counter(mbdc);position:absolute;left:10px;top:9px;width:22px;height:22px;border-radius:50%;background:#E1EFEB;color:#176B60;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;}
-  #panel-mbd .mbd-formula{padding:11px 12px;border-radius:10px;background:#F4F8F7;border:1px solid #DCE7E4;}
-  #panel-mbd .mbd-formula .mono{font-size:13px;margin:2px 0 6px;overflow-wrap:anywhere;}
-  body #panel-mbd .mbd-note{margin:0 0 10px;font-size:13px;color:#40515D!important;}
-  #panel-mbd .mbd-paths{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-  #panel-mbd .mbd-path{padding:12px 13px;border-radius:12px;border:1px solid;border-top-width:4px;}
-  #panel-mbd .mbd-calc{background:#F2F6FC;border-color:#C9D6EA;border-top-color:#3E6DB5;}
-  #panel-mbd .mbd-phos{background:#F1F8F5;border-color:#C6DDD4;border-top-color:#287C70;}
-  body #panel-mbd .mbd-path-test{font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-size:13px;font-weight:700;color:#18333D!important;}
-  body #panel-mbd .mbd-path-name{font-weight:800;font-size:15px;margin:2px 0 8px;}
-  body #panel-mbd .mbd-calc .mbd-path-name{color:#2B528C!important;}
-  body #panel-mbd .mbd-phos .mbd-path-name{color:#1F6E65!important;}
-  #panel-mbd .mbd-path p{margin:0;font-size:13.5px;}
-  #panel-mbd .mbd-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-  #panel-mbd .mbd-stop{padding:11px 12px;border-radius:10px;background:#F1F8F5;border:1px solid #C6DDD4;}
-  #panel-mbd .callout{margin-top:14px;}
+  /* ===== Step-by-step library topics: metabolic bone disease and refeeding (Dec 2026) ===== */
+  :is(#panel-mbd,#panel-refeed) .card{scroll-margin-top:12px;}
+  body :is(#panel-mbd,#panel-refeed) .mbd-lead{margin:0 0 14px;font-size:14px;color:#344A54!important;}
+  :is(#panel-mbd,#panel-refeed) .mbd-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 12px;}
+  :is(#panel-mbd,#panel-refeed) .mbd-step{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:76px;padding:10px 11px;border:1px solid #CADBD6;border-radius:12px;background:#F4F8F7;text-align:left;cursor:pointer;font:inherit;color:#153B35;}
+  :is(#panel-mbd,#panel-refeed) .mbd-step:active{background:#E6F1EE;}
+  :is(#panel-mbd,#panel-refeed) .mbd-step-n{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#176B60;color:#fff;font-weight:800;font-size:12.5px;}
+  :is(#panel-mbd,#panel-refeed) .mbd-step-t{font-weight:800;font-size:14px;color:#153B35;margin-top:4px;}
+  :is(#panel-mbd,#panel-refeed) .mbd-step-s{font-size:11.5px;color:#52616B;line-height:1.3;}
+  @media(max-width:520px){:is(#panel-mbd,#panel-refeed) .mbd-steps{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  body :is(#panel-mbd,#panel-refeed) .mbd-caution{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#FDF6E8;border:1px solid #EED7A8;color:#5A4114!important;font-size:12.5px;line-height:1.45;}
+  :is(#panel-mbd,#panel-refeed) .mbd-phase > h3 .num{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 6px;border-radius:50%;background:#176B60;color:#fff!important;font-size:12.5px;font-weight:800;margin-right:10px;vertical-align:middle;}
+  :is(#panel-mbd,#panel-refeed) .mbd-block{margin:12px 0;}
+  body :is(#panel-mbd,#panel-refeed) .mbd-label{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1F6E65!important;margin-bottom:5px;}
+  :is(#panel-mbd,#panel-refeed) .mbd-block ul{margin:0;padding-left:20px;}
+  :is(#panel-mbd,#panel-refeed) .mbd-block li{margin:3px 0;}
+  :is(#panel-mbd,#panel-refeed) .mbd-block p{margin:0;}
+  :is(#panel-mbd,#panel-refeed) .mbd-decide{margin:14px 0 6px;padding:12px 14px;border:1.5px solid #E2C27F;border-radius:12px;background:#FFFBF2;}
+  body :is(#panel-mbd,#panel-refeed) .mbd-q{font-weight:800;font-size:14.5px;color:#5A4114!important;margin-bottom:6px;}
+  :is(#panel-mbd,#panel-refeed) .mbd-triggers{margin:0 0 10px;padding-left:20px;}
+  :is(#panel-mbd,#panel-refeed) .mbd-triggers li{margin:3px 0;}
+  :is(#panel-mbd,#panel-refeed) .mbd-branches{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  :is(#panel-mbd,#panel-refeed) .mbd-branch{padding:9px 11px;border-radius:10px;border:1px solid;}
+  :is(#panel-mbd,#panel-refeed) .mbd-branch p{margin:2px 0 0;font-size:13px;}
+  :is(#panel-mbd,#panel-refeed) .mbd-yes{background:#FCEFD8;border-color:#E2B967;}
+  body :is(#panel-mbd,#panel-refeed) .mbd-yes b{color:#6B4710!important;}
+  :is(#panel-mbd,#panel-refeed) .mbd-no{background:#EEF5F3;border-color:#C6DAD4;}
+  body :is(#panel-mbd,#panel-refeed) .mbd-no b{color:#1F5A52!important;}
+  :is(#panel-mbd,#panel-refeed) .mbd-more{margin-top:10px;border:1px solid #DCE7E4;border-radius:10px;padding:0 12px;background:#FAFCFB;}
+  :is(#panel-mbd,#panel-refeed) .mbd-more summary{cursor:pointer;font-size:13px;font-weight:700;color:#1F6E65;min-height:42px;display:flex;align-items:center;}
+  :is(#panel-mbd,#panel-refeed) .mbd-more p{margin:0 0 10px;font-size:13px;}
+  :is(#panel-mbd,#panel-refeed) .mbd-checklist{margin:6px 0 0;padding:0;list-style:none;counter-reset:mbdc;}
+  :is(#panel-mbd,#panel-refeed) .mbd-checklist li{position:relative;padding:9px 10px 9px 40px;margin:6px 0;border:1px solid #DCE7E4;border-radius:10px;background:#F8FBFA;counter-increment:mbdc;}
+  :is(#panel-mbd,#panel-refeed) .mbd-checklist li::before{content:counter(mbdc);position:absolute;left:10px;top:9px;width:22px;height:22px;border-radius:50%;background:#E1EFEB;color:#176B60;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;}
+  :is(#panel-mbd,#panel-refeed) .mbd-formula{padding:11px 12px;border-radius:10px;background:#F4F8F7;border:1px solid #DCE7E4;}
+  :is(#panel-mbd,#panel-refeed) .mbd-formula .mono{font-size:13px;margin:2px 0 6px;overflow-wrap:anywhere;}
+  body :is(#panel-mbd,#panel-refeed) .mbd-note{margin:0 0 10px;font-size:13px;color:#40515D!important;}
+  :is(#panel-mbd,#panel-refeed) .mbd-paths{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  :is(#panel-mbd,#panel-refeed) .mbd-path{padding:12px 13px;border-radius:12px;border:1px solid;border-top-width:4px;}
+  :is(#panel-mbd,#panel-refeed) .mbd-calc{background:#F2F6FC;border-color:#C9D6EA;border-top-color:#3E6DB5;}
+  :is(#panel-mbd,#panel-refeed) .mbd-phos{background:#F1F8F5;border-color:#C6DDD4;border-top-color:#287C70;}
+  body :is(#panel-mbd,#panel-refeed) .mbd-path-test{font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-size:13px;font-weight:700;color:#18333D!important;}
+  body :is(#panel-mbd,#panel-refeed) .mbd-path-name{font-weight:800;font-size:15px;margin:2px 0 8px;}
+  body :is(#panel-mbd,#panel-refeed) .mbd-calc .mbd-path-name{color:#2B528C!important;}
+  body :is(#panel-mbd,#panel-refeed) .mbd-phos .mbd-path-name{color:#1F6E65!important;}
+  :is(#panel-mbd,#panel-refeed) .mbd-path p{margin:0;font-size:13.5px;}
+  :is(#panel-mbd,#panel-refeed) .mbd-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  :is(#panel-mbd,#panel-refeed) .mbd-stop{padding:11px 12px;border-radius:10px;background:#F1F8F5;border:1px solid #C6DDD4;}
+  :is(#panel-mbd,#panel-refeed) .callout{margin-top:14px;}
   @media(max-width:640px){
-    #panel-mbd .mbd-paths,#panel-mbd .mbd-cols{grid-template-columns:1fr;}
-    #panel-mbd .mbd-cols{gap:0;}
+    :is(#panel-mbd,#panel-refeed) .mbd-paths,:is(#panel-mbd,#panel-refeed) .mbd-cols{grid-template-columns:1fr;}
+    :is(#panel-mbd,#panel-refeed) .mbd-cols{gap:0;}
   }
-  @media(max-width:380px){#panel-mbd .mbd-branches{grid-template-columns:1fr;}}
+  @media(max-width:380px){:is(#panel-mbd,#panel-refeed) .mbd-branches{grid-template-columns:1fr;}}
+
+  #panel-refeed .rf-ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 14px;}
+  #panel-refeed .rf-rung{padding:9px 10px;border-radius:10px;border:1px solid;border-left-width:4px;}
+  #panel-refeed .rf-rung p{margin:2px 0 0;font-size:12.5px;line-height:1.4;}
+  #panel-refeed .rf-mild{background:#FFFBF0;border-color:#EBDDB5;border-left-color:#E2B967;}
+  #panel-refeed .rf-mod{background:#FDF4E4;border-color:#E9CFA0;border-left-color:#D9952F;}
+  #panel-refeed .rf-sev{background:#FCEEEA;border-color:#EDC6BC;border-left-color:#C9573F;}
+  body #panel-refeed .rf-mild b{color:#6B5210!important;}
+  body #panel-refeed .rf-mod b{color:#7A4A0E!important;}
+  body #panel-refeed .rf-sev b{color:#7A2E1E!important;}
+  #panel-refeed .rf-lyte{margin:12px 0;padding:12px;border:1px solid #DCE7E4;border-radius:12px;background:#FAFCFB;}
+  body #panel-refeed .rf-lyte-h{font-weight:800;font-size:15px;color:#18333D!important;margin-bottom:8px;}
+  #panel-refeed .rf-tier{padding:9px 11px;margin:7px 0 0;border-radius:10px;border:1px solid;border-left-width:4px;}
+  #panel-refeed .rf-tier p{margin:5px 0 0;font-size:13.5px;line-height:1.45;}
+  #panel-refeed .rf-tier-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;}
+  #panel-refeed .rf-chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.03em;background:#fff;border:1px solid currentColor;}
+  #panel-refeed .rf-mild .rf-chip{color:#6B5210;}
+  #panel-refeed .rf-mod .rf-chip{color:#7A4A0E;}
+  #panel-refeed .rf-sev .rf-chip{color:#7A2E1E;}
+  body #panel-refeed .rf-range{font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-size:13px;font-weight:700;color:#18333D!important;}
+  #panel-refeed .callout{margin-top:12px;}
+  @media(max-width:640px){#panel-refeed .rf-ladder{grid-template-columns:1fr;}}
 
   /* ===== Safety Fast: one straight entry column on phones (Dec 2026) ===== */
   #panel-safetyfast .sft-grid{
@@ -2740,54 +2762,122 @@
 
   <!-- REFEEDING SYNDROME -->
   <div class="panel" id="panel-refeed">
-<div class="card flow-card" id="flow-refeed">
-  <h3><span class="num">00</span>Refeeding syndrome — action sequence</h3>
-  <p class="flow-intro">For at-risk preterm/IUGR infants receiving early nutrition. Follow local electrolyte replacement and PN prescribing policy.</p>
-  <div class="action-sequence">
-    <div class="action-box"><span class="action-number">1</span><div><b>IDENTIFY RISK</b><p>Preterm/VLBW infant with IUGR, placental insufficiency or poor antenatal growth.</p><em>Flag for refeeding-risk monitoring before starting PN.</em></div></div>
-    <div class="action-box"><span class="action-number">2</span><div><b>CHECK BASELINE</b><p>Around 24 hours: phosphate, potassium, magnesium, calcium and fluid balance.</p><em>Document baseline and arrange serial checks. Review PN amino-acid and mineral delivery together.</em></div></div>
-    <div class="action-box"><span class="action-number">3</span><div><b>REVIEW THE TREND</b><p>Are phosphate, potassium and magnesium stable?</p><em>If stable: continue planned nutrition and monitoring. If falling/low: grade severity, review renal function and fluid status, and pause further amino-acid escalation.</em></div></div>
-    <div class="action-box"><span class="action-number">4</span><div><b>CORRECT ABNORMALITIES</b><p>Mild: adjust PN amino acids/minerals and consider enteral replacement. Moderate: consider IV phosphate when clinically indicated. Severe or symptomatic: urgent senior review and monitored IV correction.</p><em>Use the dosing guidance below and local protocol. Check calcium, potassium, renal function and infusion compatibility; avoid rapid or unmonitored IV replacement.</em></div></div>
-    <div class="action-box"><span class="action-number">5</span><div><b>REASSESS & DOCUMENT</b><p>Repeat electrolytes and assess clinical response after intervention.</p><em>Record the response, next blood-test time and responsible clinician. Continue close monitoring until stable.</em></div></div>
-  </div>
-  <p class="flow-caution">Decision aid only. Sampling frequency and replacement doses must follow the approved local protocol.</p>
+<div class="card mbd-overview">
+  <h3><span class="num">00</span>Refeeding syndrome: the four steps</h3>
+  <p class="mbd-lead">For at-risk preterm/IUGR infants receiving early nutrition. Follow local electrolyte replacement and PN prescribing policy.</p>
+  <nav class="mbd-steps" aria-label="Refeeding syndrome steps">
+    <button type="button" class="mbd-step" data-mbd-jump="rf-screen"><span class="mbd-step-n">1</span><span class="mbd-step-t">Screen</span><span class="mbd-step-s">Who is at risk</span></button>
+    <button type="button" class="mbd-step" data-mbd-jump="rf-workup"><span class="mbd-step-n">2</span><span class="mbd-step-t">Workup</span><span class="mbd-step-s">Baseline at 24 h</span></button>
+    <button type="button" class="mbd-step" data-mbd-jump="rf-treat"><span class="mbd-step-n">3</span><span class="mbd-step-t">Treat</span><span class="mbd-step-s">Grade and correct</span></button>
+    <button type="button" class="mbd-step" data-mbd-jump="rf-monitor"><span class="mbd-step-n">4</span><span class="mbd-step-t">Monitor</span><span class="mbd-step-s">Trend and reassess</span></button>
+  </nav>
+  <p class="mbd-caution">Decision aid only. Sampling frequency and replacement doses must follow the approved local protocol.</p>
 </div>
-    <div class="card">
-      <h3><span class="num">01</span>What it is, and who's at risk</h3>
-      <p>Neonatal refeeding-like syndrome mirrors the adult/paediatric picture: a cluster of fluid and electrolyte disturbances — hypophosphatemia (the hallmark), often with hypokalemia, hypomagnesemia, hyperglycemia, and sodium/fluid imbalance — triggered when parenteral nutrition delivers amino acids and energy faster than a nutritionally depleted infant can safely handle. Risk is highest in intrauterine growth-restricted (IUGR) preterm infants, particularly those born after placental insufficiency, who start with inadequate mineral stores. Fatal outcomes haven't been reported in the VLBW population specifically, but the metabolic disturbance itself is common and preventable with planned monitoring.</p>
+
+<div class="card mbd-phase" id="rf-screen">
+  <h3><span class="num">01</span>Screen</h3>
+  <div class="mbd-block">
+    <div class="mbd-label">Who is at risk</div>
+    <ul>
+      <li>Preterm/VLBW infant with IUGR, placental insufficiency or poor antenatal growth.</li>
+    </ul>
+  </div>
+  <div class="mbd-block mbd-stop">
+    <div class="mbd-label">Action</div>
+    <p>Flag for refeeding-risk monitoring before starting PN.</p>
+  </div>
+  <details class="mbd-more"><summary>What refeeding syndrome is</summary>
+    <p>Neonatal refeeding-like syndrome mirrors the adult/paediatric picture: a cluster of fluid and electrolyte disturbances — hypophosphatemia (the hallmark), often with hypokalemia, hypomagnesemia, hyperglycemia, and sodium/fluid imbalance — triggered when parenteral nutrition delivers amino acids and energy faster than a nutritionally depleted infant can safely handle. Risk is highest in intrauterine growth-restricted (IUGR) preterm infants, particularly those born after placental insufficiency, who start with inadequate mineral stores. Fatal outcomes haven't been reported in the VLBW population specifically, but the metabolic disturbance itself is common and preventable with planned monitoring.</p>
+  </details>
+</div>
+
+<div class="card mbd-phase" id="rf-workup">
+  <h3><span class="num">02</span>Workup</h3>
+  <ol class="mbd-checklist">
+    <li>Baseline electrolytes, phosphate, potassium, magnesium and calcium, plus fluid balance, around 24h of life — ideally before the next PN prescription is written.</li>
+    <li>Document baseline and arrange serial checks.</li>
+    <li>Review PN amino-acid and mineral delivery together.</li>
+  </ol>
+  <div class="mbd-decide">
+    <div class="mbd-q">Are phosphate, potassium and magnesium stable?</div>
+    <div class="mbd-branches">
+      <div class="mbd-branch mbd-no"><b>Stable</b><p>Continue planned nutrition and monitoring.</p></div>
+      <div class="mbd-branch mbd-yes"><b>Falling or low</b><p>Grade severity (step 3), review renal function and fluid status, and pause further amino-acid escalation.</p></div>
     </div>
-    <div class="card">
-      <h3><span class="num">02</span>Monitoring in at-risk infants</h3>
+  </div>
+</div>
+
+<div class="card mbd-phase" id="rf-treat">
+  <h3><span class="num">03</span>Grade and treat</h3>
+  <div class="rf-ladder">
+    <div class="rf-rung rf-mild"><b>Mild</b><p>Adjust PN amino acids/minerals and consider enteral replacement.</p></div>
+    <div class="rf-rung rf-mod"><b>Moderate</b><p>Consider IV phosphate when clinically indicated.</p></div>
+    <div class="rf-rung rf-sev"><b>Severe or symptomatic</b><p>Urgent senior review and monitored IV correction.</p></div>
+  </div>
+
+  <div class="rf-lyte">
+    <div class="rf-lyte-h">Hypophosphatemia</div>
+    <div class="rf-tier rf-mild">
+      <div class="rf-tier-h"><span class="rf-chip">Mild</span><span class="rf-range">2.5–4 mg/dL (0.8–1.3 mmol/L)</span></div>
+      <p>Restrict PN amino acids to 3 g/kg/day; recheck full electrolytes/Mg/phosphate before any further advance; increase PN phosphate and lower the Ca:P molar ratio toward 0.8–1:1 (reduce PN calcium if serum calcium is elevated — hypercalcaemia with hypophosphataemia signals phosphate deficit); enteral sodium phosphate 0.5 mmol/kg/day, titrating up to 2 mmol/kg/day.</p>
+    </div>
+    <div class="rf-tier rf-mod">
+      <div class="rf-tier-h"><span class="rf-chip">Moderate</span><span class="rf-range">1.5–2.5 mg/dL (0.5–0.8 mmol/L)</span></div>
+      <p>Same PN adjustments, plus consider IV sodium or potassium phosphate if there's clinical concern for evolving refeeding-like syndrome and phosphate is trending down on consecutive checks.</p>
+    </div>
+    <div class="rf-tier rf-sev">
+      <div class="rf-tier-h"><span class="rf-chip">Severe</span><span class="rf-range">&lt;1.5 mg/dL (&lt;0.5 mmol/L)</span></div>
+      <p>Sodium phosphate 0.25 mmol/kg IV once, or potassium phosphate 0.18 mmol/kg IV once. Potassium phosphate contains aluminium — reserve for when sodium phosphate is undesirable on the labs, and use discretion with potassium in renal impairment.</p>
+    </div>
+  </div>
+
+  <div class="rf-lyte">
+    <div class="rf-lyte-h">Hypokalemia</div>
+    <div class="rf-tier rf-mild">
+      <div class="rf-tier-h"><span class="rf-chip">Mild</span><span class="rf-range">2.5–3.1 mmol/L</span></div>
+      <p>Adjust PN potassium as tolerated; enteral potassium chloride 0.5–1 mEq/kg/day (may increase as tolerated).</p>
+    </div>
+    <div class="rf-tier rf-sev">
+      <div class="rf-tier-h"><span class="rf-chip">Moderate/severe</span><span class="rf-range">&lt;2.5 mmol/L</span></div>
+      <p>IV potassium chloride 0.5–1 mEq/kg once (use discretion in renal impairment).</p>
+    </div>
+  </div>
+
+  <div class="rf-lyte">
+    <div class="rf-lyte-h">Hypomagnesemia</div>
+    <div class="rf-tier rf-sev">
+      <div class="rf-tier-h"><span class="rf-range">&lt;1.5 mg/dL (&lt;0.62 mmol/L)</span></div>
+      <p>IV magnesium sulfate 0.4 mEq/kg once; no standard enteral repletion.</p>
+    </div>
+  </div>
+
+  <p class="mbd-caution">Use the dosing guidance above and local protocol. Check calcium, potassium, renal function and infusion compatibility; avoid rapid or unmonitored IV replacement.</p>
+  <div class="callout coral">These stepwise doses are adapted from a published NICU electrolyte-repletion protocol as a practical framework — confirm against your own unit's refeeding/electrolyte guideline before prescribing.</div>
+</div>
+
+<div class="card mbd-phase" id="rf-monitor">
+  <h3><span class="num">04</span>Monitor and reassess</h3>
+  <div class="mbd-cols">
+    <div class="mbd-block">
+      <div class="mbd-label">While on PN</div>
       <ul>
-        <li>Baseline electrolytes, magnesium, and phosphate (plus fluid balance) around 24h of life — ideally before the next PN prescription is written</li>
         <li>Trend Ca:P ratio on PN (this unit runs ~1–1.3:1 after the first days; see Parenteral Nutrition tab)</li>
         <li>Be cautious advancing amino acids further when phosphate is trending down without a matched increase in phosphate delivery that same day</li>
       </ul>
     </div>
-    <div class="card">
-      <h3><span class="num">03</span>Grading electrolyte abnormalities</h3>
-      <table>
-        <tr><th>Abnormality</th><th>Mild</th><th>Moderate</th><th>Severe</th></tr>
-        <tr><td>Hypophosphatemia</td><td class="mono">2.5–4 mg/dL (0.8–1.3 mmol/L)</td><td class="mono">1.5–2.5 mg/dL (0.5–0.8 mmol/L)</td><td class="mono">&lt;1.5 mg/dL (&lt;0.5 mmol/L)</td></tr>
-        <tr><td>Hypokalemia</td><td class="mono">2.5–3.1 mmol/L</td><td class="mono" colspan="2">&lt;2.5 mmol/L</td></tr>
-        <tr><td>Hypomagnesemia</td><td class="mono" colspan="3">&lt;1.5 mg/dL (&lt;0.62 mmol/L)</td></tr>
-      </table>
+    <div class="mbd-block">
+      <div class="mbd-label">After each correction</div>
+      <ul>
+        <li>Repeat electrolytes and assess clinical response after intervention.</li>
+        <li>Record the response, next blood-test time and responsible clinician.</li>
+      </ul>
     </div>
-    <div class="grid-2">
-      <div class="card">
-        <h3><span class="num">04</span>Hypophosphatemia — stepwise management</h3>
-        <p><strong>Mild:</strong> restrict PN amino acids to 3 g/kg/day; recheck full electrolytes/Mg/phosphate before any further advance; increase PN phosphate and lower the Ca:P molar ratio toward 0.8–1:1 (reduce PN calcium if serum calcium is elevated — hypercalcaemia with hypophosphataemia signals phosphate deficit); enteral sodium phosphate 0.5 mmol/kg/day, titrating up to 2 mmol/kg/day.</p>
-        <p><strong>Moderate:</strong> same PN adjustments, plus consider IV sodium or potassium phosphate if there's clinical concern for evolving refeeding-like syndrome and phosphate is trending down on consecutive checks.</p>
-        <p><strong>Severe:</strong> sodium phosphate 0.25 mmol/kg IV once, or potassium phosphate 0.18 mmol/kg IV once. Potassium phosphate contains aluminium — reserve for when sodium phosphate is undesirable on the labs, and use discretion with potassium in renal impairment.</p>
-      </div>
-      <div class="card">
-        <h3><span class="num">05</span>Hypokalemia &amp; hypomagnesemia</h3>
-        <p><strong>Hypokalemia, mild:</strong> adjust PN potassium as tolerated; enteral potassium chloride 0.5–1 mEq/kg/day (may increase as tolerated).</p>
-        <p><strong>Hypokalemia, moderate/severe:</strong> IV potassium chloride 0.5–1 mEq/kg once (use discretion in renal impairment).</p>
-        <p><strong>Hypomagnesemia:</strong> IV magnesium sulfate 0.4 mEq/kg once; no standard enteral repletion.</p>
-        <div class="callout coral">These stepwise doses are adapted from a published NICU electrolyte-repletion protocol as a practical framework — confirm against your own unit's refeeding/electrolyte guideline before prescribing.</div>
-      </div>
-    </div>
+  </div>
+  <div class="mbd-block mbd-stop">
+    <div class="mbd-label">Until</div>
+    <p>Continue close monitoring until stable.</p>
+  </div>
+</div>
   </div>
 
   <!-- METABOLIC BONE DISEASE -->
