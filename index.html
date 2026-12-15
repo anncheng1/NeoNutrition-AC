@@ -1466,6 +1466,62 @@
     body.view-calc .hero .eyebrow{font-size:9.5px; margin-top:1px;}
   }
 
+
+  /* ===== Metabolic bone disease: step-by-step layout (Dec 2026) ===== */
+  #panel-mbd .card{scroll-margin-top:12px;}
+  body #panel-mbd .mbd-lead{margin:0 0 14px;font-size:14px;color:#344A54!important;}
+  #panel-mbd .mbd-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 12px;}
+  #panel-mbd .mbd-step{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:76px;padding:10px 11px;border:1px solid #CADBD6;border-radius:12px;background:#F4F8F7;text-align:left;cursor:pointer;font:inherit;color:#153B35;}
+  #panel-mbd .mbd-step:active{background:#E6F1EE;}
+  #panel-mbd .mbd-step-n{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#176B60;color:#fff;font-weight:800;font-size:12.5px;}
+  #panel-mbd .mbd-step-t{font-weight:800;font-size:14px;color:#153B35;margin-top:4px;}
+  #panel-mbd .mbd-step-s{font-size:11.5px;color:#52616B;line-height:1.3;}
+  @media(max-width:520px){#panel-mbd .mbd-steps{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  body #panel-mbd .mbd-caution{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#FDF6E8;border:1px solid #EED7A8;color:#5A4114!important;font-size:12.5px;line-height:1.45;}
+  #panel-mbd .mbd-phase > h3 .num{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 6px;border-radius:50%;background:#176B60;color:#fff!important;font-size:12.5px;font-weight:800;margin-right:10px;vertical-align:middle;}
+  #panel-mbd .mbd-block{margin:12px 0;}
+  body #panel-mbd .mbd-label{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1F6E65!important;margin-bottom:5px;}
+  #panel-mbd .mbd-block ul{margin:0;padding-left:20px;}
+  #panel-mbd .mbd-block li{margin:3px 0;}
+  #panel-mbd .mbd-block p{margin:0;}
+  #panel-mbd .mbd-decide{margin:14px 0 6px;padding:12px 14px;border:1.5px solid #E2C27F;border-radius:12px;background:#FFFBF2;}
+  body #panel-mbd .mbd-q{font-weight:800;font-size:14.5px;color:#5A4114!important;margin-bottom:6px;}
+  #panel-mbd .mbd-triggers{margin:0 0 10px;padding-left:20px;}
+  #panel-mbd .mbd-triggers li{margin:3px 0;}
+  #panel-mbd .mbd-branches{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  #panel-mbd .mbd-branch{padding:9px 11px;border-radius:10px;border:1px solid;}
+  #panel-mbd .mbd-branch p{margin:2px 0 0;font-size:13px;}
+  #panel-mbd .mbd-yes{background:#FCEFD8;border-color:#E2B967;}
+  body #panel-mbd .mbd-yes b{color:#6B4710!important;}
+  #panel-mbd .mbd-no{background:#EEF5F3;border-color:#C6DAD4;}
+  body #panel-mbd .mbd-no b{color:#1F5A52!important;}
+  #panel-mbd .mbd-more{margin-top:10px;border:1px solid #DCE7E4;border-radius:10px;padding:0 12px;background:#FAFCFB;}
+  #panel-mbd .mbd-more summary{cursor:pointer;font-size:13px;font-weight:700;color:#1F6E65;min-height:42px;display:flex;align-items:center;}
+  #panel-mbd .mbd-more p{margin:0 0 10px;font-size:13px;}
+  #panel-mbd .mbd-checklist{margin:6px 0 0;padding:0;list-style:none;counter-reset:mbdc;}
+  #panel-mbd .mbd-checklist li{position:relative;padding:9px 10px 9px 40px;margin:6px 0;border:1px solid #DCE7E4;border-radius:10px;background:#F8FBFA;counter-increment:mbdc;}
+  #panel-mbd .mbd-checklist li::before{content:counter(mbdc);position:absolute;left:10px;top:9px;width:22px;height:22px;border-radius:50%;background:#E1EFEB;color:#176B60;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;}
+  #panel-mbd .mbd-formula{padding:11px 12px;border-radius:10px;background:#F4F8F7;border:1px solid #DCE7E4;}
+  #panel-mbd .mbd-formula .mono{font-size:13px;margin:2px 0 6px;overflow-wrap:anywhere;}
+  body #panel-mbd .mbd-note{margin:0 0 10px;font-size:13px;color:#40515D!important;}
+  #panel-mbd .mbd-paths{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  #panel-mbd .mbd-path{padding:12px 13px;border-radius:12px;border:1px solid;border-top-width:4px;}
+  #panel-mbd .mbd-calc{background:#F2F6FC;border-color:#C9D6EA;border-top-color:#3E6DB5;}
+  #panel-mbd .mbd-phos{background:#F1F8F5;border-color:#C6DDD4;border-top-color:#287C70;}
+  body #panel-mbd .mbd-path-test{font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-size:13px;font-weight:700;color:#18333D!important;}
+  body #panel-mbd .mbd-path-name{font-weight:800;font-size:15px;margin:2px 0 8px;}
+  body #panel-mbd .mbd-calc .mbd-path-name{color:#2B528C!important;}
+  body #panel-mbd .mbd-phos .mbd-path-name{color:#1F6E65!important;}
+  #panel-mbd .mbd-path p{margin:0;font-size:13.5px;}
+  #panel-mbd .mbd-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  #panel-mbd .mbd-stop{padding:11px 12px;border-radius:10px;background:#F1F8F5;border:1px solid #C6DDD4;}
+  #panel-mbd .callout{margin-top:14px;}
+  @media(max-width:640px){
+    #panel-mbd .mbd-paths,#panel-mbd .mbd-cols{grid-template-columns:1fr;}
+    #panel-mbd .mbd-cols{gap:0;}
+  }
+  @media(max-width:380px){#panel-mbd .mbd-branches{grid-template-columns:1fr;}}
+
   /* ===== Safety Fast: one straight entry column on phones (Dec 2026) ===== */
   #panel-safetyfast .sft-grid{
     display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr))!important;
@@ -2736,62 +2792,117 @@
 
   <!-- METABOLIC BONE DISEASE -->
   <div class="panel" id="panel-mbd">
-<div class="card flow-card" id="flow-mbd">
-  <h3><span class="num">00</span>Metabolic bone disease — action sequence</h3>
-  <p class="flow-intro">Screen at-risk preterm infants, investigate biochemical triggers and tailor treatment to the underlying mineral imbalance.</p>
-  <div class="action-sequence">
-    <div class="action-box"><span class="action-number">1</span><div><b>IDENTIFY WHO TO SCREEN</b><p>GA &lt;30 weeks, BW &lt;1,250 g, PN &gt;4 weeks, suboptimal fortified feeds or prolonged exposure to bone-affecting medication.</p><em>Add to the MBD screening list; plan screening at day 28.</em></div></div>
-    <div class="action-box"><span class="action-number">2</span><div><b>SCREEN AT DAY 28</b><p>Check serum calcium, phosphate and ALP.</p><em>Proceed to workup if phosphate &lt;1.8 mmol/L, ALP &gt;800 IU/L, or ALP &gt;500 IU/L and rising. If no trigger, optimize nutrition and continue surveillance.</em></div></div>
-    <div class="action-box"><span class="action-number">3</span><div><b>COMPLETE THE WORKUP</b><p>Send iPTH and 25(OH) vitamin D. If phosphate &lt;1.8 mmol/L, also send urine phosphate, calcium and creatinine to calculate TRP.</p><em>Review renal function, mineral intake and medication exposures.</em></div></div>
-    <div class="action-box"><span class="action-number">4</span><div><b>INTERPRET iPTH & TRP</b><p>iPTH &gt;10.6 pmol/L suggests a calcipaenic pattern. iPTH 1.6–10.6 pmol/L with low phosphate suggests a phosphopaenic pattern.</p><em>Interpret alongside vitamin D, TRP and serial biochemistry; do not use a single result in isolation.</em></div></div>
-    <div class="action-box"><span class="action-number">5</span><div><b>START PHENOTYPE-BASED TREATMENT</b><p>Calcipaenic: local algorithm uses elemental calcium 40–80 mg/kg/day in divided doses. Phosphopaenic: sodium phosphate 1–2 mmol/kg/day in divided doses; add calcium if needed to maintain the stated Ca:P molar ratio.</p><em>Confirm dose and formulation against the current unit protocol and pharmacy. Avoid phosphate-only treatment without reviewing calcium balance.</em></div></div>
-    <div class="action-box"><span class="action-number">6</span><div><b>MONITOR & REVIEW</b><p>Ensure fortified feeds and appropriate vitamin D. Repeat calcium/phosphate/ALP every 1–2 weeks; repeat iPTH at 4 and 8 weeks of treatment, then individualize.</p><em>Adjust supplements to results. Stop treatment only when biochemical targets normalize and after clinician review.</em></div></div>
-  </div>
-  <p class="flow-caution">Thresholds and doses reflect the existing unit-adapted reference section. Confirm with the current Hospital Miri protocol and pharmacy before prescribing.</p>
+<div class="card mbd-overview">
+  <h3><span class="num">00</span>Metabolic bone disease: the four steps</h3>
+  <p class="mbd-lead">Screen at-risk preterm infants, investigate biochemical triggers and tailor treatment to the underlying mineral imbalance.</p>
+  <nav class="mbd-steps" aria-label="Metabolic bone disease steps">
+    <button type="button" class="mbd-step" data-mbd-jump="mbd-screen"><span class="mbd-step-n">1</span><span class="mbd-step-t">Screen</span><span class="mbd-step-s">Day 28 bloods</span></button>
+    <button type="button" class="mbd-step" data-mbd-jump="mbd-workup"><span class="mbd-step-n">2</span><span class="mbd-step-t">Workup</span><span class="mbd-step-s">iPTH, vit D, TRP</span></button>
+    <button type="button" class="mbd-step" data-mbd-jump="mbd-treat"><span class="mbd-step-n">3</span><span class="mbd-step-t">Treat</span><span class="mbd-step-s">By iPTH pattern</span></button>
+    <button type="button" class="mbd-step" data-mbd-jump="mbd-monitor"><span class="mbd-step-n">4</span><span class="mbd-step-t">Monitor</span><span class="mbd-step-s">Review and stop</span></button>
+  </nav>
+  <p class="mbd-caution">Thresholds and doses reflect the existing unit-adapted reference section. Confirm with the current Hospital Miri protocol and pharmacy before prescribing.</p>
 </div>
-    <div class="card">
-      <h3><span class="num">01</span>Who to screen</h3>
+
+<div class="card mbd-phase" id="mbd-screen">
+  <h3><span class="num">01</span>Screen</h3>
+  <div class="mbd-block">
+    <div class="mbd-label">Who to screen</div>
+    <ul>
+      <li>Gestational age &lt;30 weeks or birth weight &lt;1,250 g</li>
+      <li>Total parenteral nutrition &gt;4 weeks</li>
+      <li>Unable to reach full fortified enteral feeds</li>
+      <li>Prolonged exposure to drugs that impair bone mineralization (diuretics, corticosteroids, methylxanthines)</li>
+    </ul>
+  </div>
+  <div class="mbd-block">
+    <div class="mbd-label">At day 28 of life</div>
+    <p>Check serum calcium, phosphate and alkaline phosphatase (ALP).</p>
+  </div>
+  <div class="mbd-decide">
+    <div class="mbd-q">Any trigger for workup?</div>
+    <ul class="mbd-triggers">
+      <li>Phosphate <b>&lt;1.8 mmol/L</b></li>
+      <li>ALP <b>&gt;800 IU/L</b></li>
+      <li>ALP <b>&gt;500 IU/L</b> and trending upward</li>
+    </ul>
+    <div class="mbd-branches">
+      <div class="mbd-branch mbd-yes"><b>Yes, any one</b><p>Go to step 2, workup.</p></div>
+      <div class="mbd-branch mbd-no"><b>No</b><p>Optimize nutrition and continue surveillance.</p></div>
+    </div>
+  </div>
+  <details class="mbd-more"><summary>Why these thresholds</summary>
+    <p>ALP &gt;900 IU/L with phosphate &lt;1.8 mmol/L at 3 weeks of age predicts bone mineral deficiency at 3 months with high sensitivity; a peak ALP around 650 IU/L at 4–5 postnatal weeks is similarly predictive of low bone mineral density at term.</p>
+  </details>
+</div>
+
+<div class="card mbd-phase" id="mbd-workup">
+  <h3><span class="num">02</span>Workup</h3>
+  <ol class="mbd-checklist">
+    <li>Send serum intact PTH (iPTH) and 25(OH) vitamin D.</li>
+    <li>If phosphate &lt;1.8 mmol/L, also send urine phosphate, urine calcium and urine creatinine to calculate tubular reabsorption of phosphate (TRP).</li>
+    <li>Review renal function, mineral intake and medication exposures.</li>
+  </ol>
+  <div class="mbd-block mbd-formula">
+    <div class="mbd-label">Tubular reabsorption of phosphate (TRP)</div>
+    <p class="mono">TRP (%) = [1 − (urine P/urine creatinine × serum creatinine/serum P)] × 100</p>
+    <p>Normal TRP: 78–91%. TRP &gt;85% is a marker of insufficient phosphate supplementation — a nudge toward increasing phosphate rather than assuming the kidney is simply conserving it appropriately.</p>
+  </div>
+</div>
+
+<div class="card mbd-phase" id="mbd-treat">
+  <h3><span class="num">03</span>Interpret and treat</h3>
+  <p class="mbd-note">Interpret iPTH alongside vitamin D, TRP and serial biochemistry; do not use a single result in isolation.</p>
+  <div class="mbd-paths">
+    <div class="mbd-path mbd-calc">
+      <div class="mbd-path-test">iPTH &gt;10.6 pmol/L</div>
+      <div class="mbd-path-name">Calcipaenic state</div>
+      <p><b>Treat:</b> Calcium carbonate 40–80 mg/kg/day elemental calcium (1–2 mmol/kg/day) in 2 divided doses; higher doses for severe disease.</p>
+    </div>
+    <div class="mbd-path mbd-phos">
+      <div class="mbd-path-test">iPTH 1.6–10.6 pmol/L with low phosphate</div>
+      <div class="mbd-path-name">Normal / phosphopaenic state</div>
+      <p><b>Treat:</b> Sodium phosphate 1–2 mmol/kg/day in 2 divided doses; add calcium if needed to keep Ca:P molar ratio 1.5:1 to 1.7:1.</p>
+    </div>
+  </div>
+  <div class="mbd-block">
+    <div class="mbd-label">In both pathways</div>
+    <ul>
+      <li>Ensure the infant is on fortified breast milk or preterm formula, plus an oral multivitamin (e.g., Appeton Baby Drops — see Local Supplements tab).</li>
+      <li>Start vitamin D if 25(OH)D &lt;50 nmol/L; if &lt;25 nmol/L, repeat the level after 8 weeks of treatment.</li>
+    </ul>
+  </div>
+  <p class="mbd-caution">Confirm dose and formulation against the current unit protocol and pharmacy. Avoid phosphate-only treatment without reviewing calcium balance.</p>
+</div>
+
+<div class="card mbd-phase" id="mbd-monitor">
+  <h3><span class="num">04</span>Monitor, adjust and stop</h3>
+  <div class="mbd-cols">
+    <div class="mbd-block">
+      <div class="mbd-label">Repeat bloods</div>
       <ul>
-        <li>Gestational age &lt;30 weeks or birth weight &lt;1,250 g</li>
-        <li>Total parenteral nutrition &gt;4 weeks</li>
-        <li>Unable to reach full fortified enteral feeds</li>
-        <li>Prolonged exposure to drugs that impair bone mineralization (diuretics, corticosteroids, methylxanthines)</li>
+        <li>Ca/phosphate/ALP every 1–2 weeks</li>
+        <li>iPTH at 4 and 8 weeks of treatment, then individualize</li>
       </ul>
     </div>
-    <div class="card">
-      <h3><span class="num">02</span>Screening &amp; trigger for workup</h3>
-      <p>Check serum calcium, phosphate, and alkaline phosphatase (ALP) at <strong>day 28 of life</strong> in at-risk infants. Proceed to full workup if phosphate &lt;1.8 mmol/L, or ALP &gt;800 IU/L, or ALP &gt;500 IU/L and trending upward.</p>
-      <p style="font-size:12.5px;">For context: ALP &gt;900 IU/L with phosphate &lt;1.8 mmol/L at 3 weeks of age predicts bone mineral deficiency at 3 months with high sensitivity; a peak ALP around 650 IU/L at 4–5 postnatal weeks is similarly predictive of low bone mineral density at term.</p>
+    <div class="mbd-block">
+      <div class="mbd-label">Adjust</div>
+      <ul>
+        <li>Adjust supplement doses every 1–2 weeks based on biochemical response</li>
+        <li>Reduce the calcium dose if serum calcium rises above the normal range</li>
+      </ul>
     </div>
-    <div class="card">
-      <h3><span class="num">03</span>Workup &amp; treatment algorithm</h3>
-      <p>On trigger: send serum intact PTH (iPTH) and 25(OH) vitamin D. If phosphate &lt;1.8 mmol/L, also send urine phosphate, urine calcium, and urine creatinine to calculate tubular reabsorption of phosphate (TRP).</p>
-      <table>
-        <tr><th>iPTH result</th><th>Interpretation</th><th>Treatment</th></tr>
-        <tr><td class="mono">&gt;10.6 pmol/L</td><td>Calcipaenic state</td><td>Calcium carbonate 40–80 mg/kg/day elemental calcium (1–2 mmol/kg/day) in 2 divided doses; higher doses for severe disease</td></tr>
-        <tr><td class="mono">1.6–10.6 pmol/L</td><td>Normal / phosphopaenic state</td><td>Sodium phosphate 1–2 mmol/kg/day in 2 divided doses; add calcium if needed to keep Ca:P molar ratio 1.5:1 to 1.7:1</td></tr>
-      </table>
-      <p>In both pathways: ensure the infant is on fortified breast milk or preterm formula, plus an oral multivitamin (e.g., Appeton Baby Drops — see Local Supplements tab). Start vitamin D if 25(OH)D &lt;50 nmol/L; if &lt;25 nmol/L, repeat the level after 8 weeks of treatment.</p>
-    </div>
-    <div class="grid-2">
-      <div class="card">
-        <h3><span class="num">04</span>Monitoring &amp; stopping criteria</h3>
-        <ul>
-          <li>Repeat Ca/phosphate/ALP every 1–2 weeks</li>
-          <li>Repeat iPTH at 4 and 8 weeks of treatment, then individualize</li>
-          <li>Adjust supplement doses every 1–2 weeks based on biochemical response</li>
-          <li>Reduce the calcium dose if serum calcium rises above the normal range</li>
-          <li>Stop phosphate once phosphate and ALP normalize</li>
-          <li>Stop calcium and vitamin D once serum iPTH normalizes</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3><span class="num">05</span>Tubular reabsorption of phosphate (TRP)</h3>
-        <p class="mono" style="font-size:13px;">TRP (%) = [1 − (urine P/urine creatinine × serum creatinine/serum P)] × 100</p>
-        <p>Normal TRP: 78–91%. TRP &gt;85% is a marker of insufficient phosphate supplementation — a nudge toward increasing phosphate rather than assuming the kidney is simply conserving it appropriately.</p>
-        <div class="callout teal">This algorithm reflects one Malaysian neonatal unit's local protocol (adapted from Chinoy et al., Arch Dis Child Fetal Neonatal Ed 2019, and Rayannavar &amp; Calabria, Semin Fetal Neonatal Med 2020). Check it against your own unit's MBD guideline — thresholds here are deliberately more conservative-to-act than the general enteral/parenteral mineral targets in the Minerals tab.</div>
-      </div>
-    </div>
+  </div>
+  <div class="mbd-block mbd-stop">
+    <div class="mbd-label">Stop when</div>
+    <ul>
+      <li>Stop phosphate once phosphate and ALP normalize</li>
+      <li>Stop calcium and vitamin D once serum iPTH normalizes</li>
+      <li>Stop treatment only after clinician review</li>
+    </ul>
+  </div>
+  <div class="callout teal">This algorithm reflects one Malaysian neonatal unit's local protocol (adapted from Chinoy et al., Arch Dis Child Fetal Neonatal Ed 2019, and Rayannavar &amp; Calabria, Semin Fetal Neonatal Med 2020). Check it against your own unit's MBD guideline — thresholds here are deliberately more conservative-to-act than the general enteral/parenteral mineral targets in the Minerals tab.</div>
+</div>
   </div>
 
   <div class="panel" id="panel-safetyfast">
@@ -5541,6 +5652,17 @@
       wrap.appendChild(t);
     });
   }
+
+
+  // Metabolic bone disease step buttons: open the chosen step and scroll to it.
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest && e.target.closest('[data-mbd-jump]');
+    if (!btn) return;
+    var card = document.getElementById(btn.getAttribute('data-mbd-jump'));
+    if (!card) return;
+    card.classList.remove('collapsed');
+    card.scrollIntoView({behavior:'smooth', block:'start'});
+  });
 
   // ---- Collapsible sections & cards ----
   // Generic: for a given container + its header element, move everything that
