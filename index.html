@@ -1467,6 +1467,71 @@
   }
 
 
+  /* ===== Growth trends and poor growth plan (Dec 2026) ===== */
+  #growthPanel .gt-card{scroll-margin-top:12px;}
+  body #growthPanel .gt-lead{margin:0 0 14px;font-size:14px;line-height:1.5;color:#344A54!important;}
+  body #growthPanel .gt-fine{margin:8px 0 0;font-size:12px;line-height:1.45;color:#5E6B78!important;}
+  #growthPanel .gt-glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 12px;}
+  #growthPanel .gt-tile{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:118px;padding:12px;border:1px solid #D5E3DF;border-radius:14px;background:#F6FAF9;font:inherit;text-align:left;cursor:pointer;transition:border-color .15s ease,box-shadow .15s ease;}
+  #growthPanel .gt-tile:active{background:#ECF5F2;}
+  #growthPanel .gt-tile:focus-visible{outline:3px solid #F3C879;outline-offset:2px;}
+  #growthPanel .gt-tile.is-on{border-color:#176B60;box-shadow:0 0 0 2px #176B60 inset;background:#fff;}
+  body #growthPanel .gt-t-label{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#2F7F75!important;}
+  body #growthPanel .gt-t-val{font-size:22px;font-weight:800;letter-spacing:-.02em;color:#10302D!important;font-variant-numeric:tabular-nums;line-height:1.15;}
+  body #growthPanel .gt-t-val small{font-size:12px;font-weight:600;color:#5E716E!important;margin-left:3px;letter-spacing:0;}
+  body #growthPanel .gt-t-sub{font-size:11.5px;line-height:1.35;color:#5E6B78!important;flex:1;}
+  #growthPanel .gt-chip{display:inline-block;margin-top:4px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.02em;}
+  body #growthPanel .gt-chip.gt-ok{background:#DDF1EB;color:#14594F!important;}
+  body #growthPanel .gt-chip.gt-warn{background:#FCE7DC;color:#9A3412!important;}
+  body #growthPanel .gt-chip.gt-none{background:#ECEFF1;color:#55636E!important;}
+  @media(max-width:760px){#growthPanel .gt-glance{grid-template-columns:repeat(2,minmax(0,1fr));}#growthPanel .gt-tile{min-height:112px;}}
+  #growthPanel .gt-fenton{margin:12px 0 0;font-size:13px;line-height:1.5;}
+  #growthPanel .gt-fenton-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;}
+  #growthPanel .gt-sub{margin:14px 0 0;border:1px solid #DCE6E4;border-radius:14px;background:#fff;}
+  #growthPanel .gt-sub > summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:13px 40px 13px 14px;cursor:pointer;list-style:none;position:relative;min-height:48px;}
+  #growthPanel .gt-sub > summary::-webkit-details-marker{display:none;}
+  #growthPanel .gt-sub > summary::after{content:'▾';position:absolute;right:14px;top:13px;color:#5E716E;transition:transform .15s ease;}
+  #growthPanel .gt-sub:not([open]) > summary::after{transform:rotate(-90deg);}
+  body #growthPanel .gt-sub-t{font-size:15px;font-weight:800;color:#10302D!important;}
+  body #growthPanel .gt-sub-s{font-size:12.5px;color:#5E6B78!important;}
+  #growthPanel .gt-sub > :not(summary){margin-left:14px;margin-right:14px;}
+  #growthPanel .gt-sub > :last-child{margin-bottom:14px;}
+  #growthPanel .gt-sub .entries-table{display:block;overflow-x:auto;}
+  #growthPanel .gt-sub .entries-table[style*="display:none"], #growthPanel .gt-sub .entries-table[style*="display: none"]{display:none!important;}
+  body #growthPanel td.gl-warn{background:#FDECE7!important;color:#9A3412!important;font-weight:700;}
+  body #growthPanel .gt-sub-h{margin:18px 0 8px;font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#2F7F75!important;}
+  #growthPanel .gt-targets{margin:16px 0 0;padding:10px 14px;border:1px solid #E1EBE8;border-radius:12px;background:#F8FBFA;}
+  body #growthPanel .gt-targets summary{cursor:pointer;font-size:13.5px;font-weight:700;color:#1F6E65!important;min-height:32px;display:flex;align-items:center;}
+  body #growthPanel .gt-targets li{font-size:13px;line-height:1.45;margin:4px 0;}
+  #growthPanel .gt-target-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 0;}
+  body #growthPanel .gt-target-fields label{display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:600;color:#344A54!important;}
+  #growthPanel .gt-target-fields input{min-height:44px;padding:8px 10px;border:1px solid #CADBD6;border-radius:10px;font:inherit;font-size:16px;background:#fff;}
+  @media(max-width:520px){#growthPanel .gt-target-fields{grid-template-columns:1fr;}}
+  /* plan summary and steps */
+  #growthPanel .gp-sum{margin:0 0 14px;padding:12px 14px;border-radius:12px;border:1px solid #D5E3DF;background:#F2F8F6;}
+  #growthPanel .gp-sum.is-behind{background:#FFF4EC;border-color:#F3C9AE;}
+  body #growthPanel .gp-sum b{display:block;font-size:15px;color:#10302D!important;margin-bottom:4px;}
+  body #growthPanel .gp-sum.is-behind b{color:#7C2D12!important;}
+  body #growthPanel .gp-sum li{font-size:13.5px;line-height:1.45;margin:2px 0;}
+  body #growthPanel .gp-sum p{font-size:13.5px;margin:0;}
+  #growthPanel .gp-steps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px;}
+  #growthPanel .gp-step{position:relative;padding:12px 14px 12px 52px;border:1px solid #DCE6E4;border-left-width:4px;border-radius:12px;background:#fff;}
+  #growthPanel .gp-step.gp-act{border-left-color:#E07A3F;background:#FFF8F3;}
+  #growthPanel .gp-step.gp-ok{border-left-color:#2F8F84;}
+  #growthPanel .gp-step.gp-info{border-left-color:#A7B4BC;}
+  #growthPanel .gp-n{position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#176B60;color:#fff;font-size:13px;font-weight:800;}
+  #growthPanel .gp-act .gp-n{background:#C2410C;}
+  #growthPanel .gp-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:4px;}
+  body #growthPanel .gp-title{font-size:15px;font-weight:800;color:#10302D!important;}
+  #growthPanel .gp-tag{padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;}
+  body #growthPanel .gp-act .gp-tag{background:#FCE7DC;color:#9A3412!important;}
+  body #growthPanel .gp-ok .gp-tag{background:#DDF1EB;color:#14594F!important;}
+  body #growthPanel .gp-info .gp-tag{background:#ECEFF1;color:#55636E!important;}
+  #growthPanel .gp-step ul{margin:4px 0 0;padding-left:18px;}
+  body #growthPanel .gp-step li{font-size:13.5px;line-height:1.5;margin:3px 0;color:#26363F!important;}
+  #growthPanel .gp-go{display:inline-flex;align-items:center;min-height:40px;margin:8px 8px 0 0;padding:0 14px;border:1px solid #176B60;border-radius:999px;background:#fff;color:#176B60;font:inherit;font-size:13px;font-weight:700;cursor:pointer;}
+  #growthPanel .gp-go:active{background:#E6F1EE;}
+  body #growthPanel .gp-caution{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#FDF6E8;border:1px solid #EED7A8;color:#5A4114!important;font-size:12.5px;line-height:1.45;}
   /* ===== Step-by-step library topics: metabolic bone disease and refeeding (Dec 2026) ===== */
   :is(#panel-mbd,#panel-refeed) .card{scroll-margin-top:12px;}
   body :is(#panel-mbd,#panel-refeed) .mbd-lead{margin:0 0 14px;font-size:14px;color:#344A54!important;}
@@ -2032,7 +2097,7 @@
         <div class="readout-grid" id="readouts"></div>
       </details>
 
-      <div class="section-divider" data-default-collapsed="true" style="margin-top:0; padding-top:22px;">
+      <div class="section-divider" id="secSodium" data-default-collapsed="true" style="margin-top:0; padding-top:22px;">
         <span class="section-label">SODIUM SUPPLEMENTATION</span>
         <div class="calc-inputs" style="margin-bottom:18px;">
           <div class="field">
@@ -2098,79 +2163,100 @@
 <div class="growth-section" id="growthView" style="display:none;">
   <div class="gv-head" id="growthTop">
     <h2>Growth</h2>
-    <p>Plot serial measurements, review the trend and print the growth report. Birth details and feeds come from the Calculator.</p>
+    <p>See the growth trend, find what is holding growth back and print the report. Birth details and feeds come from the Calculator.</p>
   </div>
   <div class="panel active" id="growthPanel">
-    <div class="card">
-      <h3><span class="num">01</span>Patient growth trajectory</h3>
-      <p>Birth measurements are plotted automatically as day 0. Log serial measurements to view the baby's trajectory by postmenstrual age. Official Fenton 2025 centiles and Z-scores are obtained separately using the CSV export and official Plotter.</p>
-      <div class="opt-note warn"><b>Official reference workflow:</b> This app does not calculate Fenton centiles or Z-scores. It exports measurements in a format for the official Fenton 2025 Plotter. Import the CSV there, choose Growth monitoring for preterm longitudinal growth or BirthSize for term birth-size evaluation, then calculate the official results. No estimated centiles are shown here.</div>
-
-      <div class="opt-note info"><b>Official Fenton 2025 calculator</b><p>Export the current baby's sex, gestational age and serial measurements, then import the CSV into the official Plotter to calculate centiles and Z-scores.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;"><button class="btn-add" type="button" id="exportFentonCsvBtn">⬇ Export Fenton CSV</button><a class="btn-add" style="text-decoration:none;background:var(--ink);" href="https://fentongrowth.ca/" target="_blank" rel="noopener">Open official Fenton Plotter ↗</a></div></div>
-      <div class="growth-toolbar">
-        <div>
-          <div class="mini-field"><label>Metric plotted</label></div>
-          <div class="seg" id="gMetricSeg">
-            <button class="active" data-metric="w">Weight</button>
-            <button data-metric="l">Length</button>
-            <button data-metric="h">Head circ.</button>
-          </div>
-        </div>
-      </div>
+    <div class="card gt-card" id="gtTrends">
+      <h3><span class="num">01</span>Growth trends</h3>
+      <p class="gt-lead">Tap a measure to plot its trend. Weight gain compares the latest weight with one 7 or more days earlier when available; length and head growth need two measurements a week or more apart.</p>
+      <div class="gt-glance" id="gtGlance" role="group" aria-label="Growth at a glance"></div>
 
       <div class="chart-wrap">
-        <div class="chart-legend" id="growthLegend">
-          <span><i class="swatch" style="background:#1C2B39;"></i>Measurement</span>
-          <span><i class="swatch" style="background:#C2410C;"></i>Check entry</span>
-          <span id="legendBand"><i class="swatch" style="background:#BFE3DC;"></i>Projected at target weight gain from latest weight</span>
-        </div>
+        <div class="chart-legend" id="growthLegend"></div>
         <div id="growthChartSvg"><div class="chart-empty">Enter birth details above to plot the chart.</div></div>
       </div>
       <div id="growthChecks" aria-live="polite"></div>
 
-      <div class="entry-form">
-        <div>
-          <label for="eDate">Date of measurement</label>
-          <input type="date" id="eDate">
-        </div>
-        <div>
-          <label for="eDol">Postnatal day (auto-calculated when date entered)</label>
-          <input type="number" id="eDol" min="0" max="250" value="0">
-        </div>
-        <div>
-          <label for="eWt">Weight (g)</label>
-          <input type="number" id="eWt" min="300" max="6000" step="5" placeholder="e.g. 900">
-        </div>
-        <div>
-          <label for="eLen">Length (cm)</label>
-          <input type="number" id="eLen" min="20" max="60" step="0.1" placeholder="optional">
-        </div>
-        <div>
-          <label for="eHc">Head circ. (cm)</label>
-          <input type="number" id="eHc" min="15" max="45" step="0.1" placeholder="optional">
-        </div>
-        <button class="btn-add" id="addEntryBtn" type="button">+ Add point</button>
-      </div>
-      <div id="entryPending" aria-live="assertive"></div>
+      <div class="opt-note warn gt-fenton"><b>No centiles or Z-scores are calculated here.</b> Export the measurements and import the CSV into the official Fenton 2025 Plotter, choosing Growth monitoring for preterm longitudinal growth or BirthSize for term birth-size evaluation. No estimated centiles are shown here.<div class="gt-fenton-btns"><button class="btn-add" type="button" id="exportFentonCsvBtn">⬇ Export Fenton CSV</button><a class="btn-add" style="text-decoration:none;background:var(--ink);" href="https://fentongrowth.ca/" target="_blank" rel="noopener">Open official Fenton Plotter ↗</a></div></div>
 
-      <table class="entries-table" id="entriesTable" style="display:none;">
-        <thead><tr><th>Date</th><th>DOL</th><th>PMA</th><th>Wt</th><th>Velocity</th><th>Len</th><th>HC</th><th>Check</th><th></th></tr></thead>
-        <tbody id="entriesBody"></tbody>
-      </table>
+      <details class="gt-sub" id="gtMeasureBox" open>
+        <summary><span class="gt-sub-t">Measurements</span><span class="gt-sub-s">Weight, length and head circumference</span></summary>
+        <div class="entry-form">
+          <div>
+            <label for="eDate">Date of measurement</label>
+            <input type="date" id="eDate">
+          </div>
+          <div>
+            <label for="eDol">Postnatal day (auto-calculated when date entered)</label>
+            <input type="number" id="eDol" min="0" max="250" value="0">
+          </div>
+          <div>
+            <label for="eWt">Weight (g)</label>
+            <input type="number" id="eWt" min="300" max="6000" step="5" placeholder="e.g. 900">
+          </div>
+          <div>
+            <label for="eLen">Length (cm)</label>
+            <input type="number" id="eLen" min="20" max="60" step="0.1" placeholder="optional">
+          </div>
+          <div>
+            <label for="eHc">Head circ. (cm)</label>
+            <input type="number" id="eHc" min="15" max="45" step="0.1" placeholder="optional">
+          </div>
+          <button class="btn-add" id="addEntryBtn" type="button">+ Add point</button>
+        </div>
+        <div id="entryPending" aria-live="assertive"></div>
 
+        <table class="entries-table" id="entriesTable" style="display:none;">
+          <thead><tr><th>Date</th><th>DOL</th><th>PMA</th><th>Wt</th><th>Velocity</th><th>Len</th><th>HC</th><th>Check</th><th></th></tr></thead>
+          <tbody id="entriesBody"></tbody>
+        </table>
+
+      </details>
+
+      <details class="gt-sub" id="gtLabBox">
+        <summary><span class="gt-sub-t">Blood results</span><span class="gt-sub-s">Urea, sodium, phosphate and ALP</span></summary>
+        <div class="entry-form gt-lab-form">
+          <div>
+            <label for="glDate">Date of blood test</label>
+            <input type="date" id="glDate">
+          </div>
+          <div>
+            <label for="glDol">Postnatal day</label>
+            <input type="number" id="glDol" min="0" max="250" step="1" placeholder="auto from date">
+          </div>
+          <div>
+            <label for="glUrea">Urea (mmol/L)</label>
+            <input type="number" id="glUrea" min="0" max="40" step="0.1" inputmode="decimal" placeholder="e.g. 3.5">
+          </div>
+          <div>
+            <label for="glNa">Sodium (mmol/L)</label>
+            <input type="number" id="glNa" min="90" max="200" step="1" inputmode="numeric" placeholder="optional">
+          </div>
+          <div>
+            <label for="glPo4">Phosphate (mmol/L)</label>
+            <input type="number" id="glPo4" min="0" max="6" step="0.01" inputmode="decimal" placeholder="optional">
+          </div>
+          <div>
+            <label for="glAlp">ALP (IU/L)</label>
+            <input type="number" id="glAlp" min="0" max="5000" step="1" inputmode="numeric" placeholder="optional">
+          </div>
+          <button class="btn-add" id="glAddBtn" type="button">+ Add result</button>
+        </div>
+        <table class="entries-table" id="glTable" style="display:none;">
+          <thead><tr><th>Date</th><th>DOL</th><th>Urea</th><th>Na</th><th>PO4</th><th>ALP</th><th></th></tr></thead>
+          <tbody id="glBody"></tbody>
+        </table>
+      </details>
     </div>
-    <div class="card" id="longitudinalCard">
-      <h3><span class="num">02</span>Longitudinal growth &amp; nutrition review</h3>
-      <p class="tt-note">A summary of recorded serial measurements and logged daily nutrition snapshots. This is a trend aid, not a substitute for reviewing the full growth chart and clinical context.</p>
-      <div id="longitudinalDashboard" class="readout-grid" aria-live="polite"></div>
-    </div>
-    <div class="card">
-      <h3><span class="num">03</span>Nutrition optimization from current intake</h3>
-      <p>Enter the current feeding regimen to calculate delivered calories and protein against evidence-based targets for the weight band, and get a suggested next lever if intake or growth velocity is off-target.</p>
+
+    <div class="card gt-card" id="gtPlan">
+      <h3><span class="num">02</span>Poor growth plan</h3>
+      <p class="gt-lead">Checks growth, today's intake and the latest bloods, then works through feeds, fortifier, supplements and electrolytes in order. Decision aid only: check every change against your unit's protocol.</p>
+      <div id="gpSummary" aria-live="polite"></div>
 
       <div class="nut-calc">
         <div class="calc-head">
-          <h2>Intake &amp; Optimization</h2>
+          <h2>Today's intake</h2>
           <span>USES LATEST PLOTTED WEIGHT · UPDATES LIVE</span>
         </div>
         <div class="nut-grid">
@@ -2218,12 +2304,33 @@
         </div>
 
         <div class="readout-grid" id="nutReadouts"></div>
-        <div id="optNote"></div>
       </div>
-      <p style="margin-top:14px; font-size:12.5px;">Feed-type kcal/protein values are representative averages — adjust with Custom, or against your unit's actual fortifier/formula label (see Malaysian TPN and Local Supplements tabs for SGH-specific products).</p>
+      <p class="gt-fine">Feed-type kcal/protein values are representative averages — adjust with Custom, or against your unit's actual fortifier/formula label (see Malaysian TPN and Local Supplements tabs for SGH-specific products).</p>
+
+      <div id="optNote" aria-live="polite"></div>
+
+      <div class="gt-sub-h">Energy and protein over time</div>
+      <div id="longitudinalDashboard" class="readout-grid" aria-live="polite"></div>
+      <p class="gt-fine">Uses the days logged in the Calculator's cumulative energy and protein tracker.</p>
+
+      <details class="gt-targets">
+        <summary>Thresholds this plan uses</summary>
+        <ul>
+          <li><b>Weight gain:</b> the target range for the current postmenstrual age, as in the table below.</li>
+          <li><b>Urea:</b> 3.2–5 mmol/L, from the urea-based fortifier adjustment in the Fortification topic.</li>
+          <li><b>Sodium:</b> flagged below 135 mmol/L.</li>
+          <li><b>Phosphate and ALP:</b> the metabolic bone disease workup triggers (phosphate below 1.8 mmol/L, ALP above 800 IU/L, or above 500 IU/L and rising).</li>
+          <li><b>Energy and protein:</b> the targets shown in Today's intake.</li>
+        </ul>
+        <div class="gt-target-fields">
+          <label for="gtLenMin">Flag length gain below (cm/week)<input type="number" id="gtLenMin" min="0.1" max="3" step="0.1"></label>
+          <label for="gtHcMin">Flag head growth below (cm/week)<input type="number" id="gtHcMin" min="0.1" max="3" step="0.1"></label>
+        </div>
+        <p class="gt-fine">Length and head thresholds apply before 40 weeks postmenstrual age. Set them to your unit's targets; they are kept on this device.</p>
+      </details>
     </div>
     <div class="card">
-      <h3><span class="num">05</span>Download &amp; print growth report</h3>
+      <h3><span class="num">03</span>Download &amp; print growth report</h3>
       <p>Generates a print-ready page with patient identifier, birth/SGA summary, weight/length/OFC charts, and the measurement log — for the notes or handover.</p>
       <div style="display:flex; gap:12px; flex-wrap:wrap;">
         <button class="btn-add" id="printReportBtn" type="button">🖨️ Print growth report</button>
@@ -2231,7 +2338,7 @@
       </div>
     </div>
     <div class="card">
-      <h3><span class="num">05</span>Target weight gain by postmenstrual age</h3>
+      <h3><span class="num">04</span>Target weight gain by postmenstrual age</h3>
       <table>
         <tr><th>PMA</th><th>Median target</th><th>Range</th></tr>
         <tr><td class="mono">24–32 wks</td><td class="mono">20 g/kg/d</td><td class="mono">19–21</td></tr>
@@ -2242,11 +2349,11 @@
     </div>
     <div class="grid-2">
       <div class="card">
-        <h3><span class="num">06</span>Charts to use</h3>
+        <h3><span class="num">05</span>Charts to use</h3>
         <p>Fenton growth chart until 50 weeks postmenstrual age, then transition to WHO growth standards.</p>
       </div>
       <div class="card">
-        <h3><span class="num">07</span>Risk factors for faltering growth</h3>
+        <h3><span class="num">06</span>Risk factors for faltering growth</h3>
         <ul>
           <li>Prescribed vs. actual intake gap (interrupted for other infusions/antibiotics)</li>
           <li>Elevated serum urea limiting protein advancement unnecessarily</li>
@@ -3126,6 +3233,8 @@
   let latestNutritionSnapshot = null;
   let energyLog = [];
   let labLog = [];        // SGA / refeeding pathway serum results
+  let growthLabs = [];    // Growth tab urea / sodium / phosphate / ALP results
+  let lastGrowthIntake = null;
   let glucoseLog = [];    // hypoglycaemia pathway glucose results
   let pathwayState = { active: [], userSet: false };
   let confirmedChecks = new Set();   // "id|message" keys the clinician has confirmed as correct
@@ -3411,30 +3520,12 @@
   function renderLongitudinalDashboard(){
     const el = document.getElementById('longitudinalDashboard');
     if (!el) return;
-    const weights = entries.filter(e => Number.isFinite(Number(e.wt)) && Number(e.wt) > 0).slice().sort((a,b) => a.dol - b.dol);
-    const distinct = weights.filter((e,i,arr) => i === 0 || e.dol !== arr[i-1].dol);
-    const first = distinct[0] || null, last = distinct[distinct.length-1] || null;
-    let velocityText = 'Not available — record two weights on different days';
-    let zText = 'Official calculation required', zDetail = 'Export the measurements and calculate Z-scores using the official Fenton 2025 Plotter';
-    if (distinct.length >= 2) {
-      const a = distinct[distinct.length-2], b = distinct[distinct.length-1], days = b.dol - a.dol;
-      if (days > 0) { const avgKg = (Number(a.wt) + Number(b.wt)) / 2000; velocityText = fmt(((Number(b.wt)-Number(a.wt))/days)/avgKg,1) + ' g/kg/day'; }
-    }
-    if (first && last && first !== last && last.dol > first.dol) {
-      zText = 'Official calculation required';
-      zDetail = 'Export the serial measurements and calculate Z-scores using the official Fenton 2025 Plotter';
-    }
     const logged = Array.isArray(energyLog) ? energyLog.slice().sort((a,b)=>a.dol-b.dol) : [];
     // NB: logged snapshots store the day's MINIMUM targets in fields historically named eMax/pMax
     // (eMax = tgt.eMin, pMax = tgt.pMin); names kept so saved records and backups stay readable.
     const shortfall = logged.reduce((sum,e)=>sum+(Number(e.eMax)||0)-(Number(e.totalKcalKg)||0),0);
     const proteinBelow = logged.filter(e=>Number(e.totalProtKg)<Number(e.pMax)).length;
-    const firstText = first ? fmt(Number(first.wt),0)+' g (DOL '+first.dol+')' : '—';
-    const lastText = last ? fmt(Number(last.wt),0)+' g (DOL '+last.dol+')' : 'No weight entries';
     const cards = [];
-    cards.push('<div class="readout"><div class="rlabel"><span>Serial weight records</span><span>distinct days</span></div><div class="rvalue">'+distinct.length+'</div><div class="rsub">First: '+firstText+'<br>Latest: '+lastText+'</div></div>');
-    cards.push('<div class="readout"><div class="rlabel"><span>Recent weight velocity</span><span>last two records</span></div><div class="rvalue">'+velocityText+'</div><div class="rsub">Average-weight method using the last two recorded weights</div></div>');
-    cards.push('<div class="readout"><div class="rlabel"><span>Weight Z-score change</span><span>first to latest</span></div><div class="rvalue">'+zText+'</div><div class="rsub">'+zDetail+'</div></div>');
     cards.push('<div class="readout"><div class="rlabel"><span>Cumulative energy balance</span><span>'+logged.length+' logged day(s)</span></div><div class="rvalue">'+(logged.length ? (shortfall>0?'−':'+')+fmt(Math.abs(shortfall),0)+' kcal/kg' : 'Not logged')+'</div><div class="rsub">Delivered energy minus each logged day\'s minimum target, summed. A minus sign means a cumulative shortfall.</div></div>');
     cards.push('<div class="readout"><div class="rlabel"><span>Days below protein minimum</span><span>logged days only</span></div><div class="rvalue">'+(logged.length ? proteinBelow+' / '+logged.length : 'Not logged')+'</div><div class="rsub">Missing days are not assumed to be adequate or deficient</div></div>');
     el.innerHTML = cards.join('');
@@ -3508,7 +3599,7 @@
   };
 
   // ---- SVG growth chart ----
-  const METRIC_LABEL_MAP = { w: 'weight', l: 'length', h: 'head circumference' };
+  const METRIC_LABEL_MAP = { w: 'weight', l: 'length', h: 'head circumference', u: 'urea' };
 
   function chartSvgMarkup(metric){
     const gaB = GA_WK + GA_DY / 7;
@@ -3565,7 +3656,17 @@
 
   let __chartResizeT = null;
   window.addEventListener('resize', () => { clearTimeout(__chartResizeT); __chartResizeT = setTimeout(() => { if (window.__view === 'growth') buildChart(); }, 150); });
+  const GROWTH_LEGEND_HTML = '<span><i class="swatch" style="background:#1C2B39;"></i>Measurement</span><span><i class="swatch" style="background:#C2410C;"></i>Check entry</span><span id="legendBand"><i class="swatch" style="background:#BFE3DC;"></i>Projected at target weight gain from latest weight</span>';
+  const UREA_LEGEND_HTML = '<span><i class="swatch" style="background:#1C2B39;"></i>Urea result</span><span><i class="swatch" style="background:#C2410C;"></i>Outside target</span><span><i class="swatch" style="background:#BFE3DC;"></i>Target 3.2–5 mmol/L</span>';
   function buildChart(){
+    try { renderGrowthGlance(); } catch (e) { console.error('Growth summary could not render', e); }
+    const legend = document.getElementById('growthLegend');
+    if (GMETRIC === 'u') {
+      if (legend) legend.innerHTML = UREA_LEGEND_HTML;
+      document.getElementById('growthChartSvg').innerHTML = ureaChartMarkup();
+      return;
+    }
+    if (legend && !document.getElementById('legendBand')) legend.innerHTML = GROWTH_LEGEND_HTML;
     const gaBirth = GA_WK + GA_DY / 7;
     const hasOutOfRangePma = entries.some(e => {
       const pma = gaBirth + Number(e.dol) / 7;
@@ -3622,13 +3723,6 @@
     onBirthDetailsChange();
   }));
 
-  const gMetricSeg = document.getElementById('gMetricSeg');
-  gMetricSeg.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
-    gMetricSeg.querySelectorAll('button').forEach(x => x.classList.remove('active'));
-    b.classList.add('active');
-    GMETRIC = b.dataset.metric;
-    buildChart();
-  }));
 
   document.getElementById('gGaWk').addEventListener('input', function(){ GA_WK = parseFloat(this.value) || 22; onBirthDetailsChange(); if (typeof renderFluidTarget === 'function') { renderFluidTarget(); renderFluids(); } });
   document.getElementById('gGaDy').addEventListener('input', function(){ GA_DY = parseFloat(this.value) || 0; onBirthDetailsChange(); if (typeof renderFluidTarget === 'function') { renderFluidTarget(); renderFluids(); } });
@@ -3706,6 +3800,310 @@
     renderSchedule();
   }
   ['eDate', 'eDol', 'eWt', 'eLen', 'eHc'].forEach(id => document.getElementById(id).addEventListener('input', () => { if (pendingEntry) clearPendingEntry(); }));
+
+  // ===========================================================================
+  // GROWTH TRENDS, BLOOD RESULTS & POOR-GROWTH PLAN (Dec 2026)
+  // Velocities are descriptive (no centiles). Thresholds come from elsewhere in
+  // the app: weight target by PMA (growthTarget), urea 3.2–5 mmol/L (urea-based
+  // fortifier adjustment, Fortification topic), MBD workup triggers (bone
+  // disease topic). Length/head thresholds are unit-editable and kept locally.
+  // ===========================================================================
+  const UREA_LO = 3.2, UREA_HI = 5.0, NA_LOW = 135, PO4_MBD = 1.8, ALP_MBD = 800, ALP_RISING = 500;
+  const GT_TARGET_KEY = 'neoGrowthVelocityTargets';
+  const GT_DEFAULTS = { lenMin: 0.7, hcMin: 0.7 };
+  function gtTargets(){
+    const t = Object.assign({}, GT_DEFAULTS);
+    try {
+      const raw = JSON.parse(window.localStorage.getItem(GT_TARGET_KEY) || 'null');
+      if (raw && Number(raw.lenMin) > 0) t.lenMin = Number(raw.lenMin);
+      if (raw && Number(raw.hcMin) > 0) t.hcMin = Number(raw.hcMin);
+    } catch (e) {}
+    return t;
+  }
+  function gtSaveTargets(){
+    const len = Number(document.getElementById('gtLenMin').value), hc = Number(document.getElementById('gtHcMin').value);
+    const t = gtTargets();
+    if (len > 0 && len <= 3) t.lenMin = len;
+    if (hc > 0 && hc <= 3) t.hcMin = hc;
+    try { window.localStorage.setItem(GT_TARGET_KEY, JSON.stringify(t)); } catch (e) {}
+    buildChart(); computeNutrition();
+  }
+
+  // Latest record against the latest earlier record 7 or more days before it.
+  // Weight falls back to the last interval when no 7-day span exists yet.
+  function gtVelocity(key){
+    const rows = entries
+      .filter(e => e && Number.isFinite(Number(e.dol)) && e[key] != null && e[key] !== '' && Number(e[key]) > 0)
+      .slice().sort((a, b) => a.dol - b.dol)
+      .filter((e, i, arr) => i === 0 || Number(e.dol) !== Number(arr[i - 1].dol));
+    if (rows.length < 2) return null;
+    const b = rows[rows.length - 1];
+    let a = null;
+    for (let i = rows.length - 2; i >= 0; i--) if (Number(b.dol) - Number(rows[i].dol) >= 7) { a = rows[i]; break; }
+    if (!a) { if (key !== 'wt') return { need: true }; a = rows[rows.length - 2]; }
+    const days = Number(b.dol) - Number(a.dol);
+    if (days <= 0) return null;
+    const pma = GA_WK + GA_DY / 7 + Number(b.dol) / 7;
+    if (key === 'wt') return { v: ((Number(b.wt) - Number(a.wt)) / days) / ((Number(a.wt) + Number(b.wt)) / 2000), days, pma };
+    return { v: (Number(b[key]) - Number(a[key])) / (days / 7), days, pma };
+  }
+
+  function gtLabSeries(key){
+    return growthLabs
+      .filter(l => l && l[key] !== '' && l[key] != null && Number.isFinite(Number(l[key])))
+      .slice().sort((a, b) => Number(a.dol) - Number(b.dol));
+  }
+
+  function gtStatus(){
+    const t = gtTargets(), out = {};
+    const w = gtVelocity('wt');
+    if (w) {
+      const tgt = growthTarget(w.pma);
+      const m = String(tgt.range).match(/(\d+)\D+(\d+)/);
+      const lo = m ? Number(m[1]) : null, hi = m ? Number(m[2]) : null;
+      out.w = { v: w.v, days: w.days, tgt, lo, hi, state: lo != null && w.v < lo ? 'slow' : (hi != null && w.v > hi ? 'fast' : 'ok') };
+    } else out.w = { state: 'none' };
+    [['len', 'l', t.lenMin], ['hc', 'h', t.hcMin]].forEach(([key, k, min]) => {
+      const r = gtVelocity(key);
+      if (!r || r.need) out[k] = { state: 'none', min };
+      else out[k] = { v: r.v, days: r.days, min, pma: r.pma, state: r.pma >= 40 ? 'info' : (r.v < min ? 'slow' : 'ok') };
+    });
+    const last2 = key => { const l = gtLabSeries(key); return { last: l[l.length - 1] || null, prev: l[l.length - 2] || null }; };
+    const u = last2('urea');
+    out.u = u.last
+      ? { v: Number(u.last.urea), dol: u.last.dol, prev: u.prev ? Number(u.prev.urea) : null, state: Number(u.last.urea) < UREA_LO ? 'low' : (Number(u.last.urea) > UREA_HI ? 'high' : 'ok') }
+      : { state: 'none' };
+    out.na = last2('na'); out.po4 = last2('po4'); out.alp = last2('alp');
+    return out;
+  }
+
+  const GT_CHIP = { ok: ['On track', 'ok'], slow: ['Slow', 'warn'], fast: ['Above range', 'warn'], low: ['Low', 'warn'], high: ['High', 'warn'], none: ['No data', 'none'], info: ['After 40 weeks', 'none'] };
+  function renderGrowthGlance(){
+    renderGrowthLabsTable();
+    const el = document.getElementById('gtGlance');
+    if (!el) return;
+    const s = gtStatus();
+    const trend = (v, p) => p == null ? '' : (v > p ? ', rising' : (v < p ? ', falling' : ', steady'));
+    const tile = (metric, label, value, unit, sub, state) => {
+      const c = GT_CHIP[state] || GT_CHIP.none, on = GMETRIC === metric;
+      return `<button type="button" class="gt-tile${on ? ' is-on' : ''}" data-metric="${metric}" aria-pressed="${on}"><span class="gt-t-label">${label}</span><span class="gt-t-val">${value}${unit ? `<small>${unit}</small>` : ''}</span><span class="gt-t-sub">${sub}</span><span class="gt-chip gt-${c[1]}">${c[0]}</span></button>`;
+    };
+    const velSub = (r, what) => r.state === 'none' ? `Needs two ${what} a week or more apart` : (r.state === 'info' ? `Over ${r.days} days. Compare on the WHO chart` : `Flag below ${r.min} cm/wk · over ${r.days} days`);
+    el.innerHTML = [
+      tile('w', 'Weight gain', s.w.state === 'none' ? '—' : fmt(s.w.v, 1), s.w.state === 'none' ? '' : 'g/kg/d',
+        s.w.state === 'none' ? 'Needs two weights on different days' : `Target ${s.w.tgt.range} · over ${s.w.days} day${s.w.days === 1 ? '' : 's'}`, s.w.state),
+      tile('l', 'Length gain', s.l.state === 'none' ? '—' : fmt(s.l.v, 2), s.l.state === 'none' ? '' : 'cm/wk', velSub(s.l, 'lengths'), s.l.state),
+      tile('h', 'Head growth', s.h.state === 'none' ? '—' : fmt(s.h.v, 2), s.h.state === 'none' ? '' : 'cm/wk', velSub(s.h, 'head measurements'), s.h.state),
+      tile('u', 'Urea', s.u.state === 'none' ? '—' : fmt(s.u.v, 1), s.u.state === 'none' ? '' : 'mmol/L',
+        s.u.state === 'none' ? 'Add a result under Blood results' : `Target ${UREA_LO}–${UREA_HI} · day ${s.u.dol}${trend(s.u.v, s.u.prev)}`, s.u.state)
+    ].join('');
+    el.querySelectorAll('.gt-tile').forEach(b => b.addEventListener('click', () => { GMETRIC = b.dataset.metric; buildChart(); }));
+  }
+
+  function ureaChartMarkup(){
+    const gaB = GA_WK + GA_DY / 7;
+    const pts = gtLabSeries('urea').map(l => ({ dol: Number(l.dol), pma: gaB + Number(l.dol) / 7, val: Number(l.urea) })).sort((a, b) => a.pma - b.pma);
+    if (!pts.length) return '<div class="chart-empty">No urea results yet. Add one under Blood results below.</div>';
+    const minP = Math.min(...pts.map(p => p.pma)), maxP = Math.max(...pts.map(p => p.pma));
+    const xMin = Math.floor(minP - 0.3), xMax = Math.max(xMin + 1, Math.ceil(maxP + 0.3));
+    const yMin = 0, yMax = Math.max(7, Math.ceil(Math.max(...pts.map(p => p.val)) + 1));
+    const cw = (document.getElementById('growthChartSvg') || {}).clientWidth || 640;
+    const W = Math.max(320, Math.min(640, Math.round(cw))), H = W < 480 ? 280 : 320;
+    const ML = 52, MR = 14, MT = 18, MB = 38, plotW = W - ML - MR, plotH = H - MT - MB;
+    const x = v => ML + (v - xMin) / (xMax - xMin) * plotW, y = v => MT + (1 - (v - yMin) / (yMax - yMin)) * plotH;
+    let grid = '', xLabels = '', yLabels = '';
+    for (let w = Math.ceil(xMin); w <= xMax; w++) { const xx = x(w); grid += `<line x1="${xx}" y1="${MT}" x2="${xx}" y2="${MT + plotH}" stroke="#E4DDD0"/>`; if (W >= 480 || w % 2 === 0) xLabels += `<text x="${xx}" y="${H - 17}" font-size="11" fill="#5E6B78" text-anchor="middle">${w}</text>`; }
+    const yStep = yMax > 12 ? 2 : 1;
+    for (let v = 0; v <= yMax; v += yStep) { const yy = y(v); grid += `<line x1="${ML}" y1="${yy}" x2="${ML + plotW}" y2="${yy}" stroke="#E4DDD0"/>`; yLabels += `<text x="${ML - 6}" y="${yy + 4}" font-size="11" fill="#5E6B78" text-anchor="end">${v}</text>`; }
+    const band = `<rect x="${ML}" y="${y(UREA_HI).toFixed(1)}" width="${plotW}" height="${(y(UREA_LO) - y(UREA_HI)).toFixed(1)}" fill="#BFE3DC" fill-opacity="0.55"/><text x="${ML + plotW - 6}" y="${(y(UREA_HI) - 5).toFixed(1)}" font-size="11" fill="#1F6E65" text-anchor="end">Target ${UREA_LO}–${UREA_HI}</text>`;
+    const path = pts.map((p, i) => (i ? 'L' : 'M') + x(p.pma).toFixed(1) + ',' + y(p.val).toFixed(1)).join(' ');
+    const dots = pts.map(p => { const out = p.val < UREA_LO || p.val > UREA_HI; return `<circle cx="${x(p.pma).toFixed(1)}" cy="${y(p.val).toFixed(1)}" r="${out ? 6 : 4}" fill="${out ? '#C2410C' : '#1C2B39'}" stroke="#fff" stroke-width="1.5"><title>Day ${p.dol} · ${p.pma.toFixed(1)} wk PMA · urea ${p.val} mmol/L</title></circle>`; }).join('');
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="width:100%;max-width:100%;height:auto;display:block">${grid}${band}<line x1="${ML}" y1="${MT}" x2="${ML}" y2="${MT + plotH}" stroke="#1C2B39"/><line x1="${ML}" y1="${MT + plotH}" x2="${ML + plotW}" y2="${MT + plotH}" stroke="#1C2B39"/>${pts.length > 1 ? `<path d="${path}" fill="none" stroke="#1C2B39" stroke-width="2.2"/>` : ''}${dots}${xLabels}${yLabels}<text x="${ML + plotW / 2}" y="${H - 3}" font-size="11.5" fill="#4A5A68" text-anchor="middle">Postmenstrual age (weeks)</text><text x="13" y="${MT + plotH / 2}" font-size="11.5" fill="#4A5A68" text-anchor="middle" transform="rotate(-90 13 ${MT + plotH / 2})">Urea (mmol/L)</text></svg>`;
+  }
+
+  // ---- Blood results log ----
+  const GL_RANGE = { urea: [0.3, 40, 'Urea', 'mmol/L'], na: [90, 200, 'Sodium', 'mmol/L'], po4: [0.1, 6, 'Phosphate', 'mmol/L'], alp: [20, 5000, 'ALP', 'IU/L'] };
+  function glFlag(key, v){
+    v = Number(v);
+    if (key === 'urea') return v < UREA_LO || v > UREA_HI;
+    if (key === 'na') return v < NA_LOW;
+    if (key === 'po4') return v < PO4_MBD;
+    if (key === 'alp') return v > ALP_MBD;
+    return false;
+  }
+  function renderGrowthLabsTable(){
+    const tbl = document.getElementById('glTable'), body = document.getElementById('glBody');
+    if (!tbl || !body) return;
+    if (!growthLabs.length) { tbl.style.display = 'none'; body.innerHTML = ''; return; }
+    tbl.style.display = '';
+    const dob = getDOB();
+    const cell = (l, k) => (l[k] === '' || l[k] == null) ? '<td class="mono">—</td>' : `<td class="mono${glFlag(k, l[k]) ? ' gl-warn' : ''}">${l[k]}</td>`;
+    body.innerHTML = growthLabs.slice().sort((a, b) => Number(a.dol) - Number(b.dol)).map(l => `<tr>
+        <td class="mono">${l.date || (dob ? new Date(dob.getFullYear(), dob.getMonth(), dob.getDate() + Number(l.dol)).toLocaleDateString('en-CA') : '—')}</td>
+        <td class="mono">${l.dol}</td>${cell(l, 'urea')}${cell(l, 'na')}${cell(l, 'po4')}${cell(l, 'alp')}
+        <td><button type="button" class="btn-ghost" data-del-gl="${l.id}" aria-label="Remove result for day ${l.dol}">remove</button></td></tr>`).join('');
+    body.querySelectorAll('[data-del-gl]').forEach(b => b.addEventListener('click', () => {
+      growthLabs = growthLabs.filter(x => String(x.id) !== String(b.dataset.delGl));
+      afterGrowthLabChange();
+      showToast('Result removed. Save the patient to keep this change.');
+    }));
+  }
+  function afterGrowthLabChange(){
+    renderGrowthLabsTable();
+    buildChart();
+    computeNutrition();
+  }
+  function addGrowthLab(){
+    const dateRaw = document.getElementById('glDate').value;
+    let dol = document.getElementById('glDol').value === '' ? null : Number(document.getElementById('glDol').value);
+    if (dateRaw) {
+      const dob = getDOB();
+      if (!dob) { showToast('Enter the date of birth first, or type the postnatal day.'); return; }
+      const [yy, mm, dd] = dateRaw.split('-').map(Number);
+      dol = Math.round((Date.UTC(yy, mm - 1, dd) - Date.UTC(dob.getFullYear(), dob.getMonth(), dob.getDate())) / 86400000);
+    }
+    if (dol == null || !Number.isInteger(dol) || dol < 0 || dol > 250) { showToast('Enter the date of the blood test, or a postnatal day from 0 to 250.'); document.getElementById(dateRaw ? 'glDate' : 'glDol').focus(); return; }
+    const v = {}; let any = false;
+    for (const [k, id] of [['urea', 'glUrea'], ['na', 'glNa'], ['po4', 'glPo4'], ['alp', 'glAlp']]) {
+      const raw = document.getElementById(id).value.trim();
+      if (raw === '') continue;
+      const n = Number(raw), r = GL_RANGE[k];
+      if (!Number.isFinite(n) || n < r[0] || n > r[1]) { showToast(`${r[2]} ${raw} is outside ${r[0]}–${r[1]} ${r[3]}. Check the value and units.`); document.getElementById(id).focus(); return; }
+      v[k] = n; any = true;
+    }
+    if (!any) { showToast('Enter at least one result.'); document.getElementById('glUrea').focus(); return; }
+    const same = growthLabs.find(l => Number(l.dol) === dol);
+    if (same) Object.assign(same, v, dateRaw ? { date: dateRaw } : {});
+    else growthLabs.push(Object.assign({ id: 'GL' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), dol, date: dateRaw || '', urea: '', na: '', po4: '', alp: '' }, v));
+    ['glDate', 'glDol', 'glUrea', 'glNa', 'glPo4', 'glAlp'].forEach(id => document.getElementById(id).value = '');
+    if (v.urea != null) GMETRIC = 'u';
+    afterGrowthLabChange();
+    showToast(same ? `Day ${dol} results updated. Save the patient to keep them.` : 'Results added. Save the patient to keep them.');
+  }
+
+  // ---- Poor growth plan ----
+  function gpGo(where){
+    if (where === 'mbd' || where === 'fort') { showView('lib'); activateTab(where, { scroll: true }); return; }
+    const navBtn = document.querySelector('.bnav-btn[data-nav="calc"]');
+    if (navBtn) navBtn.click(); else showView('calc');
+    const target = document.getElementById(where === 'sodium' ? 'secSodium' : 'secSupp');
+    if (!target) return;
+    target.classList.remove('collapsed');
+    let p = target.parentElement;
+    while (p) { if (p.tagName === 'DETAILS') p.open = true; p = p.parentElement; }
+    setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+  }
+
+  function renderGrowthPlan(intake){
+    const el = document.getElementById('optNote'), sumEl = document.getElementById('gpSummary');
+    if (!el) return;
+    const s = gtStatus();
+    const wSlow = s.w.state === 'slow', wFast = s.w.state === 'fast', lSlow = s.l.state === 'slow', hSlow = s.h.state === 'slow';
+    const anySlow = wSlow || lSlow || hSlow;
+
+    if (sumEl) {
+      const behind = [];
+      if (wSlow) behind.push(`<li>Weight gain ${fmt(s.w.v, 1)} g/kg/d against a target of ${s.w.tgt.range} (${s.w.tgt.band}).</li>`);
+      if (lSlow) behind.push(`<li>Length gain ${fmt(s.l.v, 2)} cm/week, below ${s.l.min}.</li>`);
+      if (hSlow) behind.push(`<li>Head growth ${fmt(s.h.v, 2)} cm/week, below ${s.h.min}.</li>`);
+      const noGrowthData = s.w.state === 'none' && s.l.state === 'none' && s.h.state === 'none';
+      sumEl.innerHTML = behind.length
+        ? `<div class="gp-sum is-behind"><b>Growth is behind on ${behind.length === 1 ? 'one measure' : behind.length + ' measures'}</b><ul>${behind.join('')}</ul></div>`
+        : (noGrowthData
+          ? '<div class="gp-sum"><b>Not enough measurements yet</b><p>Add two or more weights, and lengths and head sizes a week apart, to check growth.</p></div>'
+          : `<div class="gp-sum"><b>${wFast ? 'Weight gain is above the expected range' : 'Growth is on track for the measures recorded'}</b><p>${s.l.state === 'none' || s.h.state === 'none' ? 'Length and head growth need two measurements a week or more apart.' : 'Keep measuring weekly to follow the trend.'}</p></div>`);
+    }
+
+    if (!intake) {
+      el.innerHTML = '<p class="gt-fine">Enter the baby\'s weight in the Calculator or add a measurement to work out today\'s intake and the plan.</p>';
+      return;
+    }
+    const { totalKcal, totalProt, ratio, tgt } = intake;
+    const vol = parseFloat(document.getElementById('nVol').value) || 0;
+    const feedKey = document.getElementById('nFeed').value;
+    const pre = isPreterm();
+    const energyLow = totalKcal < tgt.eMin, energyHigh = totalKcal > tgt.eMax;
+    const protLow = totalProt < tgt.pMin, protHigh = totalProt > tgt.pMax;
+    const steps = [];
+    const add = (title, lines, go) => {
+      const state = lines.some(l => l[0] === 'act') ? 'act' : (lines.some(l => l[0] === 'ok') ? 'ok' : 'info');
+      steps.push({ title, state, lines: lines.map(l => l[1]), go: go || [] });
+    };
+
+    // 1. Feeds actually given
+    const s1 = [];
+    if (energyLow) s1.push(['act', `Energy ${fmt(totalKcal, 0)} kcal/kg/d is below the ${tgt.eMin}–${tgt.eMax} target. Confirm prescribed vs. actually-delivered intake: interruptions for procedures or antibiotics are a common hidden gap.`]);
+    if (energyLow && vol < 150) s1.push(['act', `Feeds are ${fmt(vol, 0)} mL/kg/d. Advance enteral volume toward 150–160 mL/kg/day if tolerated.`]);
+    if (energyHigh && !protHigh) s1.push(['act', 'Energy is above target relative to protein. Check for disproportionate weight gain (adiposity): re-verify the length and head trend before reducing feeds.']);
+    if (!s1.length) s1.push(['ok', `Energy ${fmt(totalKcal, 0)} kcal/kg/d is within the ${tgt.eMin}–${tgt.eMax} target at ${fmt(vol, 0)} mL/kg/d.`]);
+    add('Feeds actually given', s1);
+
+    // 2. Fortifier and protein (urea-guided)
+    const s2 = [];
+    if (pre && feedKey === 'ebm') s2.push(['act', 'Milk is unfortified. Fortify human milk for all very preterm infants and those under 1,800 g: start full-strength fortifier at 50–100 mL/kg/day of feeds.']);
+    if (s.u.state === 'low' && (anySlow || protLow)) s2.push(['act', `Urea ${fmt(s.u.v, 1)} mmol/L (day ${s.u.dol}) is below ${UREA_LO}: step the fortifier up one level (up to 6.25 g HMF/100 mL plus 0.4–0.8 g extra protein), or change to a high-protein fortifier.`]);
+    else if (s.u.state === 'low') s2.push(['info', `Urea ${fmt(s.u.v, 1)} mmol/L (day ${s.u.dol}) is below ${UREA_LO}. Growth is on track, so watch the next result before stepping up.`]);
+    if (s.u.state === 'high') s2.push(['act', `Urea ${fmt(s.u.v, 1)} mmol/L (day ${s.u.dol}) is above ${UREA_HI}: step the fortifier down one level (2.5–3.75 g HMF/100 mL). Check fluid status and the creatinine trend first, and don't over-restrict protein.`]);
+    if (protLow && !energyLow) s2.push(['act', `Protein ${fmt(totalProt, 2)} g/kg/d is below the ${tgt.pMin}–${tgt.pMax} target while energy is adequate. Step up fortification (e.g. to a high-protein fortifier) or add a protein module rather than increasing volume, to avoid a falling protein:energy ratio and fat-predominant weight gain.`]);
+    if (protLow && energyLow) s2.push(['act', `Protein ${fmt(totalProt, 2)} g/kg/d is also below target: fortify to a higher-protein regimen as volume advances.`]);
+    if (lSlow && !wSlow && !protLow && s.u.state !== 'high') s2.push(['act', `Length is slow while weight gain is not. Favour protein over energy: the protein:energy ratio is ${fmt(ratio, 2)} g/100 kcal (reference 2.8–3.6), so check it and urea before adding energy.`]);
+    if (s.u.state === 'ok') s2.push(['ok', `Urea ${fmt(s.u.v, 1)} mmol/L (day ${s.u.dol}) is within ${UREA_LO}–${UREA_HI}: no fortifier change on urea alone.`]);
+    if (s.u.state === 'none') s2.push(['info', 'No urea result yet. The urea-based fortifier adjustment uses urea checked twice a week.']);
+    if (protHigh && s.u.state !== 'high') s2.push(['info', `Protein ${fmt(totalProt, 2)} g/kg/d is above the ${tgt.pMin}–${tgt.pMax} target. Check urea before adding more protein.`]);
+    else if (!protLow && !s2.some(l => l[0] === 'act')) s2.push(['ok', `Protein ${fmt(totalProt, 2)} g/kg/d meets the ${tgt.pMin}–${tgt.pMax} target.`]);
+    add('Fortifier and protein', s2, [['fort', 'Fortification topic']]);
+
+    // 3. Energy supplements
+    const s3 = [];
+    if (energyLow && !protLow && vol >= 150) s3.push(['act', 'Feeds are already at full volume. Raise energy density (for example Carborie or MCT oil) before adding further protein, to avoid pushing the protein:energy ratio too high.']);
+    else if (energyLow && !protLow) s3.push(['act', 'Increase feed volume if tolerance allows, or caloric density, before adding further protein.']);
+    if (hSlow) s3.push(['act', 'Head growth is slow. Review the cumulative energy and protein balance below: several days of shortfall matter more than one day.']);
+    if (!s3.length) s3.push(['ok', 'No energy supplement is needed on today\'s intake.']);
+    add('Energy supplements', s3, s3.some(l => l[0] === 'act') ? [['supp', 'Supplements in the Calculator']] : []);
+
+    // 4. Sodium, phosphate and bone
+    const s4 = [], go4 = [];
+    const na = s.na.last, po4 = s.po4.last, alp = s.alp.last, alpPrev = s.alp.prev;
+    if (na && Number(na.na) < NA_LOW) { s4.push(['act', `Sodium ${na.na} mmol/L (day ${na.dol}) is low. Set the Calculator's sodium target to hyponatraemia correction (4–6 mmol/kg/d). Sodium depletion is a listed cause of faltering growth.`]); go4.push(['sodium', 'Sodium in the Calculator']); }
+    else if (na) s4.push(['ok', `Sodium ${na.na} mmol/L (day ${na.dol}).`]);
+    const trig = [];
+    if (po4 && Number(po4.po4) < PO4_MBD) trig.push(`phosphate ${po4.po4} mmol/L (day ${po4.dol}) below ${PO4_MBD}`);
+    if (alp && Number(alp.alp) > ALP_MBD) trig.push(`ALP ${alp.alp} IU/L (day ${alp.dol}) above ${ALP_MBD}`);
+    else if (alp && alpPrev && Number(alp.alp) > ALP_RISING && Number(alp.alp) > Number(alpPrev.alp)) trig.push(`ALP ${alp.alp} IU/L above ${ALP_RISING} and rising`);
+    if (trig.length) { s4.push(['act', `Bone disease workup trigger: ${trig.join('; ')}. Follow the metabolic bone disease steps.`]); go4.push(['mbd', 'Bone disease steps']); }
+    else if (po4 || alp) s4.push(['ok', [po4 ? `Phosphate ${po4.po4} mmol/L (day ${po4.dol})` : '', alp ? `ALP ${alp.alp} IU/L (day ${alp.dol})` : ''].filter(Boolean).join(', ') + ': no bone disease trigger.']);
+    if (!na && !po4 && !alp) s4.push(['info', 'No sodium, phosphate or ALP results yet. Add them under Blood results.']);
+    add('Sodium, phosphate and bone', s4, go4);
+
+    // 5. Other causes
+    const s5 = [];
+    if (anySlow && !energyLow && !protLow) s5.push(['act', 'Growth is lagging despite adequate intake. Reassess non-nutritional causes (sepsis, evolving BPD, unrecognised losses, high energy expenditure) rather than escalating feeds further.']);
+    if (wFast) s5.push(['act', 'Weight gain is above the expected range. Cross-check that length and head growth are keeping pace: weight-only gain can reflect fluid retention or excess adiposity rather than lean growth.']);
+    if (!s5.length) s5.push(['info', anySlow ? 'Recheck once intake meets target. If growth stays slow, look at the risk factors for faltering growth below.' : 'Continue the current regimen and reassess in 3–5 days, or sooner if tolerance changes.']);
+    add('Other causes', s5);
+
+    const TAG = { act: 'Act', ok: 'OK', info: 'Note' };
+    el.innerHTML = `<ol class="gp-steps">${steps.map((st, i) => `<li class="gp-step gp-${st.state}"><span class="gp-n">${i + 1}</span><div class="gp-head"><span class="gp-title">${st.title}</span><span class="gp-tag">${TAG[st.state]}</span></div><ul>${st.lines.map(l => `<li>${l}</li>`).join('')}</ul>${st.go.map(g => `<button type="button" class="gp-go" data-gp-go="${g[0]}">${g[1]} ›</button>`).join('')}</li>`).join('')}</ol>
+      <p class="gp-caution">Decision aid only. Fortifier levels, supplement doses and sodium targets must follow your unit's protocol and the product labels.</p>`;
+    el.querySelectorAll('[data-gp-go]').forEach(b => b.addEventListener('click', () => gpGo(b.dataset.gpGo)));
+  }
+
+  (function initGrowthTrends(){
+    const t = gtTargets();
+    const len = document.getElementById('gtLenMin'), hc = document.getElementById('gtHcMin');
+    if (len) { len.value = t.lenMin; len.addEventListener('change', gtSaveTargets); }
+    if (hc) { hc.value = t.hcMin; hc.addEventListener('change', gtSaveTargets); }
+    const btn = document.getElementById('glAddBtn');
+    if (btn) btn.addEventListener('click', addGrowthLab);
+    const d = document.getElementById('glDate');
+    if (d) d.addEventListener('change', () => {
+      const dob = getDOB();
+      if (!d.value || !dob) return;
+      const [yy, mm, dd] = d.value.split('-').map(Number);
+      const n = Math.round((Date.UTC(yy, mm - 1, dd) - Date.UTC(dob.getFullYear(), dob.getMonth(), dob.getDate())) / 86400000);
+      if (Number.isInteger(n) && n >= 0) document.getElementById('glDol').value = n;
+    });
+  })();
 
   // ===========================================================================
   // BIRTH DETAILS, DAY OF LIFE & SGA CLASSIFICATION
@@ -5463,7 +5861,7 @@
 
   function computeNutrition(){
     const wtG = parseFloat(document.getElementById('latestWt').value) || (entries.length ? entries.slice().sort((a,b)=>a.dol-b.dol).slice(-1)[0].wt : 0);
-    if (!wtG) { document.getElementById('nutReadouts').innerHTML = ''; document.getElementById('optNote').innerHTML = ''; return; }
+    if (!wtG) { document.getElementById('nutReadouts').innerHTML = ''; lastGrowthIntake = null; try { renderGrowthPlan(null); } catch (e) {} return; }
     const vol = parseFloat(document.getElementById('nVol').value) || 0;
     const feedKey = document.getElementById('nFeed').value;
     let kcal100, prot100;
@@ -5539,46 +5937,8 @@
   }
 
   function renderOptimization(totalKcal, totalProt, ratio, tgt, velocity, velLo, velHi, velTarget){
-    const el = document.getElementById('optNote');
-    const energyLow = totalKcal < tgt.eMin;
-    const energyHigh = totalKcal > tgt.eMax;
-    const proteinLow = totalProt < tgt.pMin;
-    const proteinHigh = totalProt > tgt.pMax;
-    const velLow = velocity !== null && velLo !== null && velocity < velLo;
-    const velHigh = velocity !== null && velHi !== null && velocity > velHi;
-
-    let cls = 'opt-note', title = '', lines = [];
-
-    if (proteinLow && !energyLow) {
-      cls += ' warn';
-      title = 'Protein trails energy — increase protein density, not volume';
-      lines.push('Protein intake is below target while energy is adequate. Step up fortification (e.g. to a high-protein fortifier) or add a protein module rather than increasing volume, to avoid a falling protein:energy ratio and fat-predominant weight gain.');
-    } else if (energyLow && proteinLow) {
-      cls += ' coral';
-      title = 'Both energy and protein below target';
-      lines.push('Advance enteral volume toward 150–160 mL/kg/day if tolerated, and fortify to a higher-protein regimen. Confirm prescribed vs. actually-delivered intake — interruptions for procedures or antibiotics are a common hidden gap.');
-    } else if (energyLow && !proteinLow) {
-      cls += ' warn';
-      title = 'Energy trails target';
-      lines.push('Consider increasing feed volume (if tolerance allows) or caloric density before adding further protein, to avoid pushing the protein:energy ratio too high.');
-    } else if (energyHigh && !proteinHigh) {
-      cls += ' warn';
-      title = 'Energy above target relative to protein';
-      lines.push('Check for disproportionate weight gain (adiposity) — re-verify the length/HC trend is tracking the same percentile band as weight before reducing feeds.');
-    } else if (velocity !== null && velLow && !energyLow && !proteinLow) {
-      cls += ' warn';
-      title = 'Growth lagging despite adequate intake';
-      lines.push('Weight gain is below the expected band despite energy and protein meeting targets. Reassess non-nutritional causes — sepsis, evolving BPD, unrecognized losses, elevated energy expenditure — rather than escalating feeds further.');
-    } else if (velocity !== null && velHigh) {
-      cls += ' warn';
-      title = 'Weight gain above expected band';
-      lines.push('Cross-check that length and head circumference percentiles are tracking proportionally; disproportionate weight-only gain can reflect fluid retention or excess adiposity rather than lean growth.');
-    } else {
-      title = 'Intake and growth are within target ranges';
-      lines.push('Continue the current regimen and re-assess in 3–5 days, or sooner if tolerance changes.');
-    }
-
-    el.innerHTML = `<div class="${cls}"><strong>${title}</strong><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul></div>`;
+    lastGrowthIntake = { totalKcal, totalProt, ratio, tgt };
+    renderGrowthPlan(lastGrowthIntake);
   }
 
   // ===========================================================================
@@ -5834,6 +6194,7 @@
     state.toggles.hypo = document.getElementById('hypoToggle').checked;
     state.pathway = { active: pathwayState.active.slice(), userSet: pathwayState.userSet, rf: riskFactors() };
     state.labLog = labLog;
+    state.growthLabs = growthLabs;
     state.glucoseLog = glucoseLog;
     state.mode = tpnMode() ? 'tpn' : 'enteral';
     state.modeUserSet = modeUserSet;
@@ -5863,6 +6224,14 @@
       document.getElementById('hypoToggle').checked = !!state.toggles.hypo;
     }
     labLog = Array.isArray(state.labLog) ? state.labLog : [];
+    growthLabs = Array.isArray(state.growthLabs) ? state.growthLabs
+      .filter(l => l && typeof l === 'object' && Number.isFinite(Number(l.dol)))
+      .map((l, i) => {
+        const num = v => (v === '' || v == null || !Number.isFinite(Number(v))) ? '' : Number(v);
+        return { id: /^[\w-]{1,40}$/.test(String(l.id)) ? String(l.id) : 'GLR' + i, dol: Math.round(Number(l.dol)),
+          date: /^\d{4}-\d{2}-\d{2}$/.test(String(l.date || '')) ? String(l.date) : '',
+          urea: num(l.urea), na: num(l.na), po4: num(l.po4), alp: num(l.alp) };
+      }) : [];
     glucoseLog = Array.isArray(state.glucoseLog) ? state.glucoseLog : [];
     const pw = state.pathway || {};
     setRiskFactors(pw.rf || {});
@@ -5987,6 +6356,7 @@
     entries = [];
     energyLog = [];
     labLog = [];
+    growthLabs = [];
     glucoseLog = [];
     pathwayState = { active: [], userSet: false };
     setRiskFactors({});
@@ -7495,7 +7865,7 @@
           throw new Error('A patient record contains an invalid form value.');
         }
       });
-      ['entries', 'energyLog'].forEach(name => {
+      ['entries', 'energyLog', 'growthLabs'].forEach(name => {
         if (record[name] != null && !Array.isArray(record[name])) throw new Error('A patient record contains invalid ' + name + ' data.');
         (record[name] || []).forEach(item => {
           if (!item || typeof item !== 'object' || Array.isArray(item) || !isFiniteBackupNumber(item.dol)) {
