@@ -1481,11 +1481,11 @@
   @media(max-width:520px){.lib-steps{grid-template-columns:repeat(2,minmax(0,1fr));}}
   /* Small reference tables become labelled rows on a phone */
   @media(max-width:600px){
-    body .lib-section table.lib-stack{display:block!important;overflow:visible!important;border:0!important;background:transparent!important;}
-    .lib-section table.lib-stack tbody{display:block;}
+    body .lib-section table.lib-stack{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow:visible!important;border:0!important;background:transparent!important;box-sizing:border-box;}
+    .lib-section table.lib-stack tbody{display:block;width:100%;}
     .lib-section table.lib-stack tr:first-child:has(th){display:none;}
-    .lib-section table.lib-stack tr{display:block;margin:0 0 8px;padding:8px 10px;border:1px solid #DCE6E4;border-radius:10px;background:#FBFDFC;}
-    .lib-section table.lib-stack td{display:grid;grid-template-columns:minmax(92px,38%) 1fr;gap:8px;padding:4px 0!important;border:0!important;text-align:left!important;white-space:normal!important;}
+    .lib-section table.lib-stack tr{display:block;width:auto;box-sizing:border-box;margin:0 0 8px;padding:8px 10px;border:1px solid #DCE6E4;border-radius:10px;background:#FBFDFC;}
+    .lib-section table.lib-stack td{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:8px;width:auto!important;min-width:0;box-sizing:border-box;overflow-wrap:anywhere;word-break:normal;font-size:13px;padding:4px 0!important;border:0!important;text-align:left!important;white-space:normal!important;}
     .lib-section table.lib-stack td::before{content:attr(data-label);font-family:Inter,-apple-system,sans-serif;font-size:11px;font-weight:700;letter-spacing:.02em;color:#5B6F76;}
     .lib-section table.lib-stack td:first-child{display:block;font-weight:800;color:#153B35;padding-bottom:6px!important;margin-bottom:2px;border-bottom:1px solid #E6EEEC!important;}
     .lib-section table.lib-stack td:first-child::before{content:none;}
