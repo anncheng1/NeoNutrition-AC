@@ -1445,7 +1445,7 @@
      which silently disabled position:sticky. overflow-x:clip hides sideways
      overflow without creating a scroll box, so sticky works again. */
   @supports (overflow:clip){ html, body{overflow-x:clip!important;} }
-  body.view-calc .hero{
+  body .hero{
     position:sticky!important; top:0; z-index:80;
     padding-top:calc(10px + var(--safe-top))!important; padding-bottom:10px!important;
     box-shadow:0 6px 18px rgba(18,59,55,.16);
@@ -1460,11 +1460,49 @@
   body.view-calc .calc-panel .card,
   body.view-calc .calc-panel .readout{scroll-margin-top:calc(var(--hero-h,0px) + var(--jump-h,96px) + 12px)!important;}
   @media (max-width:760px){
-    body.view-calc .hero{padding-left:16px!important; padding-right:16px!important; align-items:center;}
-    body.view-calc .hero .brand-logo{width:32px; height:32px; border-radius:9px;}
-    body.view-calc .app-title{font-size:18px;}
-    body.view-calc .hero .eyebrow{font-size:9.5px; margin-top:1px;}
+    body .hero{padding-left:16px!important; padding-right:16px!important; align-items:center;}
+    body .hero .brand-logo{width:32px; height:32px; border-radius:9px;}
+    body .app-title{font-size:18px;}
+    body .hero .eyebrow{font-size:9.5px; margin-top:1px;}
   }
+
+
+  /* ===== Library topic pages: pinned banner, section tiles, phone tables (Dec 2026) ===== */
+  .lib-topicbar{top:var(--hero-h,0px)!important;}
+  .lib-section .card{scroll-margin-top:calc(var(--hero-h,0px) + var(--libbar-h,72px) + 12px);}
+  #growthView .card{scroll-margin-top:calc(var(--hero-h,0px) + 12px);}
+  body .lib-overview .lib-lead{margin:0 0 12px;font-size:13.5px;color:#344A54!important;}
+  .lib-steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0;}
+  .lib-step{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:72px;padding:10px 11px;border:1px solid #CADBD6;border-radius:12px;background:#F4F8F7;text-align:left;cursor:pointer;font:inherit;color:#153B35;}
+  .lib-step:active{background:#E6F1EE;}
+  .lib-step-n{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:#176B60;color:#fff;font-weight:800;font-size:12.5px;}
+  .lib-step-t{font-weight:800;font-size:13.5px;line-height:1.25;color:#153B35;margin-top:4px;}
+  .lib-step-s{font-size:11.5px;color:#52616B;line-height:1.3;}
+  @media(max-width:520px){.lib-steps{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  /* Small reference tables become labelled rows on a phone */
+  @media(max-width:600px){
+    body .lib-section table.lib-stack{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow:visible!important;border:0!important;background:transparent!important;box-sizing:border-box;}
+    .lib-section table.lib-stack tbody{display:block;width:100%;}
+    .lib-section table.lib-stack tr:first-child:has(th){display:none;}
+    .lib-section table.lib-stack tr{display:block;width:auto;box-sizing:border-box;margin:0 0 8px;padding:8px 10px;border:1px solid #DCE6E4;border-radius:10px;background:#FBFDFC;}
+    .lib-section table.lib-stack td{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:8px;width:auto!important;min-width:0;box-sizing:border-box;overflow-wrap:anywhere;word-break:normal;font-size:13px;padding:4px 0!important;border:0!important;text-align:left!important;white-space:normal!important;}
+    .lib-section table.lib-stack td::before{content:attr(data-label);font-family:Inter,-apple-system,sans-serif;font-size:11px;font-weight:700;letter-spacing:.02em;color:#5B6F76;}
+    .lib-section table.lib-stack td:first-child{display:block;font-weight:800;color:#153B35;padding-bottom:6px!important;margin-bottom:2px;border-bottom:1px solid #E6EEEC!important;}
+    .lib-section table.lib-stack td:first-child::before{display:block;margin-bottom:2px;font-weight:700;}
+  }
+  /* Wide PN formulation tables: keep the nutrient column in view while scrolling */
+  #panel-mytpn .mytpn-wide th:first-child,#panel-mytpn .mytpn-wide td:first-child{position:sticky;left:0;z-index:1;background:#F7FAF9!important;box-shadow:1px 0 0 #DCE6E4;}
+  .bag-viewer{margin:12px 0 14px;padding:12px;border:1px solid #CADBD6;border-radius:12px;background:#F4F8F7;}
+  .bag-viewer-label{display:block;font-size:12px;font-weight:700;color:#3E555D;margin:0 0 8px;}
+  .bag-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;}
+  .bag-chip{border:1px solid #BCD3CD;background:#fff;color:#153B35;border-radius:999px;padding:7px 11px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;}
+  .bag-chip[aria-pressed="true"]{background:#176B60;border-color:#176B60;color:#fff;}
+  .bag-list{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(0,1fr);gap:0;border-top:1px solid #DCE6E4;font-size:13px;}
+  .bag-list > div{padding:6px 4px;border-bottom:1px solid #E6EEEC;}
+  .bag-list .bag-h{font-family:Inter,-apple-system,sans-serif;font-size:11px;font-weight:700;color:#5B6F76;}
+  .bag-list .mono{text-align:right;overflow-wrap:anywhere;}
+  .bag-list .bag-note{grid-column:1/-1;margin:8px 0 0;font-size:12px;color:#52616B!important;}
+  
 
 
   /* ===== Growth trends and poor growth plan (Dec 2026) ===== */
@@ -2408,10 +2446,20 @@
 
   <!-- PARENTERAL -->
   <div class="panel active" id="panel-pn">
-    <div class="card">
+    <div class="card lib-overview" id="pn-s00">
+      <h3><span class="num">00</span>Parenteral nutrition at a glance</h3>
+      <p class="lib-lead">Tap a section to open it.</p>
+      <nav class="lib-steps" aria-label="Parenteral nutrition sections">
+      <button type="button" class="lib-step" data-mbd-jump="pn-s01"><span class="lib-step-n">1</span><span class="lib-step-t">Starting PN</span><span class="lib-step-s">First 72 hours</span></button>
+      <button type="button" class="lib-step" data-mbd-jump="pn-s02"><span class="lib-step-n">2</span><span class="lib-step-t">Calcium : phosphorus ratio</span><span class="lib-step-s">Key points</span></button>
+      <button type="button" class="lib-step" data-mbd-jump="pn-s03"><span class="lib-step-n">3</span><span class="lib-step-t">The evidence caution</span><span class="lib-step-s">Key points</span></button>
+      <button type="button" class="lib-step" data-mbd-jump="pn-s04"><span class="lib-step-n">4</span><span class="lib-step-t">Monitoring on PN</span><span class="lib-step-s">Checklist</span></button>
+      </nav>
+    </div>
+    <div class="card" id="pn-s01">
       <h3><span class="num">01</span>Starting PN — first 72 hours</h3>
       <p>Extremely low birth weight (ELBW) infants have only ~200 kcal of glucose stores at birth and lose 1–2% of body protein per day on glucose alone, versus a fetus receiving ~4 g/kg/day of protein in utero. Early amino acids are protective, not risky.</p>
-      <table>
+      <table class="lib-stack">
         <tr><th>Nutrient</th><th>Day of life 1</th><th>By day 3</th><th>From ~day 7 onward</th></tr>
         <tr><td>Amino acids</td><td class="mono">1.5–2.0 g/kg/d (at least 1.5)</td><td class="mono">2.5–3.0 → 3.0–3.5 g/kg/d</td><td class="mono">3.0–3.5 g/kg/d (max 4.0 if &lt;1500 g)</td></tr>
         <tr><td>Lipids (ILE)</td><td class="mono">2 g/kg/d start (not &gt;2 on DOL1)</td><td class="mono">3–4 g/kg/d</td><td class="mono">Max 3–4 g/kg/d; reduce if TG &gt;265 mg/dL</td></tr>
@@ -2421,17 +2469,17 @@
       <div class="callout">Routine insulin should be avoided (risk of hypoglycemia and lactic acidosis). Essential fatty acid deficiency can be managed with as little as 0.25 g/kg/day of linoleic acid via ILE.</div>
     </div>
 
-    <div class="card">
+    <div class="card" id="pn-s02">
       <h3><span class="num">02</span>Calcium : phosphorus ratio</h3>
       <p>First 4–7 postnatal days: a lower molar ratio of <strong>0.8–1:1</strong> (Ca:P) reduces hypophosphatemia and increases eucalcemia. After the first days, once amino acids/energy are optimized, <strong>1–1.3:1</strong> gives the best bone mineralization supply. Ca and Pi can be increased until both are excreted simultaneously at low concentration (&gt;1.0 mmol/L) in urine.</p>
     </div>
 
     <div class="grid-2">
-      <div class="card">
+      <div class="card" id="pn-s03">
         <h3><span class="num">03</span>The evidence caution</h3>
         <p>The NEON trial found no benefit of immediate full-dose amino acids over incremental introduction on lean body mass or liver fat — and more metabolic disturbance with immediate dosing. PEPaNIC (delayed PN in critically ill children) showed fewer infections with delayed PN, but did <em>not</em> include preterm infants and shouldn't be directly extrapolated to them.</p>
       </div>
-      <div class="card">
+      <div class="card" id="pn-s04">
         <h3><span class="num">04</span>Monitoring on PN</h3>
         <ul>
           <li>Blood glucose — titrate glucose infusion rate</li>
@@ -2445,14 +2493,24 @@
 
   <!-- ENTERAL -->
   <div class="panel" id="panel-en">
-    <div class="card">
+    <div class="card lib-overview" id="en-s00">
+      <h3><span class="num">00</span>Enteral feeding at a glance</h3>
+      <p class="lib-lead">Tap a section to open it.</p>
+      <nav class="lib-steps" aria-label="Enteral feeding sections">
+      <button type="button" class="lib-step" data-mbd-jump="en-s01"><span class="lib-step-n">1</span><span class="lib-step-t">Starting minimal enteral / trophic feeds</span><span class="lib-step-s">Key points</span></button>
+      <button type="button" class="lib-step" data-mbd-jump="en-s02"><span class="lib-step-n">2</span><span class="lib-step-t">Advancement rates</span><span class="lib-step-s">Table</span></button>
+      <button type="button" class="lib-step" data-mbd-jump="en-s03"><span class="lib-step-n">3</span><span class="lib-step-t">Continuous vs. bolus, PN taper</span><span class="lib-step-s">Key points</span></button>
+      <button type="button" class="lib-step" data-mbd-jump="en-s04"><span class="lib-step-n">4</span><span class="lib-step-t">Standardizable protocol elements</span><span class="lib-step-s">Checklist</span></button>
+      </nav>
+    </div>
+    <div class="card" id="en-s01">
       <h3><span class="num">01</span>Starting minimal enteral / trophic feeds</h3>
       <p><strong>ESPGHAN 2022 (strong recommendation):</strong> minimal enteral feeding should begin as soon as possible after birth, preferably within 24 hours (and always within 48 h). A 24–48 hour wait for mother's own milk before using formula is reasonable. Trophic feeds of 10–25 mL/kg/day show a trend to less feeding intolerance and faster achievement of full feeds, with no increase in NEC. Contraindication: intestinal obstruction or ileus.</p>
     </div>
 
-    <div class="card">
+    <div class="card" id="en-s02">
       <h3><span class="num">02</span>Advancement rates</h3>
-      <table>
+      <table class="lib-stack">
         <tr><th>Birth weight</th><th>Initial rate</th><th>Notes</th></tr>
         <tr><td>Preterm initial trophic feed</td><td class="mono">&lt;25 mL/kg/day</td><td>Start early when clinically stable; MOM/DHM preferred</td></tr>
         <tr><td>ELBW initial prompt</td><td class="mono">15–20 mL/kg/day</td><td>Conservative starting volume; individualise</td></tr>
@@ -2462,11 +2520,11 @@
     </div>
 
     <div class="grid-2">
-      <div class="card">
+      <div class="card" id="en-s03">
         <h3><span class="num">03</span>Continuous vs. bolus, PN taper</h3>
         <p>No consistent difference in days to full feeds, growth, or NEC between continuous and bolus/intermittent feeding — choose what the infant tolerates. For preterm infants, consider PN cessation when tolerated enteral intake reaches <strong>100–120 mL/kg/day</strong>, provided nutrient intake is adequate and the clinical course permits. This is a review threshold, not an automatic stop instruction; term infants require individualised decisions.</p>
       </div>
-      <div class="card">
+      <div class="card" id="en-s04">
         <h3><span class="num">04</span>Standardizable protocol elements</h3>
         <ul>
           <li>What to feed: mother's milk → donor milk → preterm formula</li>
@@ -2482,27 +2540,40 @@
 
   <!-- FORTIFICATION -->
   <div class="panel" id="panel-fort">
-    <div class="card">
+    <div class="card lib-overview" id="fort-s00">
+      <h3><span class="num">00</span>Human milk fortification at a glance</h3>
+      <p class="lib-lead">Tap a section to open it.</p>
+      <nav class="lib-steps" aria-label="Human milk fortification sections">
+      <button type="button" class="lib-step" data-mbd-jump="fort-s01"><span class="lib-step-n">1</span><span class="lib-step-t">Who and when</span><span class="lib-step-s">Key points</span></button>
+      <button type="button" class="lib-step" data-mbd-jump="fort-s02"><span class="lib-step-n">2</span><span class="lib-step-t">Which fortifier</span><span class="lib-step-s">Key points</span></button>
+      <button type="button" class="lib-step" data-mbd-jump="fort-s03"><span class="lib-step-n">3</span><span class="lib-step-t">Standardized vs. individualized strategy</span><span class="lib-step-s">Table</span></button>
+      <button type="button" class="lib-step" data-mbd-jump="fort-s04"><span class="lib-step-n">4</span><span class="lib-step-t">Target weight gain during fortification</span><span class="lib-step-s">Table</span></button>
+      <button type="button" class="lib-step" data-mbd-jump="fort-s05"><span class="lib-step-n">5</span><span class="lib-step-t">After discharge</span><span class="lib-step-s">Key points</span></button>
+      <button type="button" class="lib-step" data-mbd-jump="fort-s06"><span class="lib-step-n">6</span><span class="lib-step-t">Fortification calculator</span><span class="lib-step-s">Calculator</span></button>
+      <button type="button" class="lib-step" data-mbd-jump="fort-s07"><span class="lib-step-n">7</span><span class="lib-step-t">Dupro Preterm</span><span class="lib-step-s">Concentration calculator</span></button>
+      </nav>
+    </div>
+    <div class="card" id="fort-s01">
       <h3><span class="num">01</span>Who and when</h3>
       <p>Fortify human milk for all very preterm infants and those <strong>&lt;1,800 g</strong>. Unfortified HM cannot supply adequate protein/mineral intake even at very high, poorly-tolerated volumes — at 250–300 mL/kg/day of unfortified preterm HM, calcium and phosphorus intake still only reaches 50–60% of the lower recommended limit.</p>
       <div class="callout teal">Start full-strength multicomponent fortifier (MCF) at <strong>50–100 mL/kg/day</strong> of enteral feeds. There's no evidence that starting at half-strength or waiting longer is safer — it only delays adequate nutrient intake. Six studies found no increase in feeding intolerance or NEC with "early" fortification (started at 20–60 mL/kg/day).</div>
     </div>
 
-    <div class="card">
+    <div class="card" id="fort-s02">
       <h3><span class="num">02</span>Which fortifier</h3>
       <p>Bovine milk-based MCF is the current standard of care. Cochrane evidence shows <strong>no demonstrated benefit</strong> of human milk-derived over bovine milk-based fortifiers for NEC, mortality, feeding intolerance, infection, or growth (low certainty, 1 study). Newer higher-protein bovine MCFs achieve weight gain of 18–20 g/kg/day during fortification, closer to fetal growth rates.</p>
     </div>
 
-    <div class="card">
+    <div class="card" id="fort-s03">
       <h3><span class="num">03</span>Standardized vs. individualized strategy</h3>
-      <table>
+      <table class="lib-stack">
         <tr><th>Strategy</th><th>Method</th><th>Evidence</th></tr>
         <tr><td>Standardized</td><td>Fixed MCF dose, assumes fixed HM protein (~1.4–1.5 g/100 mL)</td><td>Improves growth vs. unfortified HM, but ~half of very preterm infants still fall short on protein → growth faltering</td></tr>
         <tr><td>Adjusted (BUN-based)</td><td>Adjust fortifier/protein dose by weight gain and/or blood urea nitrogen, 2×/week</td><td>Higher weight &amp; head-circumference gains vs. standardized</td></tr>
         <tr><td>Targeted</td><td>Measured HM composition via milk analyzer, dose set to actual content</td><td>Highest, least variable protein intake; safe; apparent benefit over standardized</td></tr>
       </table>
       <p><strong>BUN-based adjustment table</strong> (Arslanoglu method, checked 2×/week):</p>
-      <table>
+      <table class="lib-stack">
         <tr><th>BUN</th><th>Adjustment</th><th>Fortifier dose</th></tr>
         <tr><td class="mono">&lt;9 mg/dL (&lt;3.2 mmol/L)</td><td>+1 level</td><td class="mono">up to 6.25 g HMF/100 mL + 0.4–0.8 g extra protein</td></tr>
         <tr><td class="mono">9–14 mg/dL (3.2–5 mmol/L)</td><td>No change</td><td class="mono">5–6.25 g HMF/100 mL</td></tr>
@@ -2512,21 +2583,21 @@
     </div>
 
     <div class="grid-2">
-      <div class="card">
+      <div class="card" id="fort-s04">
         <h3><span class="num">04</span>Target weight gain during fortification</h3>
-        <table>
+        <table class="lib-stack">
           <tr><th>Postmenstrual age</th><th>Target weight gain</th></tr>
           <tr><td class="mono">24–32 weeks</td><td class="mono">20 g/kg/d (range 19–21)</td></tr>
           <tr><td class="mono">33–37 weeks</td><td class="mono">17 g/kg/d (range 13–19)</td></tr>
           <tr><td class="mono">38–41 weeks</td><td class="mono">9 g/kg/d (range 8–11)</td></tr>
         </table>
       </div>
-      <div class="card">
+      <div class="card" id="fort-s05">
         <h3><span class="num">05</span>After discharge</h3>
         <p>Continue fortification (up to 40–52 weeks PCA) if: growth restriction at discharge (weight &lt;10th percentile/−1 SD, or &gt;0.5 SD loss since birth), ongoing BPD or other medical issues, BUN &lt;3.2 mmol/L, or alkaline phosphatase &gt;600 IU/L / phosphorus &lt;1.6 mmol/L. Monitor growth closely to avoid overgrowth once continued at home.</p>
       </div>
     </div>
-      <div class="card">
+      <div class="card" id="fort-s06">
       <h3><span class="num">06</span>Fortification calculator</h3>
       <p>Composition of EBM fortified with a given number of sachets, using manufacturer-labeled values for products available in Malaysia (per 4 sachets added to 100 mL milk).</p>
 
@@ -2554,7 +2625,7 @@
       </table>
       <p style="margin-top:10px; font-size:12.5px;">Base EBM assumed at 67 kcal, 1.4 g protein, 28 mg Ca, 14 mg P per 100 mL. Fortifier values from manufacturer labels (Nutritional Care of Preterm Infants, 2nd ed., Table 2) for products marketed in Malaysia — cross-check against the current product label, as formulations are periodically revised. Osmolality is not shown as it depends on final reconstitution and is not consistently label-declared.</p>
     </div>
-    <div class="card">
+    <div class="card" id="fort-s07">
       <h3><span class="num">07</span>Dupro Preterm — concentration calculator</h3>
       <p>Shows the resulting nutrient profile at a given calorie density (22–30 kcal/oz), scaled from Dupro Preterm's standard-dilution composition (80 kcal/100 mL). <strong>This does not give scoop/water reconstitution volumes</strong> — those aren't in the reference source used for this app and must be taken from the Dupro Preterm tin/product insert, since getting powder concentration wrong is a real safety risk.</p>
 
@@ -2582,9 +2653,18 @@
 
   <!-- MINERALS -->
   <div class="panel" id="panel-min">
-    <div class="card">
+    <div class="card lib-overview" id="min-s00">
+      <h3><span class="num">00</span>Minerals and vitamin D at a glance</h3>
+      <p class="lib-lead">Tap a section to open it.</p>
+      <nav class="lib-steps" aria-label="Minerals and vitamin D sections">
+      <button type="button" class="lib-step" data-mbd-jump="min-s01"><span class="lib-step-n">1</span><span class="lib-step-t">Calcium, phosphorus, magnesium, vitamin D</span><span class="lib-step-s">Full table</span></button>
+      <button type="button" class="lib-step" data-mbd-jump="min-s02"><span class="lib-step-n">2</span><span class="lib-step-t">Absorption &amp; monitoring</span><span class="lib-step-s">Checklist</span></button>
+      <button type="button" class="lib-step" data-mbd-jump="min-s03"><span class="lib-step-n">3</span><span class="lib-step-t">Practical PN tip</span><span class="lib-step-s">Key points</span></button>
+      </nav>
+    </div>
+    <div class="card" id="min-s01">
       <h3><span class="num">01</span>Calcium, phosphorus, magnesium, vitamin D — full table</h3>
-      <table>
+      <table class="lib-stack">
         <tr><th>Nutrient</th><th>Parenteral, first days</th><th>Parenteral, after first days</th><th>Enteral</th></tr>
         <tr><td>Calcium</td><td class="mono">≥1 mmol/kg/d (40 mg); optimally 1.5–2 (60–80 mg)</td><td class="mono">1.25–2 mmol/kg/d (50–80 mg)</td><td class="mono">3–5 mmol/kg/d (120–200 mg)</td></tr>
         <tr><td>Phosphorus</td><td class="mono">1–2 mmol/kg/d (31–62 mg)</td><td class="mono">1.25–3 mmol/kg/d (39–93 mg), often capped 1.5–2</td><td class="mono">2.2–3.7 mmol/kg/d (70–115 mg)</td></tr>
@@ -2595,7 +2675,7 @@
       <p style="font-size:12.5px;">For PN, verify actual vitamin D delivery from the pharmacy-approved multivitamin product and count it in total intake. For preterm enteral intake, ESPGHAN 2022 recommends 400–700 IU/kg/day (maximum routine dose 1,000 IU/day); Malaysian Paediatric Protocols also provide a 400 IU/day supplementation prompt after day 14 once full feeds are reached.</p>
     </div>
     <div class="grid-2">
-      <div class="card">
+      <div class="card" id="min-s02">
         <h3><span class="num">02</span>Absorption &amp; monitoring</h3>
         <ul>
           <li>Enteral calcium absorption: ~50–65% of intake</li>
@@ -2606,7 +2686,7 @@
           <li>Consider checking Ca/P/25(OH)D together at 4–6 weeks on full enteral feeds</li>
         </ul>
       </div>
-      <div class="card">
+      <div class="card" id="min-s03">
         <h3><span class="num">03</span>Practical PN tip</h3>
         <p>Ca:P ratio of 0.8–1:1 in the first 4–7 days reduces hypophosphatemia risk; 1–1.3:1 thereafter supports bone mineral accretion. Solubility limits (precipitation risk) constrain how much Ca/P can be delivered parenterally — consider calcium glycerophosphate or cysteine addition where available.</p>
       </div>
@@ -2615,9 +2695,20 @@
 
   <!-- MICRONUTRIENTS -->
   <div class="panel" id="panel-micro">
-    <div class="card">
+    <div class="card lib-overview" id="micro-s00">
+      <h3><span class="num">00</span>Micronutrients at a glance</h3>
+      <p class="lib-lead">Tap a section to open it.</p>
+      <nav class="lib-steps" aria-label="Micronutrients sections">
+      <button type="button" class="lib-step" data-mbd-jump="micro-s01"><span class="lib-step-n">1</span><span class="lib-step-t">Iron</span><span class="lib-step-s">Table</span></button>
+      <button type="button" class="lib-step" data-mbd-jump="micro-s02"><span class="lib-step-n">2</span><span class="lib-step-t">Zinc &amp; selenium</span><span class="lib-step-s">Key points</span></button>
+      <button type="button" class="lib-step" data-mbd-jump="micro-s03"><span class="lib-step-n">3</span><span class="lib-step-t">Iodine &amp; manganese</span><span class="lib-step-s">Key points</span></button>
+      <button type="button" class="lib-step" data-mbd-jump="micro-s04"><span class="lib-step-n">4</span><span class="lib-step-t">Vitamins E and K</span><span class="lib-step-s">Key points</span></button>
+      <button type="button" class="lib-step" data-mbd-jump="micro-s05"><span class="lib-step-n">5</span><span class="lib-step-t">Micronutrient status tracker</span><span class="lib-step-s">Tracker</span></button>
+      </nav>
+    </div>
+    <div class="card" id="micro-s01">
       <h3><span class="num">01</span>Iron</h3>
-      <table>
+      <table class="lib-stack">
         <tr><th>Birth weight</th><th>Dose</th><th>Start</th><th>Duration</th></tr>
         <tr><td class="mono">&lt;2,000 g</td><td class="mono">2–3 mg/kg/day</td><td class="mono">Day 14</td><td class="mono">3–4 months post-discharge or review</td></tr>
         <tr><td class="mono">≥2,000 g</td><td class="mono">Individualise</td><td class="mono">Based on risk and feeding</td><td class="mono">Per local guideline</td></tr>
@@ -2625,24 +2716,24 @@
       <p>Not routinely added to PN (overload risk, no approved IV product). Follow ferritin serially; if &lt;35–70 µg/L, increase dose up to 3–4 (max 6) mg/kg/day for a limited period. Infants on erythropoietin need up to 6 mg/kg/day. Iron is not risk-free: excess is linked to diarrhea, infection risk, and impaired growth/neurodevelopment.</p>
     </div>
     <div class="grid-2">
-      <div class="card">
+      <div class="card" id="micro-s02">
         <h3><span class="num">02</span>Zinc &amp; selenium</h3>
         <p><strong>Zinc:</strong> enteral 2.0–2.25 mg/kg/day (up to 3 mg/kg/day if &lt;1,500 g). An RCT of high-dose zinc (6.6 vs 0.9 mg/kg/day) found lower morbidity, less NEC (0% vs 6.3%), lower mortality — but that dose exceeds standard nutritional requirement, so distinguish nutritional replacement from pharmacologic dosing.</p>
         <p><strong>Selenium:</strong> enteral 7–10 µg/kg/day; parenteral 7 µg/kg/day. Improves selenium status and may reduce sepsis risk in VLBW infants; no adverse effects seen at these doses.</p>
       </div>
-      <div class="card">
+      <div class="card" id="micro-s03">
         <h3><span class="num">03</span>Iodine &amp; manganese</h3>
         <p><strong>Iodine:</strong> enteral 11–55 µg/kg/day; parenteral 1–10 µg/kg/day (favor 10 µg/kg in long-term PN — 3 µg/kg/day has been linked to negative iodine balance). Fetal deficiency causes irreversible brain injury; if suspected, check thyroid status.</p>
         <p><strong>Manganese:</strong> deficiency is rarely reported; the bigger clinical concern is excess accumulation, so avoid over-supplementation, especially in cholestasis.</p>
       </div>
     </div>
-    <div class="card">
+    <div class="card" id="micro-s04">
       <h3><span class="num">04</span>Vitamins E and K</h3>
       <p><strong>Vitamin E:</strong> enteral 2.2–11 mg/kg/day (human milk alone provides far too little — fortification/preterm formula needed). Deficiency (~6–8 weeks of age) can cause hemolytic anemia, thrombocytosis, edema. Keep serum α-tocopherol below ~35 mg/L — higher levels are linked to sepsis and NEC risk.</p>
       <p><strong>Vitamin K:</strong> placental transfer is minimal (cord levels often undetectable), so standard IM prophylaxis at birth remains essential; vitamin K3 (synthetic) is avoided due to hemolysis risk in G6PD-deficient infants.</p>
     </div>
 
-    <div class="card">
+    <div class="card" id="micro-s05">
       <h3><span class="num">05</span>Micronutrient status tracker</h3>
       <p>Enter today's total daily intake (feeds + supplements + PN combined) for each micronutrient to check it against ESPGHAN 2022 enteral targets (Embleton et al. 2023). Uses the birth/best weight already entered in the Bedside Target Calculator.</p>
       <table class="entries-table" style="display:table;" id="microTrackerTable">
@@ -2692,13 +2783,23 @@
 
   <!-- FEEDING TOLERANCE -->
   <div class="panel" id="panel-tol">
-    <div class="card">
+    <div class="card lib-overview" id="tol-s00">
+      <h3><span class="num">00</span>Feeding tolerance at a glance</h3>
+      <p class="lib-lead">Tap a section to open it.</p>
+      <nav class="lib-steps" aria-label="Feeding tolerance sections">
+      <button type="button" class="lib-step" data-mbd-jump="tol-s01"><span class="lib-step-n">1</span><span class="lib-step-t">Gastric residuals</span><span class="lib-step-s">The evidence has shifted</span></button>
+      <button type="button" class="lib-step" data-mbd-jump="tol-s02"><span class="lib-step-n">2</span><span class="lib-step-t">Signs that do matter</span><span class="lib-step-s">Checklist</span></button>
+      <button type="button" class="lib-step" data-mbd-jump="tol-s03"><span class="lib-step-n">3</span><span class="lib-step-t">Reflux management</span><span class="lib-step-s">What not to do</span></button>
+      <button type="button" class="lib-step" data-mbd-jump="tol-s04"><span class="lib-step-n">4</span><span class="lib-step-t">Recognizing NEC</span><span class="lib-step-s">Key points</span></button>
+      </nav>
+    </div>
+    <div class="card" id="tol-s01">
       <h3><span class="num">01</span>Gastric residuals — the evidence has shifted</h3>
       <p>Routine gastric residual checks are <strong>no longer recommended</strong> as standard practice. RCT evidence shows infants who skip routine pre-feed residual checks reach full enteral feeding faster, with equivalent (not worse) rates of NEC, sepsis, and ventilator-associated pneumonia. Discarding residuals — including bile-tinged ones — removes physiologically useful bile acids and gut hormones without solid evidence of benefit.</p>
       <div class="callout coral">Reserve residual checks for infants who already show other signs of intolerance — don't use volume alone to hold feeds.</div>
     </div>
     <div class="grid-2">
-      <div class="card">
+      <div class="card" id="tol-s02">
         <h3><span class="num">02</span>Signs that do matter</h3>
         <ul>
           <li>Abdominal distension with tenderness or erythema</li>
@@ -2709,7 +2810,7 @@
         </ul>
         <p style="font-size:12.5px;">Abdominal girth alone is a poor predictor (varies up to 3.5 cm in normal feeding cycles) — use it alongside exam findings, not in isolation.</p>
       </div>
-      <div class="card">
+      <div class="card" id="tol-s03">
         <h3><span class="num">03</span>Reflux management — what not to do</h3>
         <ul>
           <li>Prokinetics (domperidone, metoclopramide) — not recommended; QTc risk, may worsen reflux</li>
@@ -2719,7 +2820,7 @@
         <p><strong>Positioning:</strong> left lateral immediately post-feed, then prone (with 30° head elevation) after ~30 minutes shows lowest reflux by pH-MII monitoring.</p>
       </div>
     </div>
-    <div class="card">
+    <div class="card" id="tol-s04">
       <h3><span class="num">04</span>Recognizing NEC</h3>
       <p>Presentation ranges from subtle (increasing apnea/bradycardia, feeding intolerance evolving over days) to sudden shock and multi-organ dysfunction. Advancing disease brings abdominal distension, tenseness, and periumbilical erythema. No lab test is diagnostic — CBC and inflammatory markers have poor specificity; pneumatosis intestinalis or portal venous gas on imaging is the clearer signal. Management centers on stopping feeds, gastric decompression, IV antibiotics (typically 7–10 days), and PN support while the bowel heals; surgery/drainage follows perforation.</p>
     </div>
@@ -2728,7 +2829,15 @@
   <!-- GROWTH -->
   <!-- SPECIAL -->
   <div class="panel" id="panel-special">
-    <div class="card">
+    <div class="card lib-overview" id="special-s00">
+      <h3><span class="num">00</span>Special populations at a glance</h3>
+      <p class="lib-lead">Tap a section to open it.</p>
+      <nav class="lib-steps" aria-label="Special populations sections">
+      <button type="button" class="lib-step" data-mbd-jump="special-s01"><span class="lib-step-n">1</span><span class="lib-step-t">Disease-specific adjustment advisor</span><span class="lib-step-s">Advisor</span></button>
+      <button type="button" class="lib-step" data-mbd-jump="special-s02"><span class="lib-step-n">2</span><span class="lib-step-t">Low-resource settings</span><span class="lib-step-s">Key points</span></button>
+      </nav>
+    </div>
+    <div class="card" id="special-s01">
       <h3><span class="num">01</span>Disease-specific adjustment advisor</h3>
       <p>Select a condition for targeted adjustments to energy, fluid, protein, electrolytes, and feeding approach — layered on top of the standard targets used elsewhere in this app, not a replacement for them.</p>
       <div class="entry-form" style="grid-template-columns:1fr; margin-bottom:14px;">
@@ -2749,7 +2858,7 @@
       <div id="dxGuidance"></div>
     </div>
 
-    <div class="card">
+    <div class="card" id="special-s02">
       <h3><span class="num">02</span>Low-resource settings</h3>
       <p>PN can start within 24h alongside minimal enteral feeds (10–15 mL/kg/day); once tolerated, liberal advancement (30 mL/kg/day) is safe and speeds achievement of full enteral feeds. Where milk analyzers aren't available, individualized whey-protein supplementation guided by a reference dosing table is a practical alternative to targeted fortification.</p>
     </div>
@@ -2757,11 +2866,21 @@
 
   <!-- MALAYSIAN TPN -->
   <div class="panel" id="panel-mytpn">
-    <div class="card">
+    <div class="card lib-overview" id="mytpn-s00">
+      <h3><span class="num">00</span>Malaysian TPN at a glance</h3>
+      <p class="lib-lead">Tap a section to open it.</p>
+      <nav class="lib-steps" aria-label="Malaysian TPN sections">
+      <button type="button" class="lib-step" data-mbd-jump="mytpn-s01"><span class="lib-step-n">1</span><span class="lib-step-t">SGH NICU standard PN formulations (updated Sept 2024)</span><span class="lib-step-s">Table</span></button>
+      <button type="button" class="lib-step" data-mbd-jump="mytpn-s02"><span class="lib-step-n">2</span><span class="lib-step-t">Which bag, when</span><span class="lib-step-s">Checklist</span></button>
+      <button type="button" class="lib-step" data-mbd-jump="mytpn-s03"><span class="lib-step-n">3</span><span class="lib-step-t">Practical notes</span><span class="lib-step-s">Key points</span></button>
+      </nav>
+    </div>
+    <div class="card" id="mytpn-s01">
       <h3><span class="num">01</span>SGH NICU standard PN formulations (updated Sept 2024)</h3>
       <p>Eight standard bags cover most neonatal scenarios without needing an individualized prescription. Confirm current PHIS codes and exact composition with pharmacy before use — formulations are reviewed and can change version.</p>
+      <div class="bag-viewer" id="bagViewer" hidden></div>
       <div style="overflow-x:auto;">
-      <table>
+      <table class="mytpn-wide">
         <tr>
           <th>Nutrient (per litre)</th>
           <th>Starter PN</th>
@@ -2790,7 +2909,7 @@
       </div>
       <p style="font-size:12.5px; margin-top:10px;">Reference infusion rate for the per-kg figures below: 60 mL/kg/day (Starter PN), 135 mL/kg/day (Standard/High-Sodium/7.5%-Dextrose Preterm, Standard Term, Peripheral Preterm, Peripheral Term), 120 mL/kg/day (Fluid Restricted Preterm).</p>
       <div style="overflow-x:auto;">
-      <table>
+      <table class="mytpn-wide">
         <tr>
           <th>Nutrient (delivered/kg/day)</th>
           <th>Starter PN</th>
@@ -2816,7 +2935,7 @@
     </div>
 
     <div class="grid-2">
-      <div class="card">
+      <div class="card" id="mytpn-s02">
         <h3><span class="num">02</span>Which bag, when</h3>
         <ul>
           <li><strong>Starter PN</strong> — birth to 24h of life, before first electrolyte results are back. Contains no potassium or chloride, avoiding early hyperkalemia risk in an oliguric first day.</li>
@@ -2828,7 +2947,7 @@
           <li><strong>Fluid Restricted Preterm PN</strong> — for infants needing fluid restriction (e.g., significant PDA, evolving BPD, cardiac failure) while still meeting nutrient targets at a lower volume.</li>
         </ul>
       </div>
-      <div class="card">
+      <div class="card" id="mytpn-s03">
         <h3><span class="num">03</span>Practical notes</h3>
         <p>Both peripheral formulations run at a similar osmolarity to the central bags (902–931 mOsm/L) — the calcium/phosphorus restriction protects the vein from precipitation and infiltration injury, not from osmolarity alone. Follow your unit's peripheral line dwell-time and site-monitoring policy regardless.</p>
         <p>Cross-check any dose outside these standard bags — or any patient who can't be met nutritionally by them — against an individualized prescription, using the <em>Pharmacist's Handbook of Parenteral Nutrition in Neonates and Paediatrics</em>, 2nd Ed. (2023) and the general ESPGHAN/ESPEN/ESPR/CSPEN targets in the Parenteral Nutrition tab as your reference ranges.</p>
@@ -2838,26 +2957,35 @@
 
   <!-- MALAYSIAN SUPPLEMENTS -->
   <div class="panel" id="panel-mysupp">
-    <div class="card">
+    <div class="card lib-overview" id="mysupp-s00">
+      <h3><span class="num">00</span>Local supplements at a glance</h3>
+      <p class="lib-lead">Tap a section to open it.</p>
+      <nav class="lib-steps" aria-label="Local supplements sections">
+      <button type="button" class="lib-step" data-mbd-jump="mysupp-s01"><span class="lib-step-n">1</span><span class="lib-step-t">Appeton Baby Drops (multivitamin)</span><span class="lib-step-s">Key points</span></button>
+      <button type="button" class="lib-step" data-mbd-jump="mysupp-s02"><span class="lib-step-n">2</span><span class="lib-step-t">Folic acid</span><span class="lib-step-s">Table</span></button>
+      <button type="button" class="lib-step" data-mbd-jump="mysupp-s03"><span class="lib-step-n">3</span><span class="lib-step-t">Maltofer syrup (iron hydroxide polymaltose complex)</span><span class="lib-step-s">Table</span></button>
+      </nav>
+    </div>
+    <div class="card" id="mysupp-s01">
       <h3><span class="num">01</span>Appeton Baby Drops (multivitamin)</h3>
       <p>Locally available oral multivitamin drops for infants ≤12 months, commonly used in Malaysian NICUs/discharge follow-up. Composition per 1 mL: vitamin A 1,333 IU, vitamin D3 438 IU, vitamin E 6.57 IU, vitamin B1 218 mcg, vitamin B2 336 mcg, vitamin B6 108 mcg, nicotinamide 2.15 mg, taurine 15 mg, L-lysine 20 mg.</p>
       <div class="callout">Standard dose: <strong>1 mL once daily</strong> with a feed (directly into the mouth or mixed with milk). This alone delivers ~438 IU/day of vitamin D. Count this in total intake: for preterm infants compare with the ESPGHAN 400–700 IU/kg/day range and absolute 1,000 IU/day maximum; for term infants the MOH routine reference is 400 IU/day. Avoid adding a separate preparation without reviewing total intake and vitamin D status.</div>
     </div>
     <div class="grid-2">
-      <div class="card">
+      <div class="card" id="mysupp-s02">
         <h3><span class="num">02</span>Folic acid</h3>
         <p>Usually co-prescribed with iron once treatment for anemia is started, to support erythropoiesis.</p>
-        <table>
+        <table class="lib-stack">
           <tr><th>Age</th><th>Dose</th></tr>
           <tr><td class="mono">Infants (local protocol)</td><td class="mono">0.2 mg/day</td></tr>
           <tr><td class="mono">Children &lt;4 years</td><td class="mono">up to 0.3 mg/day</td></tr>
           <tr><td class="mono">Children &gt;4 years</td><td class="mono">0.4 mg/day</td></tr>
         </table>
       </div>
-      <div class="card">
+      <div class="card" id="mysupp-s03">
         <h3><span class="num">03</span>Maltofer syrup (iron hydroxide polymaltose complex)</h3>
         <p>Local bottle strength: <strong>10 mg elemental iron/mL</strong> — confirm with pharmacy before calculating volume, as Maltofer-branded products come in more than one concentration and mixing them up is a real dosing-error risk.</p>
-        <table>
+        <table class="lib-stack">
           <tr><th>Indication</th><th>Dose</th><th>Volume</th><th>Frequency</th></tr>
           <tr><td>Prophylaxis</td><td class="mono">3 mg/kg/day</td><td class="mono">0.3 mL/kg</td><td class="mono">OD</td></tr>
           <tr><td>Treatment (confirmed iron-deficiency anemia)</td><td class="mono">6 mg/kg/day</td><td class="mono">0.3 mL/kg</td><td class="mono">BD</td></tr>
@@ -6148,7 +6276,57 @@
     if (defaultCollapsed) container.classList.add('collapsed');
   }
 
+  // Library topic pages (Dec 2026): label stacked table cells from the header row,
+  // build the one-bag viewer for the Malaysian TPN tables, and track the topic bar height.
+  function initLibraryLayout(){
+    document.querySelectorAll('.lib-section table.lib-stack').forEach(t => {
+      const rows = Array.from(t.querySelectorAll('tr'));
+      if (!rows.length) return;
+      const head = Array.from(rows[0].children).map(c => c.textContent.trim());
+      rows.slice(1).forEach(r => Array.from(r.children).forEach((c, i) => { if (head[i]) c.setAttribute('data-label', head[i]); }));
+    });
+    const viewer = document.getElementById('bagViewer');
+    const wide = Array.from(document.querySelectorAll('#panel-mytpn table.mytpn-wide'));
+    if (viewer && wide.length) {
+      const tableData = wide.map(t => {
+        const rows = Array.from(t.querySelectorAll('tr')).map(r => Array.from(r.children).map(c => c.textContent.trim()));
+        return { head: rows[0], body: rows.slice(1) };
+      });
+      const bags = tableData[0].head.slice(1);
+      const esc = v => String(v).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+      viewer.innerHTML = '<span class="bag-viewer-label">Show one bag</span><div class="bag-chips" role="group" aria-label="Standard PN bags">' +
+        bags.map((b, i) => '<button type="button" class="bag-chip" data-bag="' + (i + 1) + '" aria-pressed="false">' + esc(b) + '</button>').join('') +
+        '</div><div class="bag-list" id="bagList" hidden></div>';
+      const list = viewer.querySelector('#bagList');
+      const show = col => {
+        viewer.querySelectorAll('.bag-chip').forEach(c => c.setAttribute('aria-pressed', String(+c.dataset.bag === col)));
+        const perL = tableData[0], perKg = tableData[1];
+        const names = [];
+        perL.body.forEach(r => names.push(r[0]));
+        if (perKg) perKg.body.forEach(r => { if (!names.includes(r[0])) names.push(r[0]); });
+        const find = (td, n) => { if (!td) return ''; const r = td.body.find(x => x[0] === n); return r ? (r[col] || '') : ''; };
+        let h = '<div class="bag-h">Nutrient</div><div class="bag-h mono">Per litre</div><div class="bag-h mono bag-kg">Delivered/kg/day</div>';
+        names.forEach(n => { h += '<div>' + esc(n) + '</div><div class="mono">' + esc(find(perL, n)) + '</div><div class="mono bag-kg">' + esc(find(perKg, n)) + '</div>'; });
+        const rateNote = Array.from(document.querySelectorAll('#panel-mytpn p')).find(x => /^Reference infusion rate/.test(x.textContent.trim()));
+        if (rateNote) h += '<p class="bag-note">' + esc(rateNote.textContent.trim()) + '</p>';
+        list.innerHTML = h; list.hidden = false;
+      };
+      viewer.addEventListener('click', e => {
+        const chip = e.target.closest('.bag-chip');
+        if (!chip) return;
+        if (chip.getAttribute('aria-pressed') === 'true') { chip.setAttribute('aria-pressed', 'false'); list.hidden = true; return; }
+        show(+chip.dataset.bag);
+      });
+      viewer.hidden = false;
+    }
+    const bar = document.getElementById('libTopicBar');
+    const setBar = () => { if (bar && !bar.hidden && bar.offsetHeight) document.documentElement.style.setProperty('--libbar-h', bar.offsetHeight + 'px'); };
+    if (bar && 'ResizeObserver' in window) new ResizeObserver(setBar).observe(bar);
+    setBar();
+  }
+
   function initCollapsibleSections(){
+    try { initLibraryLayout(); } catch (e) { console.error('Library layout could not start', e); }
     document.querySelectorAll('.panel .card').forEach(card => {
       makeCollapsible(card, card.querySelector(':scope > h3'), false);
     });
@@ -7576,7 +7754,7 @@
     document.querySelectorAll('.view-tabs button').forEach(b => b.classList.toggle('active', b.dataset.view === v));
     if (opts.scroll !== false) window.scrollTo({ top: 0 });
     try { window.sessionStorage.setItem('neoNutritionView', v); } catch (e) {}
-    if (v === 'calc' && typeof updateJumpHeight === 'function') {
+    if (typeof updateJumpHeight === 'function') {
       try { updateJumpHeight(); } catch (e) {}
     }
     updateBottomNav();
