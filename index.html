@@ -3988,6 +3988,11 @@
     if (navBtn) navBtn.click(); else showView('calc');
     const target = document.getElementById(where === 'sodium' ? 'secSodium' : 'secSupp');
     if (!target) return;
+    const stepEl = target.closest('[data-step]');
+    if (stepEl && typeof goStep === 'function') {
+      goStep(stepEl.dataset.step);
+      if (window.__step !== stepEl.dataset.step) return; // the app's own check of unconfirmed entries stopped the move
+    }
     target.classList.remove('collapsed');
     let p = target.parentElement;
     while (p) { if (p.tagName === 'DETAILS') p.open = true; p = p.parentElement; }
