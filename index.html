@@ -1497,11 +1497,12 @@
   .bag-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;}
   .bag-chip{border:1px solid #BCD3CD;background:#fff;color:#153B35;border-radius:999px;padding:7px 11px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;}
   .bag-chip[aria-pressed="true"]{background:#176B60;border-color:#176B60;color:#fff;}
-  .bag-list{display:grid;grid-template-columns:1fr auto auto;gap:0;border-top:1px solid #DCE6E4;font-size:13px;}
+  .bag-list{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(0,1fr);gap:0;border-top:1px solid #DCE6E4;font-size:13px;}
   .bag-list > div{padding:6px 4px;border-bottom:1px solid #E6EEEC;}
   .bag-list .bag-h{font-family:Inter,-apple-system,sans-serif;font-size:11px;font-weight:700;color:#5B6F76;}
-  .bag-list .mono{text-align:right;white-space:nowrap;}
-  @media(max-width:420px){.bag-list{grid-template-columns:1fr auto;}.bag-list .bag-kg{grid-column:2;}}
+  .bag-list .mono{text-align:right;overflow-wrap:anywhere;}
+  .bag-list .bag-note{grid-column:1/-1;margin:8px 0 0;font-size:12px;color:#52616B!important;}
+  
 
 
   /* ===== Growth trends and poor growth plan (Dec 2026) ===== */
@@ -6305,7 +6306,9 @@
         if (perKg) perKg.body.forEach(r => { if (!names.includes(r[0])) names.push(r[0]); });
         const find = (td, n) => { if (!td) return ''; const r = td.body.find(x => x[0] === n); return r ? (r[col] || '') : ''; };
         let h = '<div class="bag-h">Nutrient</div><div class="bag-h mono">Per litre</div><div class="bag-h mono bag-kg">Delivered/kg/day</div>';
-        names.forEach(n => { h += '<div>' + esc(n) + '</div><div class="mono">' + esc(find(perL, n) || '—') + '</div><div class="mono bag-kg">' + esc(find(perKg, n) || '—') + '</div>'; });
+        names.forEach(n => { h += '<div>' + esc(n) + '</div><div class="mono">' + esc(find(perL, n)) + '</div><div class="mono bag-kg">' + esc(find(perKg, n)) + '</div>'; });
+        const rateNote = Array.from(document.querySelectorAll('#panel-mytpn p')).find(x => /^Reference infusion rate/.test(x.textContent.trim()));
+        if (rateNote) h += '<p class="bag-note">' + esc(rateNote.textContent.trim()) + '</p>';
         list.innerHTML = h; list.hidden = false;
       };
       viewer.addEventListener('click', e => {
